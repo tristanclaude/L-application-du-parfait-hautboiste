@@ -55,30 +55,75 @@ nav button[aria-current=page]{background:var(--cane);color:var(--caneink)}
 @media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:in .25s ease-out}@keyframes in{from{transform:translateY(8px)}to{transform:none}}}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 #theme{margin-left:auto;background:transparent;color:var(--cane);border:1.5px solid var(--cane);font-size:13px;padding:6px 14px;flex:none}
+
+.top>div{max-width:608px;margin:auto;display:flex;align-items:flex-start;gap:14px}
+.logocol{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;width:96px}
+.top svg.logo{width:40px;height:78px;background:none;border:0;padding:0;border-radius:0;flex:none;margin-bottom:4px}
+.logocol .credit{font-size:11px;line-height:1.25;text-align:center;opacity:.85;margin:0}
+.top .brand{margin-top:6px}
+#theme{margin-top:6px}
+.span{grid-column:1/-1}
+.cards{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}
+tr:first-child th{border-top:0;color:var(--mut);font-size:12px}
+th[scope],td:first-child{font-weight:700}
+button.mini{min-height:30px;font-size:13px;padding:2px 10px;margin:2px 4px 2px 0}
+button.chip{min-height:36px;font-size:14px;padding:4px 14px;border:2px solid var(--c);background:transparent;color:var(--fg)}
+button.chip.on{background:var(--c);color:var(--ct)}
+.labs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.lab{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border:1.5px solid var(--c);border-radius:99px;padding:1px 9px 1px 6px;color:var(--fg)}
+.lab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.lrow{display:flex;gap:8px;align-items:center}
+.lrow input[type=color]{width:52px;padding:2px;flex:none}
+.lrow input:not([type=color]){flex:1}
+input[type=date]{min-width:0}
+body.typing nav{display:none}
+@media (min-width:768px){
+ body{font-size:16px}
+ .top>div,main{max-width:980px}
+ main{padding-inline:max(28px,env(safe-area-inset-left))}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ form.view{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .logocol{width:120px}
+ nav button{font-size:16px}
+}
+@media (max-width:420px){nav button{font-size:13px;padding-inline:4px}}
 </style></head><body>
 <header class="top"><div>
- <svg class="logo" viewBox="22 -2 56 124" aria-hidden="true"><path d="M37 4Q50 2 63 4L61 20 55 42Q54 45 54 47H46Q46 45 45 42L39 20Z" fill="#e8c77e" stroke="#a8823a" stroke-width=".7"/><path d="M44 9L48 40" stroke="#f6e0a8" stroke-width="2.5" fill="none"/><g fill="#a8823a"><circle cx="55" cy="14" r=".6"/><circle cx="52" cy="25" r=".5"/><circle cx="46" cy="18" r=".4"/></g><rect x="47" y="64" width="6" height="14" fill="#d4a62f"/><path d="M48.5 64V78" stroke="#f6dc8c" stroke-width="1.2"/><path d="M45.5 46H54.5L55 70H45Z" fill="#172c45"/><path d="M45.5 50h9M45.4 54h9.2M45.3 58h9.4M45.2 62h9.6M45.1 66h9.8" stroke="#36587c" stroke-width=".8"/><rect x="42" y="75" width="16" height="43" rx="2.5" fill="#c4915a"/><g fill="#8a5c30"><circle cx="47" cy="84" r="1.2"/><circle cx="54" cy="93" r=".8"/><circle cx="45" cy="101" r=".9"/><circle cx="52" cy="108" r="1.4"/><circle cx="55" cy="80" r=".6"/></g></svg>
- <span><span class="brand">Roseaux</span><h1 id="title">Mes roseaux</h1><p class="credit" hidden></p></span>
+ <div class="logocol">
+  <svg class="logo" viewBox="22 -2 56 124" aria-hidden="true"><path d="M37 4Q50 2 63 4L61 20 55 42Q54 45 54 47H46Q46 45 45 42L39 20Z" fill="#e8c77e" stroke="#a8823a" stroke-width=".7"/><path d="M44 9L48 40" stroke="#f6e0a8" stroke-width="2.5" fill="none"/><g fill="#a8823a"><circle cx="55" cy="14" r=".6"/><circle cx="52" cy="25" r=".5"/><circle cx="46" cy="18" r=".4"/></g><rect x="47" y="64" width="6" height="14" fill="#d4a62f"/><path d="M48.5 64V78" stroke="#f6dc8c" stroke-width="1.2"/><path d="M45.5 46H54.5L55 70H45Z" fill="#172c45"/><path d="M45.5 50h9M45.4 54h9.2M45.3 58h9.4M45.2 62h9.6M45.1 66h9.8" stroke="#36587c" stroke-width=".8"/><rect x="42" y="75" width="16" height="43" rx="2.5" fill="#c4915a"/><g fill="#8a5c30"><circle cx="47" cy="84" r="1.2"/><circle cx="54" cy="93" r=".8"/><circle cx="45" cy="101" r=".9"/><circle cx="52" cy="108" r="1.4"/><circle cx="55" cy="80" r=".6"/></g></svg>
+  <p class="credit">Créé par Tristan</p><p class="credit">Liam Claude</p>
+ </div>
+ <span><span class="brand">Roseaux</span><h1 id="title">Accueil</h1></span>
  <button type="button" id="theme"></button>
 </div></header><div class="thread" aria-hidden="true"></div>
 <main>
 <p class="bad" id="msg" role="alert" hidden></p>
 
-<div class="view" id="v-list">
+<div class="view" id="v-home">
+ <section><h2>Où en sont mes anches</h2><p class="mut" id="count"></p><div class="scroll"><table id="board"></table></div></section>
+</div>
+
+<div class="view" id="v-list" hidden>
  <button class="main" id="addR" type="button">Ajouter un roseau</button>
  <section>
   <div class="row">
-   <label>Plage idéale : de<input id="lo" inputmode="decimal"></label><label>à<input id="hi" inputmode="decimal"></label>
    <label>État<select id="filter"></select></label>
+   <label>Étiquette<select id="tfilter"></select></label>
    <label>Trier par<select id="sort"><option value="new">Plus récents</option><option value="up">Densité croissante</option><option value="down">Densité décroissante</option><option value="note">Meilleure note</option></select></label>
   </div>
+  <div class="row"><label>Période : du<input type="date" id="dfrom"></label><label>au<input type="date" id="dto"></label></div>
+  <p class="mut">La période porte sur la date de gougeage, sinon la date d’ajout.</p>
+  <div class="row"><label>Plage de densité idéale : de<input id="lo" inputmode="decimal"></label><label>à<input id="hi" inputmode="decimal"></label></div>
   <input id="search" type="search" placeholder="Chercher un nom ou un lot" aria-label="Chercher un nom ou un lot">
-  <div id="list"></div>
+  <div id="list" class="cards"></div>
  </section>
 </div>
 
 <form id="v-form" class="view" novalidate hidden>
- <section><details><summary>Protocole de mesure</summary>
+ <section class="span"><details><summary>Protocole de mesure</summary>
   <ol>
    <li>Pesez le roseau sec, seul : c’est la <strong>masse sèche</strong>.</li>
    <li>Posez le bac d’eau sur la balance. Descendez le peigne <strong>jusqu’à la butée</strong>, sans roseau, puis <strong>faites la tare</strong> (0).</li>
@@ -109,17 +154,20 @@ nav button[aria-current=page]{background:var(--cane);color:var(--caneink)}
   <div class="row"><label>Gougeage<input type="date" id="dg"></label><label>Façonnage<input type="date" id="df"></label></div>
   <label>Commentaires<textarea id="com" rows="3" maxlength="2000"></textarea></label>
  </fieldset>
- <fieldset id="linked"><legend>Anches faites avec ce roseau</legend><div id="rAnches"></div><button type="button" id="addFrom">Créer une anche avec ce roseau</button></fieldset>
- <p class="bad" id="err" role="alert" hidden></p>
- <div class="btns"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button></div>
+ <fieldset><legend>Étiquettes (3 maximum)</legend><div id="rtags" class="btns"></div></fieldset>
+ <fieldset id="linked"><legend>Anches faites avec ce roseau</legend><div id="rAnches" class="btns"></div><button type="button" id="addFrom">Créer une anche avec ce roseau</button></fieldset>
+ <p class="bad span" id="err" role="alert" hidden></p>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button><button type="button" id="rfiche">Sauvegarder cette fiche</button></div>
 </form>
 
 <div class="view" id="v-anches" hidden>
  <button class="main" id="addA" type="button">Ajouter une anche</button>
  <section>
-  <div class="row"><label>État<select id="afilter"></select></label><label>Trier par<select id="asort"><option value="new">Plus récentes</option><option value="note">Meilleure note</option></select></label></div>
+  <div class="row"><label>État<select id="afilter"></select></label><label>Étiquette<select id="atfilter"></select></label><label>Trier par<select id="asort"><option value="new">Plus récentes</option><option value="note">Meilleure note</option></select></label></div>
+  <div class="row"><label>Période : du<input type="date" id="afrom"></label><label>au<input type="date" id="ato"></label></div>
+  <p class="mut">La période porte sur la date de montage, sinon la date d’ajout.</p>
   <input id="asearch" type="search" placeholder="Chercher une anche, un roseau, un lot" aria-label="Chercher une anche, un roseau, un lot">
-  <div id="alist"></div>
+  <div id="alist" class="cards"></div>
  </section>
 </div>
 
@@ -129,38 +177,69 @@ nav button[aria-current=page]{background:var(--cane);color:var(--caneink)}
   <label>Roseau utilisé<select id="aroseau"></select></label>
   <p class="mut" id="ainfo"></p>
   <button type="button" id="seeR">Voir ce roseau</button>
+  <label>Instrument<select id="agear"></select></label>
  </fieldset>
  <fieldset><legend>Suivi</legend>
-  <div class="row"><label>État<select id="aetat"></select></label><label>Montage<input type="date" id="adm"></label></div>
+  <div class="row"><label>État<select id="aetat"></select></label><label>Montage<input type="date" id="adm"></label><label>Heures de jeu<input id="aheures" inputmode="decimal"></label></div>
+ </fieldset>
+ <fieldset><legend>Mesures de l’anche</legend>
+  <div class="row">
+   <label>Longueur totale (mm)<input id="alg" inputmode="decimal"></label><label>Longueur de la lame (mm)<input id="all" inputmode="decimal"></label>
+   <label>Largeur en haut (mm)<input id="alh" inputmode="decimal"></label><label>Largeur à la ligature (mm)<input id="alb" inputmode="decimal"></label>
+   <label>Ouverture du bec (mm)<input id="aouv" inputmode="decimal"></label><label>Hauteur du « coq » (Hz)<input id="ahz" inputmode="decimal"></label>
+   <label>Forme<input id="aforme" maxlength="40"></label><label>Tube<input id="atube" maxlength="40"></label><label>Fil<input id="afil" maxlength="40"></label>
+  </div>
  </fieldset>
  <fieldset><legend>Notes de jeu</legend>
   <div class="row"><label>Son<select id="ason" class="note"></select></label><label>Réponse<select id="arep" class="note"></select></label><label>Justesse<select id="ajus" class="note"></select></label></div>
   <label>Commentaires<textarea id="acom" rows="3" maxlength="2000"></textarea></label>
  </fieldset>
- <p class="bad" id="aerr" role="alert" hidden></p>
- <div class="btns"><button class="main">Enregistrer</button><button type="button" id="acancel">Annuler</button></div>
+ <fieldset><legend>Étiquettes (3 maximum)</legend><div id="atags" class="btns"></div></fieldset>
+ <p class="bad span" id="aerr" role="alert" hidden></p>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="acancel">Annuler</button><button type="button" id="afiche">Sauvegarder cette fiche</button></div>
 </form>
 
-<div class="view" id="v-lots" hidden>
+<div class="view" id="v-gear" hidden>
+ <button class="main" id="addG" type="button">Ajouter du matériel</button>
+ <section><h2>Mon matériel</h2><div id="glist" class="cards"></div></section>
+</div>
+
+<form id="v-gform" class="view" novalidate hidden>
+ <fieldset><legend>Matériel</legend>
+  <label>Nom<input id="gname" maxlength="60" placeholder="ex. Mon hautbois principal"></label>
+  <label>Catégorie<select id="gcat"></select></label>
+  <div class="row"><label>Marque<input id="gmarque" maxlength="60"></label><label>Modèle<input id="gmodele" maxlength="60"></label>
+  <label>Numéro de série<input id="gserie" maxlength="60"></label><label>Année<input id="gannee" inputmode="numeric" maxlength="4"></label>
+  <label>Matière<input id="gmat" maxlength="60" placeholder="ex. grenadille"></label></div>
+  <label>Informations (mécanisme, réglages, entretien…)<textarea id="gcom" rows="4" maxlength="2000"></textarea></label>
+ </fieldset>
+ <p class="bad span" id="gerr" role="alert" hidden></p>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="gcancel">Annuler</button><button type="button" id="gfiche">Sauvegarder cette fiche</button></div>
+</form>
+
+<div class="view" id="v-more" hidden>
+ <section><h2>Étiquettes de couleur</h2><p class="mut">Créez vos repères (bonne anche, roseau utilisable…) puis posez jusqu’à 3 couleurs sur chaque roseau ou anche.</p>
+  <div id="labelList" class="cards"></div>
+  <div class="row"><label>Nom<input id="lname" maxlength="30" placeholder="ex. À retravailler"></label><label>Couleur<input type="color" id="lcolor" value="#3b78c4"></label></div>
+  <button type="button" id="addLabel">Ajouter l’étiquette</button>
+ </section>
  <section><h2>Densité et note de jeu</h2><div id="chart"></div></section>
- <section><h2>Par lot</h2><p class="mut">Une anche est comptée « réussie » à partir de 4 sur 5 de moyenne.</p><div id="stats"></div></section>
- <section><h2>Sauvegarde</h2><p class="mut">Vos données restent sur cet appareil. Sauvegardez-les régulièrement dans Fichiers ou par e-mail.</p>
-  <div class="btns"><button id="backup">Sauvegarder</button><button id="csv">CSV roseaux</button><button id="acsv">CSV anches</button></div>
-  <label>Restaurer une sauvegarde<input type="file" id="restore" accept=".json,application/json"></label>
+ <section><h2>Par lot</h2><p class="mut">Une anche est comptée « réussie » à partir de 4 sur 5 de moyenne.</p><div id="stats" class="cards"></div></section>
+ <section><h2>Sauvegarde</h2><p class="mut">Vos données restent sur cet appareil. Pour les garder en sécurité ou les passer d’un appareil à l’autre, enregistrez le fichier dans l’app Fichiers (iCloud Drive).</p>
+  <div class="btns"><button id="backup">Tout sauvegarder</button><button id="csv">CSV roseaux</button><button id="acsv">CSV anches</button></div>
+  <label>Restaurer une sauvegarde ou une fiche<input type="file" id="restore" accept=".json,application/json"></label>
  </section>
 </div>
-<p class="credit" hidden></p>
 </main>
-<nav><button data-v="list">Roseaux</button><button data-v="anches">Anches</button><button data-v="lots">Lots</button></nav>
+<nav><button data-v="home">Accueil</button><button data-v="list">Roseaux</button><button data-v="anches">Anches</button><button data-v="gear">Matos</button><button data-v="more">Plus</button></nav>
 <script>
-const AUTEUR="Tristan"; // affiché sous le titre et en bas de page
-for(const c of document.querySelectorAll(".credit")){c.textContent="Créé par "+AUTEUR;c.hidden=!AUTEUR}
-const $=id=>document.getElementById(id),KEY="roseaux-v1",PKEY=KEY+"-plage";
-const ETATS=["Tube","Fendu","Gougé","Façonné","Utilisé","Écarté"],AETATS=["Montée","En rodage","En jeu","Terminée","Écartée"],AKEY=KEY+"-anches";
-const AF=["name","roseau","etat","dm","son","rep","jus","com"];
-const FIELDS=["name","lot","mode","m","r","diam","ep","dur","flex","etat","dg","df","com"];
-const NUMS=["m","r","diam","ep","dur","flex"];
-let reeds=[],anches=[],editing=null,aediting=null,confirming=null;
+const $=id=>document.getElementById(id),KEY="roseaux-v1",AKEY=KEY+"-anches",MKEY=KEY+"-misc",PKEY=KEY+"-plage";
+const ETATS=["Tube","Fendu","Gougé","Façonné","Utilisé","Écarté"],AETATS=["À monter","Montée","En rodage","En jeu","À gratter","Terminée","Écartée"];
+const CATS=["Hautbois","Cor anglais","Hautbois d’amour","Outil (gouge, couteau, mandrin…)","Accessoire","Autre"];
+const FIELDS=["name","lot","mode","m","r","diam","ep","dur","flex","etat","dg","df","com"],NUMS=["m","r","diam","ep","dur","flex"];
+const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil"],ANUM=["lg","ll","lh","lb","ouv","hz","heures"];
+const GF=["name","cat","marque","modele","serie","annee","mat","com"];
+let reeds=[],anches=[],misc={labels:[],gear:[],seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
 const num=s=>{s=String(s??"").trim().replace(",",".");return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
 const fr=(x,n=3)=>x.toFixed(n).replace(".",",");
 const dens=x=>x.mode==="p"?x.m/(x.m+x.r):x.m/x.r;
@@ -168,126 +247,174 @@ const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
 const note=x=>avg([x.son,x.rep,x.jus].filter(v=>v>0));
 const valid=x=>x&&typeof x.id==="string"&&x.m>0&&x.r>0&&(x.mode==="p"||x.r>x.m);
 const avalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string";
-const reedOf=a=>reeds.find(r=>r.id===a.roseau);
+const gvalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string";
+const lvalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&/^#[0-9a-f]{6}$/i.test(x.color);
+const reedOf=a=>reeds.find(r=>r.id===a.roseau),gearOf=a=>misc.gear.find(g=>g.id===a.gear),labOf=id=>misc.labels.find(l=>l.id===id);
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const iso=t=>new Date(t).toISOString().slice(0,10),rd=x=>x.dm||x.dg||x.df||iso(x.t);
+const inRange=(x,f,t)=>{const d=rd(x);return(!f||d>=f)&&(!t||d<=t)};
+const frDate=d=>d.split("-").reverse().join("/");
 const clean=n=>{for(const k of ["son","rep","jus"]){const v=+n[k];if(v>=1&&v<=5)n[k]=v;else delete n[k]}return n};
-// reprend l'ancien format (notes et montage saisis sur le roseau)
-function migrate(rs,as){
- const out=[...as];
- const nr=rs.map(old=>{const {son,rep,jus,dm,...r}=old;const had=son||rep||jus||dm||["Monté","En jeu","Terminé"].includes(r.etat);
-  if(had){const id="a-"+r.id;if(!out.some(a=>a.id===id))out.push(clean({id,t:r.t,name:String(r.name),roseau:r.id,etat:r.etat==="En jeu"?"En jeu":r.etat==="Terminé"?"Terminée":"Montée",dm:dm||"",son,rep,jus,com:r.com||""}));r.etat="Utilisé"}
-  return r});
- return [nr,out];
-}
 const el=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const btn=(t,f)=>{const b=el("button",t);b.type="button";b.onclick=f;return b};
-function say(t){$("msg").textContent=t||"";$("msg").hidden=!t;if(t)scrollTo(0,0)}
-function store(next){try{localStorage.setItem(KEY,JSON.stringify(next))}catch{return false}reeds=next;return true}
-function astore(next){try{localStorage.setItem(AKEY,JSON.stringify(next))}catch{return false}anches=next;return true}
-try{reeds=JSON.parse(localStorage.getItem(KEY)||"[]").filter(valid);anches=JSON.parse(localStorage.getItem(AKEY)||"[]").filter(avalid);
- const [r,a]=migrate(reeds,anches);if(JSON.stringify(r)!==JSON.stringify(reeds)){if(astore(a))store(r)}
+const btn=(t,f,cls)=>{const b=el("button",t,cls);b.type="button";b.onclick=f;return b};
+function say(t,keep){$("msg").textContent=t||"";$("msg").hidden=!t;if(t&&!keep)scrollTo(0,0)}
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function migrate(rs,as){const out=[...as];
+ const nr=rs.map(old=>{const{son,rep,jus,dm,...r}=old;const had=son||rep||jus||dm||["Monté","En jeu","Terminé"].includes(r.etat);
+  if(had){const id="a-"+r.id;if(!out.some(a=>a.id===id))out.push(clean({id,t:r.t,name:String(r.name),roseau:r.id,etat:r.etat==="En jeu"?"En jeu":r.etat==="Terminé"?"Terminée":"Montée",dm:dm||"",son,rep,jus,com:r.com||""}));r.etat="Utilisé"}
+  return r});return[nr,out]}
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{return false}return true};
+const store=n=>save(KEY,n)&&(reeds=n,true),astore=n=>save(AKEY,n)&&(anches=n,true),mstore=n=>save(MKEY,n)&&(misc=n,true);
+try{
+ reeds=JSON.parse(localStorage.getItem(KEY)||"[]").filter(valid);anches=JSON.parse(localStorage.getItem(AKEY)||"[]").filter(avalid);
+ const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m)misc={labels:(m.labels||[]).filter(lvalid),gear:(m.gear||[]).filter(gvalid),seeded:!!m.seeded};
+ const[r,a]=migrate(reeds,anches);if(JSON.stringify(r)!==JSON.stringify(reeds)){if(astore(a))store(r)}
+ if(!misc.seeded){mstore({seeded:true,gear:misc.gear,labels:[{id:"l1",name:"Bonne anche",color:"#3f9d5a"},{id:"l2",name:"Bon roseau",color:"#e5bd57"},{id:"l3",name:"Utilisable",color:"#3b78c4"},{id:"l4",name:"À revoir",color:"#d9722b"}]})}
 }catch{say("Les données enregistrées sont illisibles. Restaurez une sauvegarde.")}
 
-for(const e of ETATS){$("etat").add(new Option(e,e))}
-$("filter").add(new Option("Tous",""));for(const e of ETATS)$("filter").add(new Option(e,e));
-$("afilter").add(new Option("Tous",""));for(const e of AETATS){$("aetat").add(new Option(e,e));$("afilter").add(new Option(e,e))}
+const fill_sel=(id,arr,all)=>{if(all)$(id).add(new Option("Tous",""));for(const e of arr)$(id).add(new Option(e,e))};
+fill_sel("etat",ETATS);fill_sel("filter",ETATS,1);fill_sel("aetat",AETATS);fill_sel("afilter",AETATS,1);fill_sel("gcat",CATS);
 for(const s of document.querySelectorAll(".note")){s.add(new Option("–",""));for(let i=1;i<=5;i++)s.add(new Option(i+" / 5",i))}
-
+function tagFilters(){for(const id of ["tfilter","atfilter"]){const cur=$(id).value;$(id).replaceChildren(new Option("Toutes",""),...misc.labels.map(l=>new Option(l.name,l.id)));$(id).value=misc.labels.some(l=>l.id===cur)?cur:""}}
+function labs(tags){const d=el("div",null,"labs");for(const id of tags||[]){const l=labOf(id);if(!l)continue;const s=el("span",l.name,"lab");s.style.setProperty("--c",l.color);d.append(s)}return d}
+function picker(box,arr){
+ box.replaceChildren();if(!misc.labels.length){box.append(el("p","Créez d’abord des étiquettes dans l’onglet Plus.","mut"));return}
+ for(const l of misc.labels){const on=arr.includes(l.id);
+  const b=btn(l.name,()=>{const i=arr.indexOf(l.id);if(i>=0)arr.splice(i,1);else if(arr.length>=3){say("Trois étiquettes au maximum.",1);return}else arr.push(l.id);say("");picker(box,arr)},"chip"+(on?" on":""));
+  b.style.setProperty("--c",l.color);b.style.setProperty("--ct",lum(l.color)>.5?"#111":"#fff");b.setAttribute("aria-pressed",on);box.append(b)}
+}
 function show(v){
- for(const k of ["list","form","anches","aform","lots"])$("v-"+k).hidden=k!==v;
- const tab={form:"list",aform:"anches"}[v]||v;
+ for(const k of["home","list","form","anches","aform","gear","gform","more"])$("v-"+k).hidden=k!==v;
+ const tab={form:"list",aform:"anches",gform:"gear"}[v]||v;
  for(const b of document.querySelectorAll("nav button")){b.removeAttribute("aria-current");if(b.dataset.v===tab)b.setAttribute("aria-current","page")}
- $("title").textContent={list:"Mes roseaux",anches:"Mes anches",lots:"Lots et statistiques",form:editing?"Modifier le roseau":"Nouveau roseau",aform:aediting?"Modifier l’anche":"Nouvelle anche"}[v];
- confirming=null;
- if(v==="list")list();if(v==="anches")alist();if(v==="lots")lots();
- if(v==="form"){$("lots").replaceChildren(...[...new Set(reeds.map(x=>x.lot).filter(Boolean))].map(l=>new Option(l,l)));linked()}
+ $("title").textContent={home:"Accueil",list:"Mes roseaux",anches:"Mes anches",gear:"Mon matériel",more:"Plus",form:editing?"Modifier le roseau":"Nouveau roseau",aform:aediting?"Modifier l’anche":"Nouvelle anche",gform:gediting?"Modifier le matériel":"Nouveau matériel"}[v];
+ confirming=null;tagFilters();
+ if(v==="home")home();if(v==="list")list();if(v==="anches")alist();if(v==="gear")glist();if(v==="more")more();
+ if(v==="form")$("lots").replaceChildren(...[...new Set(reeds.map(x=>x.lot).filter(Boolean))].map(l=>new Option(l,l)));
+ if(v==="form")linked();
  scrollTo(0,0);
 }
 function linked(){
  $("linked").hidden=!editing;const a=anches.filter(x=>x.roseau===editing);
  $("rAnches").replaceChildren(...(a.length?a.map(x=>btn("Anche "+x.name+" · "+x.etat+(note(x)?" · "+fr(note(x),1)+"/5":""),()=>{afill(x);show("aform")})):[el("p","Aucune anche pour l’instant.","mut")]));
- $("rAnches").className="btns";
 }
-const label=r=>"Roseau "+r.name+(r.lot?" · "+r.lot:"")+" · "+fr(dens(r));
-function ainfo(){const r=reeds.find(r=>r.id===$("aroseau").value);$("seeR").hidden=!r;
- $("ainfo").textContent=r?["densité "+fr(dens(r)),r.diam&&"diamètre "+String(r.diam).replace(".",",")+" mm",r.ep&&"épaisseur "+String(r.ep).replace(".",",")+" mm",r.dur&&"dureté "+String(r.dur).replace(".",",")].filter(Boolean).join(" · "):"Aucun roseau associé."}
-function afill(x,roseau){aediting=x?.id||null;
- $("aroseau").replaceChildren(new Option("Aucun",""),...[...reeds].sort((a,b)=>b.t-a.t).map(r=>new Option(label(r),r.id)));
- for(const k of AF)$("a"+k).value=x?.[k]??"";
- if(!x){$("aetat").value="Montée";$("aroseau").value=roseau||""}$("aerr").hidden=true;ainfo()}
-function fill(x){editing=x?.id||null;for(const k of FIELDS){let v=x?.[k]??"";if(typeof v==="number")v=String(v).replace(".",",");$(k).value=v}
- if(!x){$("mode").value="v";$("etat").value="Tube"}$("err").hidden=true;check()}
+/* ---------- roseaux ---------- */
+function fill(x){editing=x?.id||null;
+ for(const k of FIELDS){let v=x?.[k]??"";if(typeof v==="number")v=String(v).replace(".",",");$(k).value=v}
+ if(!x){$("mode").value="v";$("etat").value="Tube"}
+ curTags=[...(x?.tags||[])];picker($("rtags"),curTags);$("rfiche").hidden=!x;$("err").hidden=true;check()}
 function check(){
  const m=num($("m").value),r=num($("r").value),p=$("mode").value==="p";
  $("rl").textContent=p?"Lecture en poussant (g)":"Lecture, immergé (g)";
  let f=p?"sec ÷ (sec + poussée)":"masse sèche ÷ lecture";const ok=m>0&&r>0&&(p||r>m);
  if(m>0&&r>0&&!ok)f="La lecture doit dépasser la masse sèche. Vérifiez la tare.";
- $("formula").textContent=f;$("out").textContent=ok?fr(dens({mode:p?"p":"v",m,r})):"–";return ok;
-}
+ $("formula").textContent=f;$("out").textContent=ok?fr(dens({mode:p?"p":"v",m,r})):"–";return ok}
 $("v-form").addEventListener("input",check);
 $("v-form").onsubmit=e=>{
  e.preventDefault();const fail=t=>{$("err").textContent=t;$("err").hidden=false};
  if(!check())return fail("Vérifiez la masse sèche et la lecture.");
- const old=reeds.find(a=>a.id===editing),x={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:old?old.t:Date.now()};
+ const old=reeds.find(a=>a.id===editing),x={id:editing||newId(),t:old?old.t:Date.now()};
  for(const k of FIELDS){const raw=$(k).value.trim();if(NUMS.includes(k)){if(raw){const n=num(raw);if(isNaN(n))return fail("Une mesure n’est pas un nombre : « "+raw+" ».");x[k]=n}}else x[k]=raw}
- x.name=x.name||String(reeds.length+1);
- if(!store([...reeds.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil. Vérifiez l’espace et la navigation privée.");
- fill(null);say("");show("list");
-};
+ x.name=x.name||String(reeds.length+1);x.tags=[...curTags];
+ if(!store([...reeds.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil.");
+ fill(null);say("");show("list")};
 $("cancel").onclick=()=>{fill(null);show("list")};
 $("addR").onclick=()=>{fill(null);show("form")};
-// l'anche se crée à partir du roseau enregistré
-$("addFrom").onclick=()=>{const id=editing;afill(null,id);show("aform")};
-$("addA").onclick=()=>{afill(null);show("aform")};
-$("acancel").onclick=()=>show("anches");
-$("aroseau").onchange=ainfo;
-$("seeR").onclick=()=>{const r=reeds.find(r=>r.id===$("aroseau").value);if(r){fill(r);show("form")}};
-$("v-aform").onsubmit=e=>{
- e.preventDefault();const fail=t=>{$("aerr").textContent=t;$("aerr").hidden=false};
- const old=anches.find(a=>a.id===aediting),x={id:aediting||newId(),t:old?old.t:Date.now()};
- for(const k of AF)x[k]=$("a"+k).value.trim();
- x.name=x.name||String(anches.length+1);clean(x);
- if(!astore([...anches.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil.");
- const r=reedOf(x);
- if(r&&r.etat!=="Utilisé")store(reeds.map(y=>y.id===r.id?{...y,etat:"Utilisé"}:y));
- say("");show("anches");
-};
+$("addFrom").onclick=()=>{afill(null,editing);show("aform")};
+$("rfiche").onclick=()=>{const r=reeds.find(a=>a.id===editing);if(r)fiche("roseau-"+r.name,{reeds:[r],anches:anches.filter(a=>a.roseau===r.id)})};
 function actions(x,open,del,redraw,warn){
  const b=el("div",null,"btns");
  if(confirming===x.id)b.append(el("span",warn,"mut"),btn("Oui, supprimer",()=>{confirming=null;del();redraw()}),btn("Garder",()=>{confirming=null;redraw()}));
  else b.append(btn("Voir et modifier",open),btn("Supprimer",()=>{confirming=x.id;redraw()}));
- return b;
-}
+ return b}
+function card(x,o){
+ const c=el("div",null,"card"),i=el("div");i.append(el("strong",o.title));
+ for(const l of o.lines)if(l)i.append(el("div",l,"mut"));
+ const cols=(x.tags||[]).map(labOf).filter(Boolean).map(l=>l.color);
+ if(cols.length){i.append(labs(x.tags));c.style.backgroundImage="linear-gradient(90deg,"+cols.map((k,n)=>`${k} ${n*6}px ${n*6+5}px,transparent ${n*6+5}px ${n*6+6}px`).join(",")+")";c.style.paddingLeft=(cols.length*6+10)+"px"}
+ c.append(i,el("div",o.right,"d"),actions(x,o.open,o.del,o.redraw,o.warn));return c}
+const notes=r=>anches.filter(a=>a.roseau===r.id).map(note).filter(Boolean),best=r=>notes(r).length?Math.max(...notes(r)):null;
+const lo_=()=>num($("lo").value),hi_=()=>num($("hi").value);
+function list(){
+ const lo=lo_(),hi=hi_(),q=$("search").value.toLowerCase(),f=$("filter").value,t=$("tfilter").value,s=$("sort").value;
+ const a=reeds.filter(x=>(!f||x.etat===f)&&(!t||(x.tags||[]).includes(t))&&inRange(x,$("dfrom").value,$("dto").value)&&((x.name||"")+" "+(x.lot||"")).toLowerCase().includes(q));
+ a.sort((a,b)=>s==="up"?dens(a)-dens(b):s==="down"?dens(b)-dens(a):s==="note"?(best(b)||0)-(best(a)||0):b.t-a.t);
+ $("list").replaceChildren();
+ if(!a.length)$("list").append(el("p",reeds.length?"Aucun roseau ne correspond.":"Aucun roseau pour l’instant. Touchez « Ajouter un roseau ».","mut"));
+ for(const x of a){const d=dens(x),n=best(x),k=anches.filter(y=>y.roseau===x.id).length;
+  const c=card(x,{title:"Roseau "+x.name+(d>=lo&&d<=hi?" · dans ma plage":""),lines:[[x.lot,x.etat,k&&k+" anche(s)",n&&"meilleure note "+fr(n,1)+"/5"].filter(Boolean).join(" · "),x.com],right:fr(d),
+   open:()=>{fill(x);show("form")},del:()=>{if(astore(anches.map(a=>a.roseau===x.id?{...a,roseau:""}:a)))store(reeds.filter(a=>a.id!==x.id))},redraw:list,warn:k?"Supprimer ? Ses "+k+" anche(s) resteront, sans roseau.":"Supprimer ce roseau ?"});
+  $("list").append(c)}}
+/* ---------- anches ---------- */
+const label=r=>"Roseau "+r.name+(r.lot?" · "+r.lot:"")+" · "+fr(dens(r));
+function ainfo(){const r=reeds.find(r=>r.id===$("aroseau").value);$("seeR").hidden=!r;
+ $("ainfo").textContent=r?["densité "+fr(dens(r)),r.diam&&"diamètre "+String(r.diam).replace(".",",")+" mm",r.ep&&"épaisseur "+String(r.ep).replace(".",",")+" mm",r.dur&&"dureté "+String(r.dur).replace(".",",")].filter(Boolean).join(" · "):"Aucun roseau associé."}
+function afill(x,roseau){aediting=x?.id||null;
+ $("aroseau").replaceChildren(new Option("Aucun",""),...[...reeds].sort((a,b)=>b.t-a.t).map(r=>new Option(label(r),r.id)));
+ $("agear").replaceChildren(new Option("Aucun",""),...misc.gear.map(g=>new Option(g.name+(g.marque?" · "+g.marque:""),g.id)));
+ for(const k of AF){let v=x?.[k]??"";if(ANUM.includes(k)&&v!=="")v=String(v).replace(".",",");$("a"+k).value=v}
+ if(!x){$("aetat").value="Montée";$("aroseau").value=roseau||""}
+ acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=!x;$("aerr").hidden=true;ainfo()}
+$("acancel").onclick=()=>show("anches");$("addA").onclick=()=>{afill(null);show("aform")};
+$("aroseau").onchange=ainfo;
+$("seeR").onclick=()=>{const r=reeds.find(r=>r.id===$("aroseau").value);if(r){fill(r);show("form")}};
+$("afiche").onclick=()=>{const a=anches.find(x=>x.id===aediting);if(a){const r=reedOf(a),g=gearOf(a);fiche("anche-"+a.name,{anches:[a],reeds:r?[r]:[],gear:g?[g]:[]})}};
+$("v-aform").onsubmit=e=>{
+ e.preventDefault();const fail=t=>{$("aerr").textContent=t;$("aerr").hidden=false};
+ const old=anches.find(a=>a.id===aediting),x={id:aediting||newId(),t:old?old.t:Date.now()};
+ for(const k of AF){const raw=$("a"+k).value.trim();if(ANUM.includes(k)){if(raw){const n=num(raw);if(isNaN(n))return fail("Une mesure n’est pas un nombre : « "+raw+" ».");x[k]=n}}else x[k]=raw}
+ x.name=x.name||String(anches.length+1);x.tags=[...acurTags];clean(x);
+ if(!astore([...anches.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil.");
+ const r=reedOf(x);if(r&&r.etat!=="Utilisé")store(reeds.map(y=>y.id===r.id?{...y,etat:"Utilisé"}:y));
+ say("");show("anches")};
 function alist(){
- const q=$("asearch").value.toLowerCase(),f=$("afilter").value,s=$("asort").value;
- const a=anches.filter(x=>{const r=reedOf(x);return (!f||x.etat===f)&&[x.name,r?.name,r?.lot].join(" ").toLowerCase().includes(q)});
+ const q=$("asearch").value.toLowerCase(),f=$("afilter").value,t=$("atfilter").value,s=$("asort").value;
+ const a=anches.filter(x=>{const r=reedOf(x);return(!f||x.etat===f)&&(!t||(x.tags||[]).includes(t))&&inRange(x,$("afrom").value,$("ato").value)&&[x.name,r?.name,r?.lot].join(" ").toLowerCase().includes(q)});
  a.sort((a,b)=>s==="note"?(note(b)||0)-(note(a)||0):b.t-a.t);
  $("alist").replaceChildren();
  if(!a.length)$("alist").append(el("p",anches.length?"Aucune anche ne correspond.":"Aucune anche pour l’instant. Touchez « Ajouter une anche ».","mut"));
- for(const x of a){
-  const c=el("div",null,"card"),i=el("div"),r=reedOf(x),n=note(x);
-  i.append(el("strong","Anche "+x.name),el("div",[x.etat,x.dm&&"montée le "+x.dm.split("-").reverse().join("/")].filter(Boolean).join(" · "),"mut"),el("div",r?label(r):"Sans roseau associé","mut"));
-  if(x.com)i.append(el("div",x.com,"mut"));
-  c.append(i,el("div",n?fr(n,1)+"/5":"–","d"),actions(x,()=>{afill(x);show("aform")},()=>astore(anches.filter(a=>a.id!==x.id)),alist,"Supprimer cette anche ?"));
-  $("alist").append(c);
- }
-}
-const notes=r=>anches.filter(a=>a.roseau===r.id).map(note).filter(Boolean),best=r=>notes(r).length?Math.max(...notes(r)):null;
-function list(){
- const lo=num($("lo").value),hi=num($("hi").value),q=$("search").value.toLowerCase(),f=$("filter").value,s=$("sort").value;
- const a=reeds.filter(x=>(!f||x.etat===f)&&((x.name||"")+" "+(x.lot||"")).toLowerCase().includes(q));
- a.sort((a,b)=>s==="up"?dens(a)-dens(b):s==="down"?dens(b)-dens(a):s==="note"?(best(b)||0)-(best(a)||0):b.t-a.t);
- $("list").replaceChildren();
- if(!a.length)$("list").append(el("p",reeds.length?"Aucun roseau ne correspond.":"Aucun roseau pour l’instant. Touchez « Ajouter ».","mut"));
- for(const x of a){
-  const c=el("div",null,"card"),i=el("div"),d=dens(x);i.append(el("strong","Roseau "+x.name));
-  if(d>=lo&&d<=hi)i.append(el("span","dans ma plage","tag"));
-  const n=best(x),k=anches.filter(a=>a.roseau===x.id).length;i.append(el("div",[x.lot,x.etat,k&&k+" anche(s)",n&&"meilleure note "+fr(n,1)+"/5"].filter(Boolean).join(" · "),"mut"));
-  if(x.com)i.append(el("div",x.com,"mut"));
-  c.append(i,el("div",fr(d),"d"),actions(x,()=>{fill(x);show("form")},()=>{if(astore(anches.map(a=>a.roseau===x.id?{...a,roseau:""}:a)))store(reeds.filter(a=>a.id!==x.id));if(editing===x.id)fill(null)},list,k?"Supprimer ? Ses "+k+" anche(s) resteront, sans roseau associé.":"Supprimer ce roseau ?"));$("list").append(c);
- }
-}
-function lots(){
+ for(const x of a){const r=reedOf(x),g=gearOf(x),n=note(x);
+  const meas=[x.ouv&&"ouverture "+String(x.ouv).replace(".",",")+" mm",x.hz&&String(x.hz).replace(".",",")+" Hz",x.heures&&String(x.heures).replace(".",",")+" h de jeu"].filter(Boolean).join(" · ");
+  $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,meas,x.com],right:n?fr(n,1)+"/5":"–",
+   open:()=>{afill(x);show("aform")},del:()=>astore(anches.filter(a=>a.id!==x.id)),redraw:alist,warn:"Supprimer cette anche ?"}))}}
+/* ---------- matériel ---------- */
+function gfill(x){gediting=x?.id||null;for(const k of GF)$("g"+k).value=x?.[k]??"";if(!x)$("gcat").value=CATS[0];$("gfiche").hidden=!x;$("gerr").hidden=true}
+$("addG").onclick=()=>{gfill(null);show("gform")};$("gcancel").onclick=()=>show("gear");
+$("gfiche").onclick=()=>{const g=misc.gear.find(x=>x.id===gediting);if(g)fiche("materiel-"+g.name,{gear:[g]})};
+$("v-gform").onsubmit=e=>{
+ e.preventDefault();const old=misc.gear.find(g=>g.id===gediting),x={id:gediting||newId(),t:old?old.t:Date.now()};
+ for(const k of GF)x[k]=$("g"+k).value.trim();
+ if(!x.name)x.name=[x.marque,x.modele].filter(Boolean).join(" ")||x.cat;
+ if(!mstore({...misc,gear:[...misc.gear.filter(g=>g.id!==x.id),x]})){$("gerr").textContent="Impossible d’enregistrer sur cet appareil.";$("gerr").hidden=false;return}
+ show("gear")};
+function glist(){
+ const a=[...misc.gear].sort((a,b)=>b.t-a.t);$("glist").replaceChildren();
+ if(!a.length)$("glist").append(el("p","Ajoutez votre hautbois, vos outils et accessoires avec leur marque et numéro de série.","mut"));
+ for(const g of a){const n=anches.filter(x=>x.gear===g.id).length;
+  $("glist").append(card(g,{title:g.name,lines:[g.cat,[g.marque,g.modele].filter(Boolean).join(" "),g.serie&&"série "+g.serie,g.annee&&"année "+g.annee,g.mat,n&&n+" anche(s) jouée(s)",g.com],right:g.cat.split(" ")[0],
+   open:()=>{gfill(g);show("gform")},del:()=>mstore({...misc,gear:misc.gear.filter(x=>x.id!==g.id)}),redraw:glist,warn:"Supprimer ce matériel ?"}))}}
+/* ---------- accueil ---------- */
+function home(){
+ $("count").textContent=reeds.length+" roseau(x) · "+anches.length+" anche(s)";
+ const t=$("board");t.replaceChildren();const h=el("tr");for(const c of["","Anches","Roseaux"])h.append(el("th",c));t.append(h);
+ const row=(name,as,rs)=>{const r=el("tr"),th=el("th",name+" ("+as.length+")");const ca=el("td"),cr=el("td");
+  for(const a of as)ca.append(btn(a.name,()=>{afill(a);show("aform")},"mini"));
+  for(const x of rs)cr.append(btn(x.name,()=>{fill(x);show("form")},"mini"));
+  if(!as.length)ca.append(el("span","–","mut"));if(!rs.length)cr.append(el("span","–","mut"));r.append(th,ca,cr);t.append(r)};
+ for(const st of["En jeu","En rodage","À gratter","À monter"]){const as=anches.filter(a=>a.etat===st);
+  row(st,as,[...new Set(as.map(a=>a.roseau))].map(id=>reeds.find(r=>r.id===id)).filter(Boolean))}
+ const prep=reeds.filter(r=>["Tube","Fendu","Gougé","Façonné"].includes(r.etat));
+ const r=el("tr"),th=el("th","Roseaux en préparation ("+prep.length+")"),c0=el("td"),c1=el("td");
+ for(const x of prep)c1.append(btn(x.name,()=>{fill(x);show("form")},"mini"));if(!prep.length)c1.append(el("span","–","mut"));c0.append(el("span","–","mut"));r.append(th,c0,c1);t.append(r)}
+/* ---------- plus : stats, étiquettes, sauvegarde ---------- */
+function more(){
+ const L=$("labelList");L.replaceChildren();
+ for(const l of misc.labels){const row=el("div",null,"lrow"),c=el("input");c.type="color";c.value=l.color;c.setAttribute("aria-label","Couleur de "+l.name);
+  const n=el("input");n.value=l.name;n.maxLength=30;n.setAttribute("aria-label","Nom de l’étiquette");
+  const upd=()=>mstore({...misc,labels:misc.labels.map(x=>x.id===l.id?{...x,name:n.value.trim()||l.name,color:c.value}:x)});
+  c.onchange=upd;n.onchange=upd;
+  const d=confirming===l.id?btn("Oui, supprimer",()=>{confirming=null;const id=l.id,rm=x=>x.tags?{...x,tags:x.tags.filter(t=>t!==id)}:x;astore(anches.map(rm));store(reeds.map(rm));mstore({...misc,labels:misc.labels.filter(x=>x.id!==id)});more()}):btn("Supprimer",()=>{confirming=l.id;more()});
+  row.append(c,n,d);L.append(row)}
  const pts=anches.filter(a=>note(a)&&reedOf(a)).map(a=>({n:note(a),d:dens(reedOf(a))})),ch=$("chart");ch.replaceChildren();
  if(!pts.length)ch.append(el("p","Notez au moins une anche associée à un roseau pour voir le graphique.","mut"));
  else{const ds=pts.map(p=>p.d),min=Math.min(...ds)-.02,max=Math.max(...ds)+.02,X=d=>40+(d-min)/(max-min)*270,Y=n=>170-(n-1)*38;
@@ -296,39 +423,46 @@ function lots(){
   h+=`<text x="30" y="194">${fr(min,2)}</text><text x="320" y="194" text-anchor="end">${fr(max,2)}</text><text x="175" y="194" text-anchor="middle">densité</text>`;
   ch.innerHTML=`<svg viewBox="0 0 330 200" role="img" aria-label="Note de jeu selon la densité">${h}</svg>`;
   const good=pts.filter(x=>x.n>=4).map(x=>x.d);
-  if(good.length)ch.append(el("p",`Anches réussies : ${good.length}, densité de ${fr(Math.min(...good))} à ${fr(Math.max(...good))}, moyenne ${fr(avg(good))}.`));}
+  if(good.length)ch.append(el("p",`Anches réussies : ${good.length}, densité de ${fr(Math.min(...good))} à ${fr(Math.max(...good))}, moyenne ${fr(avg(good))}.`))}
  const g=new Map();for(const x of reeds){const k=x.lot||"Sans lot";g.set(k,[...(g.get(k)||[]),x])}
  $("stats").replaceChildren();if(!g.size)$("stats").append(el("p","Aucun lot pour l’instant.","mut"));
- for(const [k,a] of g){const mine=anches.filter(y=>a.some(r=>r.id===y.roseau)),ns=mine.map(note).filter(Boolean),c=el("div",null,"card"),i=el("div");
+ for(const[k,a]of g){const mine=anches.filter(y=>a.some(r=>r.id===y.roseau)),ns=mine.map(note).filter(Boolean),c=el("div",null,"card"),i=el("div");
   i.append(el("strong",k),el("div",`${a.length} roseau(x) · ${mine.length} anche(s) · ${ns.filter(n=>n>=4).length} réussie(s)`+(ns.length?` · note ${fr(avg(ns),1)}/5`:""),"mut"));
-  c.append(i,el("div",fr(avg(a.map(dens))),"d"));$("stats").append(c)}
-}
+  c.append(i,el("div",fr(avg(a.map(dens))),"d"));$("stats").append(c)}}
+$("addLabel").onclick=()=>{const n=$("lname").value.trim();if(!n){say("Donnez un nom à l’étiquette.");return}
+ mstore({...misc,labels:[...misc.labels,{id:newId(),name:n,color:$("lcolor").value}]});$("lname").value="";say("");more()};
 async function give(name,text,type){
  const file=new File([text],name,{type});
  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
- const a=el("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-}
-const day=()=>new Date().toISOString().slice(0,10);
-$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:2,reeds,anches}),"application/json");
-const q=v=>{let s=typeof v==="number"?String(v).replace(".",","):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-const csv=(name,rows)=>give(`${name}-${day()}.csv`,"\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");
-$("csv").onclick=()=>csv("roseaux",[["Nom","Lot","Méthode (v=peigne, p=flottant)","Masse (g)","Lecture (g)","Diamètre","Épaisseur","Dureté","Flexibilité","État","Gougeage","Façonnage","Commentaires","Densité"],...reeds.map(x=>[...FIELDS.map(k=>x[k]),+dens(x).toFixed(3)])]);
-$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Roseau","Lot","Densité"],...anches.map(a=>{const r=reedOf(a);return [a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,r?.name,r?.lot,r?+dens(r).toFixed(3):""]})]);
+ const a=el("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const day=()=>new Date().toISOString().slice(0,10),slug=s=>String(s).normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"fiche";
+function fiche(name,d){const used=new Set([...(d.reeds||[]),...(d.anches||[])].flatMap(x=>x.tags||[]));
+ give(`roseaux-${slug(name)}-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds:[],anches:[],gear:[],...d,labels:misc.labels.filter(l=>used.has(l.id))}),"application/json")}
+$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds,anches,labels:misc.labels,gear:misc.gear}),"application/json");
+const q=v=>{let s=typeof v==="number"?String(v).replace(".",","):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+const csv=(name,rows)=>give(`${name}-${day()}.csv`,"﻿"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");
+$("csv").onclick=()=>csv("roseaux",[["Nom","Lot","Méthode (v=peigne, p=flottant)","Masse (g)","Lecture (g)","Diamètre","Épaisseur","Dureté","Flexibilité","État","Gougeage","Façonnage","Commentaires","Densité","Étiquettes"],...reeds.map(x=>[...FIELDS.map(k=>x[k]),+dens(x).toFixed(3),(x.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")])]);
+$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Longueur totale","Longueur lame","Largeur haut","Largeur ligature","Ouverture","Hz","Heures","Forme","Tube","Fil","Roseau","Lot","Densité","Instrument","Étiquettes"],...anches.map(a=>{const r=reedOf(a);return[a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,a.lg,a.ll,a.lh,a.lb,a.ouv,a.hz,a.heures,a.forme,a.tube,a.fil,r?.name,r?.lot,r?+dens(r).toFixed(3):"",gearOf(a)?.name,(a.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")]})]);
 $("restore").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const d=JSON.parse(await f.text());if(d.app!=="roseaux")throw 0;
-  const [nr,na]=migrate(d.reeds.filter(valid),(d.anches||[]).filter(avalid).map(a=>clean({...a})));
-  const merge=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()];
-  if(!store(merge(reeds,nr))||!astore(merge(anches,na)))throw 0;lots();say(nr.length+" roseau(x) et "+na.length+" anche(s) restaurés.")}
- catch{say("Ce fichier n’a pas pu être restauré. Choisissez une sauvegarde .json de Roseaux.")}
- e.target.value="";
-};
+  const[nr,na]=migrate((d.reeds||[]).filter(valid),(d.anches||[]).filter(avalid).map(a=>clean({...a})));
+  const mg=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()];
+  const ng=(d.gear||[]).filter(gvalid),nl=(d.labels||[]).filter(lvalid);
+  if(!store(mg(reeds,nr))||!astore(mg(anches,na))||!mstore({...misc,gear:mg(misc.gear,ng),labels:mg(misc.labels,nl)}))throw 0;
+  more();say(nr.length+" roseau(x), "+na.length+" anche(s) et "+ng.length+" matériel restaurés.")}
+ catch{say("Ce fichier n’a pas pu être restauré. Choisissez un fichier .json de Roseaux.")}
+ e.target.value=""};
 try{const p=JSON.parse(localStorage.getItem(PKEY))||[];$("lo").value=p[0]||"";$("hi").value=p[1]||""}catch{}
-for(const i of ["lo","hi"])$(i).oninput=()=>{try{localStorage.setItem(PKEY,JSON.stringify([$("lo").value,$("hi").value]))}catch{}list()};
-for(const i of ["search","filter","sort"])$(i).oninput=list;
-for(const i of ["asearch","afilter","asort"])$(i).oninput=alist;
+for(const i of["lo","hi"])$(i).oninput=()=>{save(PKEY,[$("lo").value,$("hi").value]);list()};
+for(const i of["search","filter","tfilter","sort","dfrom","dto"])$(i).oninput=list;
+for(const i of["asearch","afilter","atfilter","asort","afrom","ato"])$(i).oninput=alist;
 for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{say("");show(b.dataset.v)};
-fill(null);show("list");
+/* la barre du bas se cache pendant la saisie (clavier) */
+const typing=e=>e.matches?.("input:not([type=file]),select,textarea");
+addEventListener("focusin",e=>{if(typing(e.target))document.body.classList.add("typing")});
+addEventListener("focusout",()=>setTimeout(()=>{if(!typing(document.activeElement||document.body))document.body.classList.remove("typing")},80));
+fill(null);gfill(null);show("home");
 const root=document.documentElement,sombre=matchMedia("(prefers-color-scheme: dark)");
 const isNight=()=>root.dataset.theme?root.dataset.theme==="dark":sombre.matches;
 const themeLabel=()=>$("theme").textContent=isNight()?"☀︎ Jour":"☾ Nuit";
