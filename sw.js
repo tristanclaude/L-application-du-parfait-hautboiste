@@ -1,4 +1,4 @@
-const C="roseaux-3",F=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const C="roseaux-6",F=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
 // réseau d'abord (mises à jour), cache si hors ligne
