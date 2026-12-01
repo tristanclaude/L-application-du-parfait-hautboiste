@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roseaux</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Roseaux">
+<meta name="theme-color" content="#eef0ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141716" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#eef0ee;--panel:#fbfcfb;--fg:#1d211f;--mut:#5d6661;--line:#cfd5d1;--ac:#6e5a12;--cane:#d9bd5b;--on:#fff;--bad:#a32f22;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141716;--panel:#1e2321;--fg:#e8ebe8;--mut:#9ca69f;--line:#363e3a;--ac:#e0c566;--cane:#8d7628;--on:#17170f;--bad:#ff9b8c}}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:calc(env(safe-area-inset-top) + 16px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 90px) max(16px,env(safe-area-inset-left))}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.2}h1{font-size:28px}h2{font-size:19px}
+p{margin:0}.mut{color:var(--mut);font-size:13px}
+section,fieldset{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;display:grid;gap:12px;min-width:0}
+legend{font:600 17px Georgia,serif;float:left;padding:0;width:100%}
+form,.view{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:500;font-size:13px;align-content:start;min-width:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0;min-height:44px;box-sizing:border-box}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+button.main{background:var(--ac);border-color:var(--ac);color:var(--on)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.res{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.res b{font:600 44px/1 Georgia,serif;color:var(--ac)}
+.bad{color:var(--bad);font-weight:500}
+.card{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;overflow-wrap:anywhere}
+.card .d{font:600 24px/1.2 Georgia,serif}.card .btns{grid-column:1/-1}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--cane);color:var(--fg);border-radius:99px;padding:0 8px;margin-left:6px}
+svg{width:100%;height:auto}svg text{fill:var(--mut);font-size:11px}svg line{stroke:var(--line)}svg circle{fill:var(--ac)}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(8px,env(safe-area-inset-left));gap:6px}
+nav button{flex:1;border:0}nav button[aria-current=page]{background:var(--ac);color:var(--on)}
+</style></head><body>
+<main>
+<h1 id="title">Mes roseaux</h1>
+<p class="bad" id="msg" role="alert" hidden></p>
+
+<div class="view" id="v-list">
+ <section>
+  <div class="row">
+   <label>Plage idéale : de<input id="lo" inputmode="decimal"></label><label>à<input id="hi" inputmode="decimal"></label>
+   <label>État<select id="filter"></select></label>
+   <label>Trier par<select id="sort"><option value="new">Plus récents</option><option value="up">Densité croissante</option><option value="down">Densité décroissante</option><option value="note">Meilleure note</option></select></label>
+  </div>
+  <input id="search" type="search" placeholder="Chercher un nom ou un lot" aria-label="Chercher un nom ou un lot">
+  <div id="list"></div>
+ </section>
+</div>
+
+<form id="v-form" class="view" novalidate hidden>
+ <fieldset><legend>Roseau et densité</legend>
+  <div class="row"><label>Nom ou numéro<input id="name" maxlength="60"></label><label>Lot ou fournisseur<input id="lot" maxlength="60" list="lots"></label></div><datalist id="lots"></datalist>
+  <label>Façon de tarer<select id="mode"><option value="v">Peigne immergé, sans roseau</option><option value="p">Roseau flottant, puis on le pousse</option></select></label>
+  <div class="row"><label>Masse sèche (g)<input id="m" inputmode="decimal"></label><label><span id="rl"></span><input id="r" inputmode="decimal"></label></div>
+  <div class="res" aria-live="polite"><b id="out">–</b><span class="mut" id="formula"></span></div>
+ </fieldset>
+ <fieldset><legend>Autres mesures</legend>
+  <div class="row"><label>Diamètre (mm)<input id="diam" inputmode="decimal"></label><label>Épaisseur (mm)<input id="ep" inputmode="decimal"></label>
+  <label>Dureté (votre appareil)<input id="dur" inputmode="decimal"></label><label>Flexibilité (votre appareil)<input id="flex" inputmode="decimal"></label></div>
+ </fieldset>
+ <fieldset><legend>Suivi de l’anche</legend>
+  <label>État<select id="etat"></select></label>
+  <div class="row"><label>Gougeage<input type="date" id="dg"></label><label>Façonnage<input type="date" id="df"></label><label>Montage<input type="date" id="dm"></label></div>
+ </fieldset>
+ <fieldset><legend>Notes de jeu</legend>
+  <div class="row"><label>Son<select id="son" class="note"></select></label><label>Réponse<select id="rep" class="note"></select></label><label>Justesse<select id="jus" class="note"></select></label></div>
+  <label>Commentaires<textarea id="com" rows="3" maxlength="2000"></textarea></label>
+ </fieldset>
+ <p class="bad" id="err" role="alert" hidden></p>
+ <div class="btns"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button></div>
+</form>
+
+<div class="view" id="v-lots" hidden>
+ <section><h2>Densité et note de jeu</h2><div id="chart"></div></section>
+ <section><h2>Par lot</h2><p class="mut">Une anche est comptée « réussie » à partir de 4 sur 5 de moyenne.</p><div id="stats"></div></section>
+ <section><h2>Sauvegarde</h2><p class="mut">Vos données restent sur cet appareil. Sauvegardez-les régulièrement dans Fichiers ou par e-mail.</p>
+  <div class="btns"><button id="backup">Sauvegarder</button><button id="csv">Exporter en CSV</button></div>
+  <label>Restaurer une sauvegarde<input type="file" id="restore" accept=".json,application/json"></label>
+ </section>
+</div>
+</main>
+<nav><button data-v="list">Roseaux</button><button data-v="form">Ajouter</button><button data-v="lots">Lots</button></nav>
+<script>
+const $=id=>document.getElementById(id),KEY="roseaux-v1",PKEY=KEY+"-plage";
+const ETATS=["Tube","Fendu","Gougé","Façonné","Monté","En jeu","Terminé","Écarté"];
+const FIELDS=["name","lot","mode","m","r","diam","ep","dur","flex","etat","dg","df","dm","son","rep","jus","com"];
+const NUMS=["m","r","diam","ep","dur","flex","son","rep","jus"];
+let reeds=[],editing=null,confirming=null;
+const num=s=>{s=String(s??"").trim().replace(",",".");return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
+const fr=(x,n=3)=>x.toFixed(n).replace(".",",");
+const dens=x=>x.mode==="p"?x.m/(x.m+x.r):x.m/x.r;
+const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+const note=x=>avg([x.son,x.rep,x.jus].filter(v=>v>0));
+const valid=x=>x&&typeof x.id==="string"&&x.m>0&&x.r>0&&(x.mode==="p"||x.r>x.m);
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(t,f)=>{const b=el("button",t);b.type="button";b.onclick=f;return b};
+function say(t){$("msg").textContent=t||"";$("msg").hidden=!t;if(t)scrollTo(0,0)}
+function store(next){try{localStorage.setItem(KEY,JSON.stringify(next))}catch{return false}reeds=next;return true}
+try{const a=JSON.parse(localStorage.getItem(KEY)||"[]");reeds=a.filter(valid)}catch{say("La liste enregistrée est illisible. Restaurez une sauvegarde.")}
+
+for(const e of ETATS){$("etat").add(new Option(e,e))}
+$("filter").add(new Option("Tous",""));for(const e of ETATS)$("filter").add(new Option(e,e));
+for(const s of document.querySelectorAll(".note")){s.add(new Option("–",""));for(let i=1;i<=5;i++)s.add(new Option(i+" / 5",i))}
+
+function show(v){
+ for(const k of ["list","form","lots"])$("v-"+k).hidden=k!==v;
+ for(const b of document.querySelectorAll("nav button"))b.toggleAttribute("aria-current",false),b.dataset.v===v&&b.setAttribute("aria-current","page");
+ $("title").textContent=v==="list"?"Mes roseaux":v==="lots"?"Lots et statistiques":editing?"Modifier le roseau":"Nouveau roseau";
+ if(v==="list")list();if(v==="lots")lots();
+ if(v==="form")$("lots").replaceChildren(...[...new Set(reeds.map(x=>x.lot).filter(Boolean))].map(l=>new Option(l,l)));
+ scrollTo(0,0);
+}
+function fill(x){editing=x?.id||null;for(const k of FIELDS){let v=x?.[k]??"";if(typeof v==="number"&&!["son","rep","jus"].includes(k))v=String(v).replace(".",",");$(k).value=v}
+ if(!x){$("mode").value="v";$("etat").value="Tube"}$("err").hidden=true;check()}
+function check(){
+ const m=num($("m").value),r=num($("r").value),p=$("mode").value==="p";
+ $("rl").textContent=p?"Lecture en poussant (g)":"Lecture, immergé (g)";
+ let f=p?"sec ÷ (sec + poussée)":"masse sèche ÷ lecture";const ok=m>0&&r>0&&(p||r>m);
+ if(m>0&&r>0&&!ok)f="La lecture doit dépasser la masse sèche. Vérifiez la tare.";
+ $("formula").textContent=f;$("out").textContent=ok?fr(dens({mode:p?"p":"v",m,r})):"–";return ok;
+}
+$("v-form").addEventListener("input",check);
+$("v-form").onsubmit=e=>{
+ e.preventDefault();const fail=t=>{$("err").textContent=t;$("err").hidden=false};
+ if(!check())return fail("Vérifiez la masse sèche et la lecture.");
+ const old=reeds.find(a=>a.id===editing),x={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:old?old.t:Date.now()};
+ for(const k of FIELDS){const raw=$(k).value.trim();if(NUMS.includes(k)){if(raw){const n=num(raw);if(isNaN(n))return fail("Une mesure n’est pas un nombre : « "+raw+" ».");x[k]=n}}else x[k]=raw}
+ x.name=x.name||String(reeds.length+1);
+ if(!store([...reeds.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil. Vérifiez l’espace et la navigation privée.");
+ fill(null);say("");show("list");
+};
+$("cancel").onclick=()=>{fill(null);show("list")};
+function list(){
+ const lo=num($("lo").value),hi=num($("hi").value),q=$("search").value.toLowerCase(),f=$("filter").value,s=$("sort").value;
+ const a=reeds.filter(x=>(!f||x.etat===f)&&((x.name||"")+" "+(x.lot||"")).toLowerCase().includes(q));
+ a.sort((a,b)=>s==="up"?dens(a)-dens(b):s==="down"?dens(b)-dens(a):s==="note"?(note(b)||0)-(note(a)||0):b.t-a.t);
+ $("list").replaceChildren();
+ if(!a.length)$("list").append(el("p",reeds.length?"Aucun roseau ne correspond.":"Aucun roseau pour l’instant. Touchez « Ajouter ».","mut"));
+ for(const x of a){
+  const c=el("div",null,"card"),i=el("div"),d=dens(x);i.append(el("strong","Roseau "+x.name));
+  if(d>=lo&&d<=hi)i.append(el("span","dans ma plage","tag"));
+  const n=note(x);i.append(el("div",[x.lot,x.etat,n&&"note "+fr(n,1)+"/5"].filter(Boolean).join(" · "),"mut"));
+  if(x.com)i.append(el("div",x.com,"mut"));
+  const b=el("div",null,"btns");
+  if(confirming===x.id)b.append(el("span","Supprimer ?","mut"),btn("Oui, supprimer",()=>{store(reeds.filter(a=>a.id!==x.id));confirming=null;list()}),btn("Garder",()=>{confirming=null;list()}));
+  else b.append(btn("Voir et modifier",()=>{fill(x);show("form")}),btn("Supprimer",()=>{confirming=x.id;list()}));
+  c.append(i,el("div",fr(d),"d"),b);$("list").append(c);
+ }
+}
+function lots(){
+ const pts=reeds.filter(x=>note(x)),ch=$("chart");ch.replaceChildren();
+ if(!pts.length)ch.append(el("p","Notez le jeu d’au moins une anche pour voir le graphique.","mut"));
+ else{const ds=pts.map(dens),min=Math.min(...ds)-.02,max=Math.max(...ds)+.02,X=d=>40+(d-min)/(max-min)*270,Y=n=>170-(n-1)*38;
+  let h="";for(let n=1;n<=5;n++)h+=`<line x1="30" x2="320" y1="${Y(n)}" y2="${Y(n)}"/><text x="8" y="${Y(n)+4}">${n}</text>`;
+  for(const x of pts)h+=`<circle cx="${X(dens(x))}" cy="${Y(note(x))}" r="5" opacity=".75"/>`;
+  h+=`<text x="30" y="194">${fr(min,2)}</text><text x="320" y="194" text-anchor="end">${fr(max,2)}</text><text x="175" y="194" text-anchor="middle">densité</text>`;
+  ch.innerHTML=`<svg viewBox="0 0 330 200" role="img" aria-label="Note de jeu selon la densité">${h}</svg>`;
+  const good=pts.filter(x=>note(x)>=4).map(dens);
+  if(good.length)ch.append(el("p",`Anches réussies : ${good.length}, densité de ${fr(Math.min(...good))} à ${fr(Math.max(...good))}, moyenne ${fr(avg(good))}.`));}
+ const g=new Map();for(const x of reeds){const k=x.lot||"Sans lot";g.set(k,[...(g.get(k)||[]),x])}
+ $("stats").replaceChildren();if(!g.size)$("stats").append(el("p","Aucun lot pour l’instant.","mut"));
+ for(const [k,a] of g){const ns=a.map(note).filter(Boolean),c=el("div",null,"card"),i=el("div");
+  i.append(el("strong",k),el("div",`${a.length} roseau(x) · ${ns.length} noté(s) · ${ns.filter(n=>n>=4).length} réussi(s)`+(ns.length?` · note ${fr(avg(ns),1)}/5`:""),"mut"));
+  c.append(i,el("div",fr(avg(a.map(dens))),"d"));$("stats").append(c)}
+}
+async function give(name,text,type){
+ const file=new File([text],name,{type});
+ try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
+ const a=el("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+const day=()=>new Date().toISOString().slice(0,10);
+$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",reeds}),"application/json");
+$("csv").onclick=()=>{
+ const q=v=>{let s=typeof v==="number"?String(v).replace(".",","):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const head=["Nom","Lot","Méthode (v=peigne, p=flottant)","Masse (g)","Lecture (g)","Diamètre","Épaisseur","Dureté","Flexibilité","État","Gougeage","Façonnage","Montage","Son","Réponse","Justesse","Commentaires","Densité"];
+ give(`roseaux-${day()}.csv`,"﻿"+[head.map(q).join(";"),...reeds.map(x=>[...FIELDS.map(k=>q(x[k])),q(+dens(x).toFixed(3))].join(";"))].join("\n"),"text/csv");
+};
+$("restore").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(d.app!=="roseaux")throw 0;const add=d.reeds.filter(valid);
+  const map=new Map(reeds.map(x=>[x.id,x]));for(const x of add)map.set(x.id,x);
+  if(!store([...map.values()]))throw 0;say("");lots();say(add.length+" roseau(x) restauré(s).")}
+ catch{say("Ce fichier n’a pas pu être restauré. Choisissez une sauvegarde .json de Roseaux.")}
+ e.target.value="";
+};
+try{const p=JSON.parse(localStorage.getItem(PKEY))||[];$("lo").value=p[0]||"";$("hi").value=p[1]||""}catch{}
+for(const i of ["lo","hi"])$(i).oninput=()=>{try{localStorage.setItem(PKEY,JSON.stringify([$("lo").value,$("hi").value]))}catch{}list()};
+for(const i of ["search","filter","sort"])$(i).oninput=list;
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{if(b.dataset.v==="form"&&editing)fill(null);show(b.dataset.v)};
+fill(null);show("list");
+navigator.storage?.persist?.();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js");
+</script></body></html>
