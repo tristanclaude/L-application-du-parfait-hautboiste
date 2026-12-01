@@ -34,6 +34,7 @@ button.main{background:var(--ac);border-color:var(--ac);color:var(--on)}
 svg{width:100%;height:auto}svg text{fill:var(--mut);font-size:11px}svg line{stroke:var(--line)}svg circle{fill:var(--ac)}
 nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(8px,env(safe-area-inset-left));gap:6px}
 nav button{flex:1;border:0}nav button[aria-current=page]{background:var(--ac);color:var(--on)}
+summary{font:600 17px Georgia,serif;cursor:pointer;min-height:32px}details ol,details ul{padding-left:20px;margin:10px 0}details li{margin:6px 0}
 </style></head><body>
 <main>
 <h1 id="title">Mes roseaux</h1>
@@ -53,6 +54,22 @@ nav button{flex:1;border:0}nav button[aria-current=page]{background:var(--ac);co
 </div>
 
 <form id="v-form" class="view" novalidate hidden>
+ <section><details><summary>Protocole de mesure</summary>
+  <ol>
+   <li>Pesez le roseau sec, seul : c’est la <strong>masse sèche</strong>.</li>
+   <li>Posez le bac d’eau sur la balance. Descendez le peigne <strong>jusqu’à la butée</strong>, sans roseau, puis <strong>faites la tare</strong> (0).</li>
+   <li>Remontez le peigne, posez le roseau sur l’eau, puis redescendez <strong>jusqu’à la même butée</strong>, roseau sous le peigne.</li>
+   <li>Notez la <strong>lecture</strong>.</li>
+  </ol>
+  <p><strong>Densité = masse sèche ÷ lecture</strong> (façon de tarer : « Peigne immergé, sans roseau »).</p>
+  <ul>
+   <li>Roseau entièrement sous l’eau, sans bulles, même à l’intérieur.</li>
+   <li>Ni le peigne ni le roseau ne touchent le fond ou les parois.</li>
+   <li>Lisez en quelques secondes, avant que le roseau n’absorbe l’eau.</li>
+   <li>Refaites la tare avant chaque roseau.</li>
+  </ul>
+  <p class="mut">Variante : si vous tarez avec le roseau qui flotte déjà, notez la poussée ajoutée et choisissez « Roseau flottant, puis on le pousse ».</p>
+ </details></section>
  <fieldset><legend>Roseau et densité</legend>
   <div class="row"><label>Nom ou numéro<input id="name" maxlength="60"></label><label>Lot ou fournisseur<input id="lot" maxlength="60" list="lots"></label></div><datalist id="lots"></datalist>
   <label>Façon de tarer<select id="mode"><option value="v">Peigne immergé, sans roseau</option><option value="p">Roseau flottant, puis on le pousse</option></select></label>
