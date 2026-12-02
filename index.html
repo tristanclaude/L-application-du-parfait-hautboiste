@@ -69,6 +69,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}
 tr:first-child th{border-top:0;color:var(--mut);font-size:12px}
 th[scope],td:first-child{font-weight:700}
+button.folder{display:grid;gap:2px;text-align:left;border-radius:14px;padding:12px 14px;background:var(--field);border:1px solid var(--line);border-left:6px solid var(--cane);min-height:56px;font-weight:400}
+button.folder strong{font-size:16px}
+#crumbs{margin-bottom:4px}
 button.mini{min-height:30px;font-size:13px;padding:2px 10px;margin:2px 4px 2px 0}
 button.chip{min-height:36px;font-size:14px;padding:4px 14px;border:2px solid var(--c);background:transparent;color:var(--fg)}
 button.chip.on{background:var(--c);color:var(--ct)}
@@ -108,6 +111,10 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
 
 <div class="view" id="v-home">
  <section><h2>Où en sont mes anches</h2><p class="mut" id="count"></p><div class="scroll"><table id="board"></table></div></section>
+ <section><h2>Dossiers</h2><div id="crumbs" class="btns"></div><div id="fcontent"></div>
+  <label>Nom du dossier<input id="fname" maxlength="40" placeholder="ex. Saison 2026"></label>
+  <div class="btns"><button type="button" id="addFolder">Créer un dossier ici</button><button type="button" id="renFolder">Renommer ce dossier</button><button type="button" id="delFolder">Supprimer ce dossier</button></div>
+ </section>
 </div>
 
 <div class="view" id="v-list" hidden>
@@ -156,6 +163,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  <fieldset><legend>Préparation</legend>
   <label>État<select id="etat"></select></label>
   <div class="row two"><label>Gougeage<input type="date" id="dg"></label><label>Façonnage<input type="date" id="df"></label></div>
+  <label>Dossier<select id="rfolder"></select></label>
   <label>Commentaires<textarea id="com" rows="3" maxlength="2000"></textarea></label>
  </fieldset>
  <fieldset><legend>Étiquettes (3 maximum)</legend><div id="rtags" class="btns"></div></fieldset>
@@ -183,6 +191,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
   <p class="mut" id="ainfo"></p>
   <button type="button" id="seeR">Voir ce roseau</button>
   <label>Instrument<select id="agear"></select></label>
+  <label>Dossier<select id="afolder"></select></label>
  </fieldset>
  <fieldset><legend>Suivi</legend>
   <div class="row"><label>État<select id="aetat"></select></label><label>Montage<input type="date" id="adm"></label><label>Heures de jeu<input id="aheures" inputmode="decimal"></label></div>
@@ -246,10 +255,10 @@ const $=id=>document.getElementById(id),KEY="roseaux-v1",AKEY=KEY+"-anches",MKEY
 const ETATS=["Tube","Fendu","Gougé","Façonné","Utilisé","Écarté"],AETATS=["À monter","Montée","En rodage","En jeu","À gratter","Terminée","Écartée"];
 const CATS=["Hautbois","Cor anglais","Hautbois d’amour","Outil (gouge, couteau, mandrin…)","Accessoire","Autre"];
 const FIELDS=["name","lot","mode","m","r","diam","ep","dur","flex","etat","dg","df","com"],NUMS=["m","r","diam","ep","dur","flex"];
-const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil","type","biseau","biseaunom"],ANUM=["lg","ll","lh","lb","ouv","hz","heures"];
+const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil","type","biseau","biseaunom","folder"],ANUM=["lg","ll","lh","lb","ouv","hz","heures"];
 const TYPES=["Hautbois","Hautbois d’amour","Hautbois baroque","Cor anglais"],BISEAUX=["Américain","Allemand","Français","Style d’une personne connue","Autre"],PERS="Style d’une personne connue";
 const GF=["name","cat","marque","modele","serie","annee","mat","com"];
-let reeds=[],anches=[],misc={labels:[],gear:[],seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
+let reeds=[],anches=[],misc={labels:[],gear:[],folders:[],seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
 const num=s=>{s=String(s??"").trim().replace(",",".");return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
 const fr=(x,n=3)=>x.toFixed(n).replace(".",",");
 const dens=x=>x.mode==="p"?x.m/(x.m+x.r):x.m/x.r;
@@ -258,6 +267,7 @@ const note=x=>avg([x.son,x.rep,x.jus].filter(v=>v>0));
 const valid=x=>x&&typeof x.id==="string"&&x.m>0&&x.r>0&&(x.mode==="p"||x.r>x.m);
 const avalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string";
 const gvalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string";
+const fvalid=f=>f&&typeof f.id==="string"&&typeof f.name==="string"&&typeof f.parent==="string";
 const lvalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&/^#[0-9a-f]{6}$/i.test(x.color);
 const reedOf=a=>reeds.find(r=>r.id===a.roseau),gearOf=a=>misc.gear.find(g=>g.id===a.gear),labOf=id=>misc.labels.find(l=>l.id===id);
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -277,9 +287,9 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{return fa
 const store=n=>save(KEY,n)&&(reeds=n,true),astore=n=>save(AKEY,n)&&(anches=n,true),mstore=n=>save(MKEY,n)&&(misc=n,true);
 try{
  reeds=JSON.parse(localStorage.getItem(KEY)||"[]").filter(valid);anches=JSON.parse(localStorage.getItem(AKEY)||"[]").filter(avalid);
- const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m)misc={labels:(m.labels||[]).filter(lvalid),gear:(m.gear||[]).filter(gvalid),seeded:!!m.seeded};
+ const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m)misc={labels:(m.labels||[]).filter(lvalid),gear:(m.gear||[]).filter(gvalid),folders:(m.folders||[]).filter(fvalid),seeded:!!m.seeded};
  const[r,a]=migrate(reeds,anches);if(JSON.stringify(r)!==JSON.stringify(reeds)){if(astore(a))store(r)}
- if(!misc.seeded){mstore({seeded:true,gear:misc.gear,labels:[{id:"l1",name:"Bonne anche",color:"#3f9d5a"},{id:"l2",name:"Bon roseau",color:"#e5bd57"},{id:"l3",name:"Utilisable",color:"#3b78c4"},{id:"l4",name:"À revoir",color:"#d9722b"}]})}
+ if(!misc.seeded){mstore({seeded:true,gear:misc.gear,folders:misc.folders,labels:[{id:"l1",name:"Bonne anche",color:"#3f9d5a"},{id:"l2",name:"Bon roseau",color:"#e5bd57"},{id:"l3",name:"Utilisable",color:"#3b78c4"},{id:"l4",name:"À revoir",color:"#d9722b"}]})}
 }catch{say("Les données enregistrées sont illisibles. Restaurez une sauvegarde.")}
 
 const fill_sel=(id,arr,all)=>{if(all)$(id).add(new Option("Tous",""));for(const e of arr)$(id).add(new Option(e,e))};
@@ -301,20 +311,20 @@ function show(v){
  for(const b of document.querySelectorAll("nav button")){b.removeAttribute("aria-current");if(b.dataset.v===tab)b.setAttribute("aria-current","page")}
  $("title").textContent={home:"Accueil",list:"Mes roseaux",anches:"Mes anches",gear:"Mon matériel",more:"Plus",form:editing?"Modifier le roseau":"Nouveau roseau",aform:aediting?"Modifier l’anche":"Nouvelle anche",gform:gediting?"Modifier le matériel":"Nouveau matériel"}[v];
  confirming=null;tagFilters();
- if(v==="home")home();if(v==="list")list();if(v==="anches")alist();if(v==="gear")glist();if(v==="more")more();
+ if(v==="home"){home();folders()}if(v==="list")list();if(v==="anches")alist();if(v==="gear")glist();if(v==="more")more();
  if(v==="form")$("lots").replaceChildren(...[...new Set(reeds.map(x=>x.lot).filter(Boolean))].map(l=>new Option(l,l)));
  if(v==="form")linked();
  scrollTo(0,0);
 }
 function linked(){
  $("linked").hidden=!editing;const a=anches.filter(x=>x.roseau===editing);
- $("rAnches").replaceChildren(...(a.length?a.map(x=>btn("Anche "+x.name+" · "+x.etat+(note(x)?" · "+fr(note(x),1)+"/5":""),()=>{afill(x);show("aform")})):[el("p","Aucune anche pour l’instant.","mut")]));
+ $("rAnches").replaceChildren(...(a.length?a.map(x=>btn("Anche "+x.name+" · "+x.etat+(note(x)?" · "+fr(note(x),1)+"/5":""),()=>{if(!autosave())return;afill(x);show("aform")})):[el("p","Aucune anche pour l’instant.","mut")]));
 }
 /* ---------- roseaux ---------- */
 function fill(x){editing=x?.id||null;
  for(const k of FIELDS){let v=x?.[k]??"";if(typeof v==="number")v=String(v).replace(".",",");$(k).value=v}
  if(!x){$("mode").value="v";$("etat").value="Tube"}
- curTags=[...(x?.tags||[])];picker($("rtags"),curTags);$("rfiche").hidden=!x;$("err").hidden=true;check()}
+ $("rfolder").replaceChildren(...folderOpts());$("rfolder").value=x?.folder||"";touched.form=false;curTags=[...(x?.tags||[])];picker($("rtags"),curTags);$("rfiche").hidden=!x;$("err").hidden=true;check()}
 function check(){
  const m=num($("m").value),r=num($("r").value),p=$("mode").value==="p";
  $("rl").textContent=p?"Lecture en poussant (g)":"Lecture, immergé (g)";
@@ -322,17 +332,19 @@ function check(){
  if(m>0&&r>0&&!ok)f="La lecture doit dépasser la masse sèche. Vérifiez la tare.";
  $("formula").textContent=f;$("out").textContent=ok?fr(dens({mode:p?"p":"v",m,r})):"–";return ok}
 $("v-form").addEventListener("input",check);
-$("v-form").onsubmit=e=>{
- e.preventDefault();const fail=t=>{$("err").textContent=t;$("err").hidden=false};
- if(!check())return fail("Vérifiez la masse sèche et la lecture.");
+let touched={form:false,aform:false,gform:false};
+function saveReed(){
+ const fail=t=>{$("err").textContent=t;$("err").hidden=false;$("err").scrollIntoView({block:"center"});return false};
+ if(!check())return fail("Complétez la masse sèche et la lecture pour enregistrer ce roseau, ou touchez Annuler.");
  const old=reeds.find(a=>a.id===editing),x={id:editing||newId(),t:old?old.t:Date.now()};
  for(const k of FIELDS){const raw=$(k).value.trim();if(NUMS.includes(k)){if(raw){const n=num(raw);if(isNaN(n))return fail("Une mesure n’est pas un nombre : « "+raw+" ».");x[k]=n}}else x[k]=raw}
- x.name=x.name||String(reeds.length+1);x.tags=[...curTags];
+ x.name=x.name||String(reeds.length+1);x.tags=[...curTags];x.folder=$("rfolder").value;
  if(!store([...reeds.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil.");
- fill(null);say("");show("list")};
+ editing=x.id;touched.form=false;$("err").hidden=true;return true}
+$("v-form").onsubmit=e=>{e.preventDefault();if(saveReed()){fill(null);say("");show("list")}};
 $("cancel").onclick=()=>{fill(null);show("list")};
-$("addR").onclick=()=>{fill(null);show("form")};
-$("addFrom").onclick=()=>{afill(null,editing);show("aform")};
+$("addR").onclick=()=>{fill(null);$("rfolder").value=curFolder;show("form")};
+$("addFrom").onclick=()=>{if(!autosave())return;afill(null,editing);show("aform")};
 $("rfiche").onclick=()=>{const r=reeds.find(a=>a.id===editing);if(r)fiche("roseau-"+r.name,{reeds:[r],anches:anches.filter(a=>a.roseau===r.id)})};
 function actions(x,open,del,redraw,warn){
  const b=el("div",null,"btns");
@@ -363,22 +375,24 @@ function ainfo(){const r=reeds.find(r=>r.id===$("aroseau").value);$("seeR").hidd
  $("ainfo").textContent=r?["densité "+fr(dens(r)),r.diam&&"diamètre "+String(r.diam).replace(".",",")+" mm",r.ep&&"épaisseur "+String(r.ep).replace(".",",")+" mm",r.dur&&"dureté "+String(r.dur).replace(".",",")].filter(Boolean).join(" · "):"Aucun roseau associé."}
 function afill(x,roseau){aediting=x?.id||null;
  $("aroseau").replaceChildren(new Option("Aucun",""),...[...reeds].sort((a,b)=>b.t-a.t).map(r=>new Option(label(r),r.id)));
+ $("afolder").replaceChildren(...folderOpts());
  $("agear").replaceChildren(new Option("Aucun",""),...misc.gear.map(g=>new Option(g.name+(g.marque?" · "+g.marque:""),g.id)));
  for(const k of AF){let v=x?.[k]??"";if(ANUM.includes(k)&&v!=="")v=String(v).replace(".",",");$("a"+k).value=v}
  if(!$("atype").value)$("atype").value="Hautbois";biseauUI();if(!x){$("aetat").value="Montée";$("aroseau").value=roseau||""}
- acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=!x;$("aerr").hidden=true;ainfo()}
-$("acancel").onclick=()=>show("anches");$("addA").onclick=()=>{afill(null);show("aform")};
+ touched.aform=false;acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=!x;$("aerr").hidden=true;ainfo()}
+$("acancel").onclick=()=>show("anches");$("addA").onclick=()=>{afill(null);$("afolder").value=curFolder;show("aform")};
 $("aroseau").onchange=ainfo;
-$("seeR").onclick=()=>{const r=reeds.find(r=>r.id===$("aroseau").value);if(r){fill(r);show("form")}};
+$("seeR").onclick=()=>{if(!autosave())return;const r=reeds.find(r=>r.id===$("aroseau").value);if(r){fill(r);show("form")}};
 $("afiche").onclick=()=>{const a=anches.find(x=>x.id===aediting);if(a){const r=reedOf(a),g=gearOf(a);fiche("anche-"+a.name,{anches:[a],reeds:r?[r]:[],gear:g?[g]:[]})}};
-$("v-aform").onsubmit=e=>{
- e.preventDefault();const fail=t=>{$("aerr").textContent=t;$("aerr").hidden=false};
+function saveAnche(){
+ const fail=t=>{$("aerr").textContent=t;$("aerr").hidden=false;$("aerr").scrollIntoView({block:"center"});return false};
  const old=anches.find(a=>a.id===aediting),x={id:aediting||newId(),t:old?old.t:Date.now()};
  for(const k of AF){const raw=$("a"+k).value.trim();if(ANUM.includes(k)){if(raw){const n=num(raw);if(isNaN(n))return fail("Une mesure n’est pas un nombre : « "+raw+" ».");x[k]=n}}else x[k]=raw}
  x.name=x.name||String(anches.length+1);x.tags=[...acurTags];clean(x);if(x.biseau!==PERS)x.biseaunom="";
  if(!astore([...anches.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil.");
  const r=reedOf(x);if(r&&r.etat!=="Utilisé")store(reeds.map(y=>y.id===r.id?{...y,etat:"Utilisé"}:y));
- say("");show("anches")};
+ aediting=x.id;touched.aform=false;$("aerr").hidden=true;return true}
+$("v-aform").onsubmit=e=>{e.preventDefault();if(saveAnche()){say("");show("anches")}};
 function alist(){
  const q=$("asearch").value.toLowerCase(),f=$("afilter").value,t=$("atfilter").value,s=$("asort").value;
  const a=anches.filter(x=>{const r=reedOf(x);return(!f||x.etat===f)&&(!$("atypef").value||(x.type||"Hautbois")===$("atypef").value)&&(!$("abf").value||x.biseau===$("abf").value)&&(!t||(x.tags||[]).includes(t))&&inRange(x,$("afrom").value,$("ato").value)&&[x.name,r?.name,r?.lot].join(" ").toLowerCase().includes(q)});
@@ -390,15 +404,24 @@ function alist(){
   $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.type||"Hautbois",x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,x.biseau&&"Biseau : "+(x.biseau===PERS?(x.biseaunom||"personne connue"):x.biseau),meas,x.com],right:n?fr(n,1)+"/5":"–",
    open:()=>{afill(x);show("aform")},del:()=>astore(anches.filter(a=>a.id!==x.id)),redraw:alist,warn:"Supprimer cette anche ?"}))}}
 /* ---------- matériel ---------- */
-function gfill(x){gediting=x?.id||null;for(const k of GF)$("g"+k).value=x?.[k]??"";if(!x)$("gcat").value=CATS[0];$("gfiche").hidden=!x;$("gerr").hidden=true}
+function gfill(x){touched.gform=false;gediting=x?.id||null;for(const k of GF)$("g"+k).value=x?.[k]??"";if(!x)$("gcat").value=CATS[0];$("gfiche").hidden=!x;$("gerr").hidden=true}
 $("addG").onclick=()=>{gfill(null);show("gform")};$("gcancel").onclick=()=>show("gear");
 $("gfiche").onclick=()=>{const g=misc.gear.find(x=>x.id===gediting);if(g)fiche("materiel-"+g.name,{gear:[g]})};
-$("v-gform").onsubmit=e=>{
- e.preventDefault();const old=misc.gear.find(g=>g.id===gediting),x={id:gediting||newId(),t:old?old.t:Date.now()};
+function saveGear(){
+ const old=misc.gear.find(g=>g.id===gediting),x={id:gediting||newId(),t:old?old.t:Date.now()};
  for(const k of GF)x[k]=$("g"+k).value.trim();
  if(!x.name)x.name=[x.marque,x.modele].filter(Boolean).join(" ")||x.cat;
- if(!mstore({...misc,gear:[...misc.gear.filter(g=>g.id!==x.id),x]})){$("gerr").textContent="Impossible d’enregistrer sur cet appareil.";$("gerr").hidden=false;return}
- show("gear")};
+ if(!mstore({...misc,gear:[...misc.gear.filter(g=>g.id!==x.id),x]})){$("gerr").textContent="Impossible d’enregistrer sur cet appareil.";$("gerr").hidden=false;return false}
+ gediting=x.id;touched.gform=false;return true}
+$("v-gform").onsubmit=e=>{e.preventDefault();if(saveGear())show("gear")};
+function autosave(){
+ if(!$("v-form").hidden&&touched.form&&!saveReed())return false;
+ if(!$("v-aform").hidden&&touched.aform&&!saveAnche())return false;
+ if(!$("v-gform").hidden&&touched.gform&&!saveGear())return false;
+ return true}
+for(const f of["form","aform","gform"]){const v=$("v-"+f);v.addEventListener("input",()=>touched[f]=true);v.addEventListener("change",()=>touched[f]=true);v.addEventListener("click",e=>{if(e.target.closest?.(".chip"))touched[f]=true})}
+addEventListener("pagehide",()=>{try{autosave()}catch{}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){try{autosave()}catch{}}});
 function glist(){
  const a=[...misc.gear].sort((a,b)=>b.t-a.t);$("glist").replaceChildren();
  if(!a.length)$("glist").append(el("p","Ajoutez votre hautbois, vos outils et accessoires avec leur marque et numéro de série.","mut"));
@@ -418,6 +441,45 @@ function home(){
  const prep=reeds.filter(r=>["Tube","Fendu","Gougé","Façonné"].includes(r.etat));
  const r=el("tr"),th=el("th","Roseaux en préparation ("+prep.length+")"),c0=el("td"),c1=el("td");
  for(const x of prep)c1.append(btn(x.name,()=>{fill(x);show("form")},"mini"));if(!prep.length)c1.append(el("span","–","mut"));c0.append(el("span","–","mut"));r.append(th,c0,c1);t.append(r)}
+/* ---------- dossiers ---------- */
+let curFolder="",fconfirm=false;
+const fExists=id=>misc.folders.some(f=>f.id===id),inF=(x,id)=>(x.folder&&fExists(x.folder)?x.folder:"")===id;
+const byName=(a,b)=>a.name.localeCompare(b.name,"fr");
+function fpath(id){const p=[];let f=misc.folders.find(f=>f.id===id),n=0;while(f&&n++<50){p.unshift(f);const par=f.parent;f=misc.folders.find(g=>g.id===par)}return p}
+function folderOpts(){const o=[new Option("Aucun (non classé)","")];const walk=(p,d)=>{for(const f of misc.folders.filter(f=>f.parent===p).sort(byName)){o.push(new Option("\u00a0\u00a0".repeat(d)+(d?"↳ ":"")+f.name,f.id));walk(f.id,d+1)}};walk("",0);return o}
+function folders(){
+ if(curFolder&&!fExists(curFolder))curFolder="";
+ const go=id=>{curFolder=id;fconfirm=false;folders()};
+ const cr=$("crumbs");cr.replaceChildren(btn("Tous les dossiers",()=>go(""),"mini"));
+ for(const f of fpath(curFolder))cr.append(el("span","›","mut"),btn(f.name,()=>go(f.id),"mini"));
+ const box=$("fcontent");box.replaceChildren();
+ const subs=misc.folders.filter(f=>f.parent===curFolder).sort(byName),grid=el("div",null,"cards");
+ for(const f of subs){const nr=reeds.filter(x=>inF(x,f.id)).length,na=anches.filter(x=>inF(x,f.id)).length,ns=misc.folders.filter(g=>g.parent===f.id).length;
+  const c=el("button",null,"folder");c.type="button";c.onclick=()=>go(f.id);
+  c.append(el("strong",f.name),el("span",[nr&&nr+" roseau(x)",na&&na+" anche(s)",ns&&ns+" sous-dossier(s)"].filter(Boolean).join(" · ")||"vide","mut"));grid.append(c)}
+ if(subs.length)box.append(grid);
+ const rs=reeds.filter(x=>inF(x,curFolder)),as=anches.filter(x=>inF(x,curFolder));
+ const items=el("div");
+ if(rs.length){items.append(el("p","Roseaux","mut"));const d=el("div",null,"btns");for(const x of rs)d.append(btn(x.name,()=>{fill(x);show("form")},"mini"));items.append(d)}
+ if(as.length){items.append(el("p","Anches","mut"));const d=el("div",null,"btns");for(const x of as)d.append(btn(x.name,()=>{afill(x);show("aform")},"mini"));items.append(d)}
+ if(curFolder||rs.length||as.length){
+  if(!curFolder){const det=el("details"),sm=el("summary","Non classés ("+(rs.length+as.length)+")");det.append(sm,items);box.append(det)}
+  else{if(!rs.length&&!as.length)items.append(el("p","Ce dossier est vide. Choisissez-le dans la fiche d’un roseau ou d’une anche pour y ranger des éléments.","mut"));box.append(items)}}
+ if(!subs.length&&!curFolder&&!rs.length&&!as.length)box.append(el("p","Créez un dossier ci-dessous, puis rangez-y vos roseaux et anches depuis leur fiche.","mut"));
+ $("renFolder").hidden=$("delFolder").hidden=!curFolder;
+ $("delFolder").textContent=fconfirm?"Confirmer : le contenu remonte d’un niveau":"Supprimer ce dossier";
+ $("addFolder").textContent=curFolder?"Créer un sous-dossier ici":"Créer un dossier";
+}
+$("addFolder").onclick=()=>{const n=$("fname").value.trim();if(!n){say("Donnez un nom au dossier.");return}say("");
+ mstore({...misc,folders:[...misc.folders,{id:newId(),name:n,parent:curFolder}]});$("fname").value="";folders()};
+$("renFolder").onclick=()=>{const n=$("fname").value.trim();if(!n){say("Écrivez le nouveau nom dans la case « Nom du dossier ».");return}say("");
+ mstore({...misc,folders:misc.folders.map(f=>f.id===curFolder?{...f,name:n}:f)});$("fname").value="";folders()};
+$("delFolder").onclick=()=>{
+ if(!fconfirm){fconfirm=true;folders();return}
+ const id=curFolder,f=misc.folders.find(x=>x.id===id);if(!f)return;const par=f.parent,mv=x=>x.folder===id?{...x,folder:par}:x;
+ astore(anches.map(mv));store(reeds.map(mv));
+ mstore({...misc,folders:misc.folders.filter(g=>g.id!==id).map(g=>g.parent===id?{...g,parent:par}:g)});
+ curFolder=par;fconfirm=false;folders()};
 /* ---------- plus : stats, étiquettes, sauvegarde ---------- */
 function more(){
  const L=$("labelList");L.replaceChildren();
@@ -450,7 +512,7 @@ async function give(name,text,type){
 const day=()=>new Date().toISOString().slice(0,10),slug=s=>String(s).normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"fiche";
 function fiche(name,d){const used=new Set([...(d.reeds||[]),...(d.anches||[])].flatMap(x=>x.tags||[]));
  give(`roseaux-${slug(name)}-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds:[],anches:[],gear:[],...d,labels:misc.labels.filter(l=>used.has(l.id))}),"application/json")}
-$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds,anches,labels:misc.labels,gear:misc.gear}),"application/json");
+$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds,anches,labels:misc.labels,gear:misc.gear,folders:misc.folders}),"application/json");
 const q=v=>{let s=typeof v==="number"?String(v).replace(".",","):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
 const csv=(name,rows)=>give(`${name}-${day()}.csv`,"﻿"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");
 $("csv").onclick=()=>csv("roseaux",[["Nom","Lot","Méthode (v=peigne, p=flottant)","Masse (g)","Lecture (g)","Diamètre","Épaisseur","Dureté","Flexibilité","État","Gougeage","Façonnage","Commentaires","Densité","Étiquettes"],...reeds.map(x=>[...FIELDS.map(k=>x[k]),+dens(x).toFixed(3),(x.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")])]);
@@ -461,7 +523,7 @@ $("restore").onchange=async e=>{
   const[nr,na]=migrate((d.reeds||[]).filter(valid),(d.anches||[]).filter(avalid).map(a=>clean({...a})));
   const mg=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()];
   const ng=(d.gear||[]).filter(gvalid),nl=(d.labels||[]).filter(lvalid);
-  if(!store(mg(reeds,nr))||!astore(mg(anches,na))||!mstore({...misc,gear:mg(misc.gear,ng),labels:mg(misc.labels,nl)}))throw 0;
+  if(!store(mg(reeds,nr))||!astore(mg(anches,na))||!mstore({...misc,gear:mg(misc.gear,ng),labels:mg(misc.labels,nl),folders:mg(misc.folders,(d.folders||[]).filter(fvalid))}))throw 0;
   more();say(nr.length+" roseau(x), "+na.length+" anche(s) et "+ng.length+" matériel restaurés.")}
  catch{say("Ce fichier n’a pas pu être restauré. Choisissez un fichier .json de Roseaux.")}
  e.target.value=""};
@@ -469,7 +531,7 @@ try{const p=JSON.parse(localStorage.getItem(PKEY))||[];$("lo").value=p[0]||"";$(
 for(const i of["lo","hi"])$(i).oninput=()=>{save(PKEY,[$("lo").value,$("hi").value]);list()};
 for(const i of["search","filter","tfilter","sort","dfrom","dto"])$(i).oninput=list;
 for(const i of["asearch","afilter","atfilter","atypef","abf","asort","afrom","ato"])$(i).oninput=alist;
-for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{say("");show(b.dataset.v)};
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{if(!autosave())return;say("");show(b.dataset.v)};
 /* la barre du bas se cache pendant la saisie (clavier) */
 const typing=e=>e.matches?.("input:not([type=file]),select,textarea");
 addEventListener("focusin",e=>{if(typing(e.target))document.body.classList.add("typing")});
