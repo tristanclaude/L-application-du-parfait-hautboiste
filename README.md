@@ -84,7 +84,7 @@ Si l'application propose la synchronisation, vous pouvez retrouver la même list
 2. Touchez **Se connecter et synchroniser**, choisissez votre compte Google et acceptez.
 3. Faites de même sur vos autres appareils, avec le même compte.
 
-L'application utilise un espace **caché et privé** de votre Drive : elle ne voit pas vos autres fichiers. Les changements sont envoyés automatiquement, tant que vous êtes connecté. La connexion expire environ toutes les heures : touchez **Synchroniser maintenant** pour vous reconnecter. Pour arrêter, touchez **Se déconnecter**. Plus de détails dans la [politique de confidentialité](confidentialite.html).
+L'application utilise un espace **caché et privé** de votre Drive : elle ne voit pas vos autres fichiers. Les changements sont envoyés automatiquement, tant que vous êtes connecté. La connexion expire environ toutes les heures : touchez **Synchroniser maintenant** pour vous reconnecter. Pour arrêter, touchez **Se déconnecter**. Plus de détails dans la [politique de confidentialité](confidentialite.html) et les [conditions d'utilisation](conditions.html).
 
 ---
 
