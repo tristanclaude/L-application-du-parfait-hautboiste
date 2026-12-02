@@ -80,6 +80,10 @@ button.chip.on{background:var(--c);color:var(--ct)}
 .lrow input:not([type=color]){flex:1}
 input[type=date]{min-width:0}
 body.typing nav{display:none}
+.row{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left;box-sizing:border-box;line-height:1.3}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;margin:0}
 @media (min-width:768px){
  body{font-size:16px}
  .top>div,main{max-width:980px}
@@ -114,9 +118,9 @@ body.typing nav{display:none}
    <label>Étiquette<select id="tfilter"></select></label>
    <label>Trier par<select id="sort"><option value="new">Plus récents</option><option value="up">Densité croissante</option><option value="down">Densité décroissante</option><option value="note">Meilleure note</option></select></label>
   </div>
-  <div class="row"><label>Période : du<input type="date" id="dfrom"></label><label>au<input type="date" id="dto"></label></div>
+  <div class="row two"><label>Période : du<input type="date" id="dfrom"></label><label>au<input type="date" id="dto"></label></div>
   <p class="mut">La période porte sur la date de gougeage, sinon la date d’ajout.</p>
-  <div class="row"><label>Plage de densité idéale : de<input id="lo" inputmode="decimal"></label><label>à<input id="hi" inputmode="decimal"></label></div>
+  <div class="row"><label>Densité idéale : de<input id="lo" inputmode="decimal"></label><label>à<input id="hi" inputmode="decimal"></label></div>
   <input id="search" type="search" placeholder="Chercher un nom ou un lot" aria-label="Chercher un nom ou un lot">
   <div id="list" class="cards"></div>
  </section>
@@ -151,7 +155,7 @@ body.typing nav{display:none}
  </fieldset>
  <fieldset><legend>Préparation</legend>
   <label>État<select id="etat"></select></label>
-  <div class="row"><label>Gougeage<input type="date" id="dg"></label><label>Façonnage<input type="date" id="df"></label></div>
+  <div class="row two"><label>Gougeage<input type="date" id="dg"></label><label>Façonnage<input type="date" id="df"></label></div>
   <label>Commentaires<textarea id="com" rows="3" maxlength="2000"></textarea></label>
  </fieldset>
  <fieldset><legend>Étiquettes (3 maximum)</legend><div id="rtags" class="btns"></div></fieldset>
@@ -163,8 +167,8 @@ body.typing nav{display:none}
 <div class="view" id="v-anches" hidden>
  <button class="main" id="addA" type="button">Ajouter une anche</button>
  <section>
-  <div class="row"><label>État<select id="afilter"></select></label><label>Étiquette<select id="atfilter"></select></label><label>Trier par<select id="asort"><option value="new">Plus récentes</option><option value="note">Meilleure note</option></select></label></div>
-  <div class="row"><label>Période : du<input type="date" id="afrom"></label><label>au<input type="date" id="ato"></label></div>
+  <div class="row"><label>État<select id="afilter"></select></label><label>Étiquette<select id="atfilter"></select></label><label>Type<select id="atypef"></select></label><label>Biseau<select id="abf"></select></label><label>Trier par<select id="asort"><option value="new">Plus récentes</option><option value="note">Meilleure note</option></select></label></div>
+  <div class="row two"><label>Période : du<input type="date" id="afrom"></label><label>au<input type="date" id="ato"></label></div>
   <p class="mut">La période porte sur la date de montage, sinon la date d’ajout.</p>
   <input id="asearch" type="search" placeholder="Chercher une anche, un roseau, un lot" aria-label="Chercher une anche, un roseau, un lot">
   <div id="alist" class="cards"></div>
@@ -174,6 +178,7 @@ body.typing nav{display:none}
 <form id="v-aform" class="view" novalidate hidden>
  <fieldset><legend>Anche</legend>
   <label>Nom ou numéro<input id="aname" maxlength="60"></label>
+  <label>Type d’anche<select id="atype"></select></label>
   <label>Roseau utilisé<select id="aroseau"></select></label>
   <p class="mut" id="ainfo"></p>
   <button type="button" id="seeR">Voir ce roseau</button>
@@ -189,6 +194,10 @@ body.typing nav{display:none}
    <label>Ouverture du bec (mm)<input id="aouv" inputmode="decimal"></label><label>Hauteur du « coq » (Hz)<input id="ahz" inputmode="decimal"></label>
    <label>Forme<input id="aforme" maxlength="40"></label><label>Tube<input id="atube" maxlength="40"></label><label>Fil<input id="afil" maxlength="40"></label>
   </div>
+ </fieldset>
+ <fieldset><legend>Biseau</legend>
+  <label>Style de biseau<select id="abiseau"></select></label>
+  <label>Nom de la personne<input id="abiseaunom" maxlength="60" placeholder="ex. le hautboïste dont vous suivez le style"></label>
  </fieldset>
  <fieldset><legend>Notes de jeu</legend>
   <div class="row"><label>Son<select id="ason" class="note"></select></label><label>Réponse<select id="arep" class="note"></select></label><label>Justesse<select id="ajus" class="note"></select></label></div>
@@ -237,7 +246,8 @@ const $=id=>document.getElementById(id),KEY="roseaux-v1",AKEY=KEY+"-anches",MKEY
 const ETATS=["Tube","Fendu","Gougé","Façonné","Utilisé","Écarté"],AETATS=["À monter","Montée","En rodage","En jeu","À gratter","Terminée","Écartée"];
 const CATS=["Hautbois","Cor anglais","Hautbois d’amour","Outil (gouge, couteau, mandrin…)","Accessoire","Autre"];
 const FIELDS=["name","lot","mode","m","r","diam","ep","dur","flex","etat","dg","df","com"],NUMS=["m","r","diam","ep","dur","flex"];
-const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil"],ANUM=["lg","ll","lh","lb","ouv","hz","heures"];
+const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil","type","biseau","biseaunom"],ANUM=["lg","ll","lh","lb","ouv","hz","heures"];
+const TYPES=["Hautbois","Hautbois d’amour","Hautbois baroque","Cor anglais"],BISEAUX=["Américain","Allemand","Français","Style d’une personne connue","Autre"],PERS="Style d’une personne connue";
 const GF=["name","cat","marque","modele","serie","annee","mat","com"];
 let reeds=[],anches=[],misc={labels:[],gear:[],seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
 const num=s=>{s=String(s??"").trim().replace(",",".");return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
@@ -273,7 +283,9 @@ try{
 }catch{say("Les données enregistrées sont illisibles. Restaurez une sauvegarde.")}
 
 const fill_sel=(id,arr,all)=>{if(all)$(id).add(new Option("Tous",""));for(const e of arr)$(id).add(new Option(e,e))};
-fill_sel("etat",ETATS);fill_sel("filter",ETATS,1);fill_sel("aetat",AETATS);fill_sel("afilter",AETATS,1);fill_sel("gcat",CATS);
+fill_sel("etat",ETATS);fill_sel("filter",ETATS,1);fill_sel("aetat",AETATS);fill_sel("afilter",AETATS,1);fill_sel("gcat",CATS);fill_sel("atype",TYPES);fill_sel("atypef",TYPES,1);fill_sel("abf",BISEAUX,1);
+$("abiseau").add(new Option("–",""));for(const e of BISEAUX)$("abiseau").add(new Option(e,e));
+const biseauUI=()=>{$("abiseaunom").parentElement.hidden=$("abiseau").value!==PERS};$("abiseau").onchange=biseauUI;
 for(const s of document.querySelectorAll(".note")){s.add(new Option("–",""));for(let i=1;i<=5;i++)s.add(new Option(i+" / 5",i))}
 function tagFilters(){for(const id of ["tfilter","atfilter"]){const cur=$(id).value;$(id).replaceChildren(new Option("Toutes",""),...misc.labels.map(l=>new Option(l.name,l.id)));$(id).value=misc.labels.some(l=>l.id===cur)?cur:""}}
 function labs(tags){const d=el("div",null,"labs");for(const id of tags||[]){const l=labOf(id);if(!l)continue;const s=el("span",l.name,"lab");s.style.setProperty("--c",l.color);d.append(s)}return d}
@@ -353,7 +365,7 @@ function afill(x,roseau){aediting=x?.id||null;
  $("aroseau").replaceChildren(new Option("Aucun",""),...[...reeds].sort((a,b)=>b.t-a.t).map(r=>new Option(label(r),r.id)));
  $("agear").replaceChildren(new Option("Aucun",""),...misc.gear.map(g=>new Option(g.name+(g.marque?" · "+g.marque:""),g.id)));
  for(const k of AF){let v=x?.[k]??"";if(ANUM.includes(k)&&v!=="")v=String(v).replace(".",",");$("a"+k).value=v}
- if(!x){$("aetat").value="Montée";$("aroseau").value=roseau||""}
+ if(!$("atype").value)$("atype").value="Hautbois";biseauUI();if(!x){$("aetat").value="Montée";$("aroseau").value=roseau||""}
  acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=!x;$("aerr").hidden=true;ainfo()}
 $("acancel").onclick=()=>show("anches");$("addA").onclick=()=>{afill(null);show("aform")};
 $("aroseau").onchange=ainfo;
@@ -363,19 +375,19 @@ $("v-aform").onsubmit=e=>{
  e.preventDefault();const fail=t=>{$("aerr").textContent=t;$("aerr").hidden=false};
  const old=anches.find(a=>a.id===aediting),x={id:aediting||newId(),t:old?old.t:Date.now()};
  for(const k of AF){const raw=$("a"+k).value.trim();if(ANUM.includes(k)){if(raw){const n=num(raw);if(isNaN(n))return fail("Une mesure n’est pas un nombre : « "+raw+" ».");x[k]=n}}else x[k]=raw}
- x.name=x.name||String(anches.length+1);x.tags=[...acurTags];clean(x);
+ x.name=x.name||String(anches.length+1);x.tags=[...acurTags];clean(x);if(x.biseau!==PERS)x.biseaunom="";
  if(!astore([...anches.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil.");
  const r=reedOf(x);if(r&&r.etat!=="Utilisé")store(reeds.map(y=>y.id===r.id?{...y,etat:"Utilisé"}:y));
  say("");show("anches")};
 function alist(){
  const q=$("asearch").value.toLowerCase(),f=$("afilter").value,t=$("atfilter").value,s=$("asort").value;
- const a=anches.filter(x=>{const r=reedOf(x);return(!f||x.etat===f)&&(!t||(x.tags||[]).includes(t))&&inRange(x,$("afrom").value,$("ato").value)&&[x.name,r?.name,r?.lot].join(" ").toLowerCase().includes(q)});
+ const a=anches.filter(x=>{const r=reedOf(x);return(!f||x.etat===f)&&(!$("atypef").value||(x.type||"Hautbois")===$("atypef").value)&&(!$("abf").value||x.biseau===$("abf").value)&&(!t||(x.tags||[]).includes(t))&&inRange(x,$("afrom").value,$("ato").value)&&[x.name,r?.name,r?.lot].join(" ").toLowerCase().includes(q)});
  a.sort((a,b)=>s==="note"?(note(b)||0)-(note(a)||0):b.t-a.t);
  $("alist").replaceChildren();
  if(!a.length)$("alist").append(el("p",anches.length?"Aucune anche ne correspond.":"Aucune anche pour l’instant. Touchez « Ajouter une anche ».","mut"));
  for(const x of a){const r=reedOf(x),g=gearOf(x),n=note(x);
   const meas=[x.ouv&&"ouverture "+String(x.ouv).replace(".",",")+" mm",x.hz&&String(x.hz).replace(".",",")+" Hz",x.heures&&String(x.heures).replace(".",",")+" h de jeu"].filter(Boolean).join(" · ");
-  $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,meas,x.com],right:n?fr(n,1)+"/5":"–",
+  $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.type||"Hautbois",x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,x.biseau&&"Biseau : "+(x.biseau===PERS?(x.biseaunom||"personne connue"):x.biseau),meas,x.com],right:n?fr(n,1)+"/5":"–",
    open:()=>{afill(x);show("aform")},del:()=>astore(anches.filter(a=>a.id!==x.id)),redraw:alist,warn:"Supprimer cette anche ?"}))}}
 /* ---------- matériel ---------- */
 function gfill(x){gediting=x?.id||null;for(const k of GF)$("g"+k).value=x?.[k]??"";if(!x)$("gcat").value=CATS[0];$("gfiche").hidden=!x;$("gerr").hidden=true}
@@ -442,7 +454,7 @@ $("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseau
 const q=v=>{let s=typeof v==="number"?String(v).replace(".",","):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
 const csv=(name,rows)=>give(`${name}-${day()}.csv`,"﻿"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");
 $("csv").onclick=()=>csv("roseaux",[["Nom","Lot","Méthode (v=peigne, p=flottant)","Masse (g)","Lecture (g)","Diamètre","Épaisseur","Dureté","Flexibilité","État","Gougeage","Façonnage","Commentaires","Densité","Étiquettes"],...reeds.map(x=>[...FIELDS.map(k=>x[k]),+dens(x).toFixed(3),(x.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")])]);
-$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Longueur totale","Longueur lame","Largeur haut","Largeur ligature","Ouverture","Hz","Heures","Forme","Tube","Fil","Roseau","Lot","Densité","Instrument","Étiquettes"],...anches.map(a=>{const r=reedOf(a);return[a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,a.lg,a.ll,a.lh,a.lb,a.ouv,a.hz,a.heures,a.forme,a.tube,a.fil,r?.name,r?.lot,r?+dens(r).toFixed(3):"",gearOf(a)?.name,(a.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")]})]);
+$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Longueur totale","Longueur lame","Largeur haut","Largeur ligature","Ouverture","Hz","Heures","Forme","Tube","Fil","Roseau","Lot","Densité","Instrument","Type","Biseau","Nom (biseau)","Étiquettes"],...anches.map(a=>{const r=reedOf(a);return[a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,a.lg,a.ll,a.lh,a.lb,a.ouv,a.hz,a.heures,a.forme,a.tube,a.fil,r?.name,r?.lot,r?+dens(r).toFixed(3):"",gearOf(a)?.name,a.type||"Hautbois",a.biseau,a.biseaunom,(a.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")]})]);
 $("restore").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const d=JSON.parse(await f.text());if(d.app!=="roseaux")throw 0;
@@ -456,7 +468,7 @@ $("restore").onchange=async e=>{
 try{const p=JSON.parse(localStorage.getItem(PKEY))||[];$("lo").value=p[0]||"";$("hi").value=p[1]||""}catch{}
 for(const i of["lo","hi"])$(i).oninput=()=>{save(PKEY,[$("lo").value,$("hi").value]);list()};
 for(const i of["search","filter","tfilter","sort","dfrom","dto"])$(i).oninput=list;
-for(const i of["asearch","afilter","atfilter","asort","afrom","ato"])$(i).oninput=alist;
+for(const i of["asearch","afilter","atfilter","atypef","abf","asort","afrom","ato"])$(i).oninput=alist;
 for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{say("");show(b.dataset.v)};
 /* la barre du bas se cache pendant la saisie (clavier) */
 const typing=e=>e.matches?.("input:not([type=file]),select,textarea");
