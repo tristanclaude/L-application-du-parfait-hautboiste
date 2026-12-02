@@ -83,6 +83,15 @@ button.chip.on{background:var(--c);color:var(--ct)}
 .lrow input:not([type=color]){flex:1}
 input[type=date]{min-width:0}
 body.typing nav{display:none}
+.card .lotcost{grid-column:1/-1;display:grid;gap:6px}
+.tuner{text-align:center;display:grid;gap:6px;padding:6px 0}
+#tnote{font:700 76px/1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--ac)}
+#thz{font-size:16px}
+#tgauge{position:relative;height:16px;border-radius:8px;background:var(--line);margin:10px 8px}
+#tgauge .mid{position:absolute;left:50%;top:-4px;width:2px;height:24px;background:var(--mut)}
+#tneedle{position:absolute;top:-6px;left:50%;width:6px;height:28px;margin-left:-3px;border-radius:3px;background:var(--fg);transition:left .12s}
+#tgauge.ok #tneedle{background:#3f9d5a}
+@media (prefers-reduced-motion:reduce){#tneedle{transition:none}}
 .row{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
 .row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left;box-sizing:border-box;line-height:1.3}
@@ -113,7 +122,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  <section><h2>Où en sont mes anches</h2><p class="mut" id="count"></p><div class="scroll"><table id="board"></table></div></section>
  <section><h2>Dossiers</h2><div id="crumbs" class="btns"></div><div id="fcontent"></div>
   <label>Nom du dossier<input id="fname" maxlength="40" placeholder="ex. Saison 2026"></label>
-  <div class="btns"><button type="button" id="addFolder">Créer un dossier ici</button><button type="button" id="renFolder">Renommer ce dossier</button><button type="button" id="delFolder">Supprimer ce dossier</button></div>
+  <div class="btns"><button type="button" id="addFolder">Créer un dossier ici</button><button type="button" id="renFolder">Renommer ce dossier</button><button type="button" id="delFolder">Supprimer ce dossier</button><button type="button" id="pdfFolder">Exporter en PDF</button></div>
  </section>
 </div>
 
@@ -169,7 +178,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  <fieldset><legend>Étiquettes (3 maximum)</legend><div id="rtags" class="btns"></div></fieldset>
  <fieldset id="linked"><legend>Anches faites avec ce roseau</legend><div id="rAnches" class="btns"></div><button type="button" id="addFrom">Créer une anche avec ce roseau</button></fieldset>
  <p class="bad span" id="err" role="alert" hidden></p>
- <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button><button type="button" id="rfiche">Sauvegarder cette fiche</button></div>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button><button type="button" id="rfiche">Sauvegarder cette fiche</button><button type="button" id="rpdf">Exporter en PDF</button></div>
 </form>
 
 <div class="view" id="v-anches" hidden>
@@ -195,6 +204,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  </fieldset>
  <fieldset><legend>Suivi</legend>
   <div class="row"><label>État<select id="aetat"></select></label><label>Montage<input type="date" id="adm"></label><label>Heures de jeu<input id="aheures" inputmode="decimal"></label></div>
+  <div class="row two"><label>Début de jeu<input type="date" id="adj"></label><label>Fin de vie<input type="date" id="adfin"></label></div>
+  <p class="mut" id="alife"></p>
  </fieldset>
  <fieldset><legend>Mesures de l’anche</legend>
   <div class="row">
@@ -203,6 +214,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
    <label>Ouverture du bec (mm)<input id="aouv" inputmode="decimal"></label><label>Hauteur du « coq » (Hz)<input id="ahz" inputmode="decimal"></label>
    <label>Forme<input id="aforme" maxlength="40"></label><label>Tube<input id="atube" maxlength="40"></label><label>Fil<input id="afil" maxlength="40"></label>
   </div>
+  <button type="button" id="openTuner">Mesurer le coq avec l’accordeur</button>
  </fieldset>
  <fieldset><legend>Biseau</legend>
   <label>Style de biseau<select id="abiseau"></select></label>
@@ -214,7 +226,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  </fieldset>
  <fieldset><legend>Étiquettes (3 maximum)</legend><div id="atags" class="btns"></div></fieldset>
  <p class="bad span" id="aerr" role="alert" hidden></p>
- <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="acancel">Annuler</button><button type="button" id="afiche">Sauvegarder cette fiche</button></div>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="acancel">Annuler</button><button type="button" id="afiche">Sauvegarder cette fiche</button><button type="button" id="apdf">Exporter en PDF</button></div>
 </form>
 
 <div class="view" id="v-gear" hidden>
@@ -235,12 +247,26 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="gcancel">Annuler</button><button type="button" id="gfiche">Sauvegarder cette fiche</button></div>
 </form>
 
+<div class="view" id="v-tuner" hidden>
+ <section><h2>Accordeur</h2>
+  <p class="mut" id="tmsg">Touchez « Démarrer », autorisez le micro, puis jouez ou faites chanter votre anche.</p>
+  <div class="tuner"><div id="tnote">–</div><div id="thz" class="mut">– Hz</div>
+   <div id="tgauge" aria-hidden="true"><i class="mid"></i><b id="tneedle"></b></div><div id="tcents" class="mut">&nbsp;</div></div>
+  <div class="row two"><label>La de référence (Hz)<input id="tref" inputmode="numeric" maxlength="3"></label><label>Mesure<input id="tval" readonly aria-live="polite"></label></div>
+  <div class="btns"><button class="main" id="tstart" type="button">Démarrer</button><button id="thold" type="button">Figer</button><button id="ttone" type="button">Jouer le La</button></div>
+  <div class="btns"><button id="tuse" type="button" hidden>Utiliser pour l’anche</button><button id="tback" type="button" hidden>Retour à l’anche</button></div>
+ </section>
+</div>
+
 <div class="view" id="v-more" hidden>
+ <section id="installsec" hidden><h2>Installer l’application</h2><p class="mut" id="installtxt"></p><button type="button" id="installBtn" hidden>Installer</button></section>
+ <section><h2>Accordeur</h2><p class="mut">Mesurez le coq de l’anche ou accordez votre instrument.</p><button type="button" id="openTunerMore">Ouvrir l’accordeur</button></section>
  <section><h2>Étiquettes de couleur</h2><p class="mut">Créez vos repères (bonne anche, roseau utilisable…) puis posez jusqu’à 3 couleurs sur chaque roseau ou anche.</p>
   <div id="labelList" class="cards"></div>
   <div class="row"><label>Nom<input id="lname" maxlength="30" placeholder="ex. À retravailler"></label><label>Couleur<input type="color" id="lcolor" value="#3b78c4"></label></div>
   <button type="button" id="addLabel">Ajouter l’étiquette</button>
  </section>
+ <section><h2>Durée de vie des anches</h2><p class="mut" id="lifenote"></p><div class="scroll"><table id="lifetable"></table></div></section>
  <section><h2>Densité et note de jeu</h2><div id="chart"></div></section>
  <section><h2>Par lot</h2><p class="mut">Une anche est comptée « réussie » à partir de 4 sur 5 de moyenne.</p><div id="stats" class="cards"></div></section>
  <section><h2>Sauvegarde</h2><p class="mut">Vos données restent sur cet appareil. Pour les garder en sécurité ou les passer d’un appareil à l’autre, enregistrez le fichier dans l’app Fichiers (iCloud Drive).</p>
@@ -250,15 +276,16 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
 </div>
 </main>
 <nav><button data-v="home">Accueil</button><button data-v="list">Roseaux</button><button data-v="anches">Anches</button><button data-v="gear">Matos</button><button data-v="more">Plus</button></nav>
+<script src="jspdf.umd.min.js" defer></script>
 <script>
 const $=id=>document.getElementById(id),KEY="roseaux-v1",AKEY=KEY+"-anches",MKEY=KEY+"-misc",PKEY=KEY+"-plage";
 const ETATS=["Tube","Fendu","Gougé","Façonné","Utilisé","Écarté"],AETATS=["À monter","Montée","En rodage","En jeu","À gratter","Terminée","Écartée"];
 const CATS=["Hautbois","Cor anglais","Hautbois d’amour","Outil (gouge, couteau, mandrin…)","Accessoire","Autre"];
 const FIELDS=["name","lot","mode","m","r","diam","ep","dur","flex","etat","dg","df","com"],NUMS=["m","r","diam","ep","dur","flex"];
-const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil","type","biseau","biseaunom","folder"],ANUM=["lg","ll","lh","lb","ouv","hz","heures"];
+const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil","type","biseau","biseaunom","folder","dj","dfin"],ANUM=["lg","ll","lh","lb","ouv","hz","heures"];
 const TYPES=["Hautbois","Hautbois d’amour","Hautbois baroque","Cor anglais"],BISEAUX=["Américain","Allemand","Français","Style d’une personne connue","Autre"],PERS="Style d’une personne connue";
 const GF=["name","cat","marque","modele","serie","annee","mat","com"];
-let reeds=[],anches=[],misc={labels:[],gear:[],folders:[],seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
+let reeds=[],anches=[],misc={labels:[],gear:[],folders:[],lots:{},seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
 const num=s=>{s=String(s??"").trim().replace(",",".");return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
 const fr=(x,n=3)=>x.toFixed(n).replace(".",",");
 const dens=x=>x.mode==="p"?x.m/(x.m+x.r):x.m/x.r;
@@ -287,9 +314,9 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{return fa
 const store=n=>save(KEY,n)&&(reeds=n,true),astore=n=>save(AKEY,n)&&(anches=n,true),mstore=n=>save(MKEY,n)&&(misc=n,true);
 try{
  reeds=JSON.parse(localStorage.getItem(KEY)||"[]").filter(valid);anches=JSON.parse(localStorage.getItem(AKEY)||"[]").filter(avalid);
- const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m)misc={labels:(m.labels||[]).filter(lvalid),gear:(m.gear||[]).filter(gvalid),folders:(m.folders||[]).filter(fvalid),seeded:!!m.seeded};
+ const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m)misc={labels:(m.labels||[]).filter(lvalid),gear:(m.gear||[]).filter(gvalid),folders:(m.folders||[]).filter(fvalid),lots:(m.lots&&typeof m.lots==="object"&&!Array.isArray(m.lots)?m.lots:{}),seeded:!!m.seeded};
  const[r,a]=migrate(reeds,anches);if(JSON.stringify(r)!==JSON.stringify(reeds)){if(astore(a))store(r)}
- if(!misc.seeded){mstore({seeded:true,gear:misc.gear,folders:misc.folders,labels:[{id:"l1",name:"Bonne anche",color:"#3f9d5a"},{id:"l2",name:"Bon roseau",color:"#e5bd57"},{id:"l3",name:"Utilisable",color:"#3b78c4"},{id:"l4",name:"À revoir",color:"#d9722b"}]})}
+ if(!misc.seeded){mstore({seeded:true,gear:misc.gear,folders:misc.folders,lots:misc.lots,labels:[{id:"l1",name:"Bonne anche",color:"#3f9d5a"},{id:"l2",name:"Bon roseau",color:"#e5bd57"},{id:"l3",name:"Utilisable",color:"#3b78c4"},{id:"l4",name:"À revoir",color:"#d9722b"}]})}
 }catch{say("Les données enregistrées sont illisibles. Restaurez une sauvegarde.")}
 
 const fill_sel=(id,arr,all)=>{if(all)$(id).add(new Option("Tous",""));for(const e of arr)$(id).add(new Option(e,e))};
@@ -306,10 +333,10 @@ function picker(box,arr){
   b.style.setProperty("--c",l.color);b.style.setProperty("--ct",lum(l.color)>.5?"#111":"#fff");b.setAttribute("aria-pressed",on);box.append(b)}
 }
 function show(v){
- for(const k of["home","list","form","anches","aform","gear","gform","more"])$("v-"+k).hidden=k!==v;
- const tab={form:"list",aform:"anches",gform:"gear"}[v]||v;
+ for(const k of["home","list","form","anches","aform","gear","gform","tuner","more"])$("v-"+k).hidden=k!==v;
+ const tab={form:"list",aform:"anches",gform:"gear",tuner:"more"}[v]||v;if(v!=="tuner")tStop();
  for(const b of document.querySelectorAll("nav button")){b.removeAttribute("aria-current");if(b.dataset.v===tab)b.setAttribute("aria-current","page")}
- $("title").textContent={home:"Accueil",list:"Mes roseaux",anches:"Mes anches",gear:"Mon matériel",more:"Plus",form:editing?"Modifier le roseau":"Nouveau roseau",aform:aediting?"Modifier l’anche":"Nouvelle anche",gform:gediting?"Modifier le matériel":"Nouveau matériel"}[v];
+ $("title").textContent={home:"Accueil",list:"Mes roseaux",anches:"Mes anches",gear:"Mon matériel",more:"Plus",form:editing?"Modifier le roseau":"Nouveau roseau",aform:aediting?"Modifier l’anche":"Nouvelle anche",gform:gediting?"Modifier le matériel":"Nouveau matériel",tuner:"Accordeur"}[v];
  confirming=null;tagFilters();
  if(v==="home"){home();folders()}if(v==="list")list();if(v==="anches")alist();if(v==="gear")glist();if(v==="more")more();
  if(v==="form")$("lots").replaceChildren(...[...new Set(reeds.map(x=>x.lot).filter(Boolean))].map(l=>new Option(l,l)));
@@ -324,7 +351,7 @@ function linked(){
 function fill(x){editing=x?.id||null;
  for(const k of FIELDS){let v=x?.[k]??"";if(typeof v==="number")v=String(v).replace(".",",");$(k).value=v}
  if(!x){$("mode").value="v";$("etat").value="Tube"}
- $("rfolder").replaceChildren(...folderOpts());$("rfolder").value=x?.folder||"";touched.form=false;curTags=[...(x?.tags||[])];picker($("rtags"),curTags);$("rfiche").hidden=!x;$("err").hidden=true;check()}
+ $("rfolder").replaceChildren(...folderOpts());$("rfolder").value=x?.folder||"";touched.form=false;curTags=[...(x?.tags||[])];picker($("rtags"),curTags);$("rfiche").hidden=$("rpdf").hidden=!x;$("err").hidden=true;check()}
 function check(){
  const m=num($("m").value),r=num($("r").value),p=$("mode").value==="p";
  $("rl").textContent=p?"Lecture en poussant (g)":"Lecture, immergé (g)";
@@ -379,7 +406,7 @@ function afill(x,roseau){aediting=x?.id||null;
  $("agear").replaceChildren(new Option("Aucun",""),...misc.gear.map(g=>new Option(g.name+(g.marque?" · "+g.marque:""),g.id)));
  for(const k of AF){let v=x?.[k]??"";if(ANUM.includes(k)&&v!=="")v=String(v).replace(".",",");$("a"+k).value=v}
  if(!$("atype").value)$("atype").value="Hautbois";biseauUI();if(!x){$("aetat").value="Montée";$("aroseau").value=roseau||""}
- touched.aform=false;acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=!x;$("aerr").hidden=true;ainfo()}
+ touched.aform=false;acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=$("apdf").hidden=!x;updLife();$("aerr").hidden=true;ainfo()}
 $("acancel").onclick=()=>show("anches");$("addA").onclick=()=>{afill(null);$("afolder").value=curFolder;show("aform")};
 $("aroseau").onchange=ainfo;
 $("seeR").onclick=()=>{if(!autosave())return;const r=reeds.find(r=>r.id===$("aroseau").value);if(r){fill(r);show("form")}};
@@ -388,7 +415,9 @@ function saveAnche(){
  const fail=t=>{$("aerr").textContent=t;$("aerr").hidden=false;$("aerr").scrollIntoView({block:"center"});return false};
  const old=anches.find(a=>a.id===aediting),x={id:aediting||newId(),t:old?old.t:Date.now()};
  for(const k of AF){const raw=$("a"+k).value.trim();if(ANUM.includes(k)){if(raw){const n=num(raw);if(isNaN(n))return fail("Une mesure n’est pas un nombre : « "+raw+" ».");x[k]=n}}else x[k]=raw}
- x.name=x.name||String(anches.length+1);x.tags=[...acurTags];clean(x);if(x.biseau!==PERS)x.biseaunom="";
+ x.name=x.name||String(anches.length+1);x.tags=[...acurTags];clean(x);
+ if(["Terminée","Écartée"].includes(x.etat)&&!x.dfin)x.dfin=todayISO();
+ if(["En jeu","En rodage"].includes(x.etat)&&!x.dj)x.dj=todayISO();if(x.biseau!==PERS)x.biseaunom="";
  if(!astore([...anches.filter(a=>a.id!==x.id),x]))return fail("Impossible d’enregistrer sur cet appareil.");
  const r=reedOf(x);if(r&&r.etat!=="Utilisé")store(reeds.map(y=>y.id===r.id?{...y,etat:"Utilisé"}:y));
  aediting=x.id;touched.aform=false;$("aerr").hidden=true;return true}
@@ -401,7 +430,7 @@ function alist(){
  if(!a.length)$("alist").append(el("p",anches.length?"Aucune anche ne correspond.":"Aucune anche pour l’instant. Touchez « Ajouter une anche ».","mut"));
  for(const x of a){const r=reedOf(x),g=gearOf(x),n=note(x);
   const meas=[x.ouv&&"ouverture "+String(x.ouv).replace(".",",")+" mm",x.hz&&String(x.hz).replace(".",",")+" Hz",x.heures&&String(x.heures).replace(".",",")+" h de jeu"].filter(Boolean).join(" · ");
-  $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.type||"Hautbois",x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,x.biseau&&"Biseau : "+(x.biseau===PERS?(x.biseaunom||"personne connue"):x.biseau),meas,x.com],right:n?fr(n,1)+"/5":"–",
+  $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.type||"Hautbois",x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,x.biseau&&"Biseau : "+(x.biseau===PERS?(x.biseaunom||"personne connue"):x.biseau),meas,(()=>{const L=life(x);return L&&(L.done?"Durée de vie : "+L.d+" jour(s)":"En cours depuis "+L.d+" jour(s)")})(),x.com],right:n?fr(n,1)+"/5":"–",
    open:()=>{afill(x);show("aform")},del:()=>astore(anches.filter(a=>a.id!==x.id)),redraw:alist,warn:"Supprimer cette anche ?"}))}}
 /* ---------- matériel ---------- */
 function gfill(x){touched.gform=false;gediting=x?.id||null;for(const k of GF)$("g"+k).value=x?.[k]??"";if(!x)$("gcat").value=CATS[0];$("gfiche").hidden=!x;$("gerr").hidden=true}
@@ -480,6 +509,166 @@ $("delFolder").onclick=()=>{
  astore(anches.map(mv));store(reeds.map(mv));
  mstore({...misc,folders:misc.folders.filter(g=>g.id!==id).map(g=>g.parent===id?{...g,parent:par}:g)});
  curFolder=par;fconfirm=false;folders()};
+/* ---------- durée de vie ---------- */
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const daysBetween=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+function life(a){const st=a.dj||a.dm;if(!st)return null;const live=["En jeu","En rodage","À gratter"].includes(a.etat);const end=a.dfin||(live?todayISO():null);if(!end)return null;const d=daysBetween(st,end);return d>=0?{d,done:!!a.dfin}:null}
+function updLife(){const st=$("adj").value||$("adm").value,en=$("adfin").value;
+ $("alife").textContent=st&&en&&en>=st?"Durée de vie : "+daysBetween(st,en)+" jour(s).":(st&&!en?"Fin de vie à renseigner quand l’anche est terminée ou écartée.":"")}
+for(const i of["adj","adfin","adm"])$(i).addEventListener("input",updLife);
+function lifeStats(){
+ const tb=$("lifetable");tb.replaceChildren();
+ const fin=anches.map(a=>({a,L:life(a),r:reedOf(a)})).filter(o=>o.L&&o.L.done);
+ $("lifenote").textContent=fin.length?fin.length+" anche(s) avec une durée de vie complète."+(fin.length<10?" Avec si peu d’anches, ces moyennes peuvent être dues au hasard.":""):"Renseignez le début de jeu et la fin de vie de vos anches. Les dates se remplissent seules quand vous passez l’état à « En jeu » puis « Terminée ».";
+ if(!fin.length)return;
+ const groups=new Map(),order=["Toutes","Type","Biseau","Lot","Densité"];
+ const add=(g,k,o)=>{const key=g+"\u0001"+k;groups.set(key,[...(groups.get(key)||[]),o])};
+ for(const o of fin){add("Toutes","Toutes les anches",o);add("Type",o.a.type||"Hautbois",o);if(o.a.biseau)add("Biseau",o.a.biseau===PERS?(o.a.biseaunom||"Personne connue"):o.a.biseau,o);
+  if(o.r){add("Lot",o.r.lot||"Sans lot",o);const d=Math.floor(dens(o.r)/.05+1e-9)*.05;add("Densité",fr(d,2)+" à "+fr(d+.05,2),o)}}
+ const h=el("tr");for(const c of["Groupe","Anches","Durée moy.","Note moy."])h.append(el("th",c));tb.append(h);
+ const rows=[...groups].map(([k,a])=>{const[g,l]=k.split("\u0001");return{g,l,a}}).sort((x,y)=>order.indexOf(x.g)-order.indexOf(y.g)||x.l.localeCompare(y.l,"fr"));
+ for(const r of rows){const ns=r.a.map(o=>note(o.a)).filter(Boolean),tr=el("tr");
+  tr.append(el("td",r.g==="Toutes"?r.l:r.g+" : "+r.l),el("td",String(r.a.length)),el("td",fr(avg(r.a.map(o=>o.L.d)),1)+" j"),el("td",ns.length?fr(avg(ns),1)+"/5":"–"));tb.append(tr)}
+}
+/* ---------- accordeur ---------- */
+const NOTES=["Do","Do♯","Ré","Ré♯","Mi","Fa","Fa♯","Sol","Sol♯","La","La♯","Si"];
+let tAudio=null,tTone=null,tHold=false,tStable=null,tHist=[],tTarget=null;
+const tRef=()=>{const v=num($("tref").value);return v>=400&&v<=480?v:440};
+function pitchInfo(f,ref){const n=12*Math.log2(f/ref)+69,r=Math.round(n);return{name:NOTES[((r%12)+12)%12]+Math.floor(r/12-1),cents:Math.round((n-r)*100)}}
+function yin(buf,sr){
+ let sum=0;for(let i=0;i<2048;i++)sum+=buf[i]*buf[i];if(Math.sqrt(sum/2048)<.008)return null;
+ const maxTau=Math.min(Math.floor(sr/70),buf.length-2048-1),minTau=Math.floor(sr/2200),d=new Float32Array(maxTau+1);
+ for(let t=1;t<=maxTau;t++){let acc=0;for(let i=0;i<2048;i++){const x=buf[i]-buf[i+t];acc+=x*x}d[t]=acc}
+ const c=new Float32Array(maxTau+1);let run=0;c[0]=1;for(let t=1;t<=maxTau;t++){run+=d[t];c[t]=d[t]*t/(run||1)}
+ let tau=-1;for(let t=Math.max(2,minTau);t<maxTau;t++){if(c[t]<.12){while(t+1<maxTau&&c[t+1]<c[t])t++;tau=t;break}}
+ if(tau<0)return null;
+ const a=c[tau-1],b=c[tau],e=c[tau+1],den=a-2*b+e,shift=den?.5*(a-e)/den:0;return sr/(tau+shift)}
+function tShow(f){
+ if(f==null){$("tnote").textContent="–";$("thz").textContent="– Hz";$("tcents").innerHTML="&nbsp;";$("tneedle").style.left="50%";$("tgauge").classList.remove("ok");return}
+ const p=pitchInfo(f,tRef());$("tnote").textContent=p.name;$("thz").textContent=fr(f,1)+" Hz";
+ $("tcents").textContent=(p.cents>0?"+":"")+p.cents+" cents";$("tneedle").style.left=(50+Math.max(-50,Math.min(50,p.cents)))+"%";$("tgauge").classList.toggle("ok",Math.abs(p.cents)<=5);$("tval").value=fr(f,1)+" Hz ("+p.name+")"}
+function tLoop(ts){
+ if(!tAudio)return;tAudio.raf=requestAnimationFrame(tLoop);
+ if(ts-tAudio.last<70)return;tAudio.last=ts;
+ if(tHold)return;
+ tAudio.an.getFloatTimeDomainData(tAudio.buf);const f=yin(tAudio.buf,tAudio.ctx.sampleRate);
+ if(f){tHist.push(f);if(tHist.length>5)tHist.shift();const m=[...tHist].sort((a,b)=>a-b)[Math.floor(tHist.length/2)];tStable=m;tAudio.seen=ts;tShow(m)}
+ else if(ts-(tAudio.seen||0)>700){tHist=[];tShow(null)}
+}
+async function tStart(){
+ if(tAudio){tStop();return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.resume)await ctx.resume();
+  const an=ctx.createAnalyser();an.fftSize=4096;ctx.createMediaStreamSource(stream).connect(an);
+  tAudio={ctx,stream,an,buf:new Float32Array(4096),raf:0,last:0,seen:0};tHold=false;tHist=[];
+  $("tstart").textContent="Arrêter";$("thold").textContent="Figer";$("tmsg").textContent="À l’écoute… jouez une note tenue, ou faites chanter l’anche seule.";
+  tAudio.raf=requestAnimationFrame(tLoop)}
+ catch{$("tmsg").textContent="Le micro n’est pas accessible. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez."}
+}
+function tStop(){
+ if(tAudio){cancelAnimationFrame(tAudio.raf);tAudio.stream.getTracks().forEach(t=>t.stop());tAudio.ctx.close?.();tAudio=null}
+ if(tTone){try{tTone.o.stop();tTone.ctx.close?.()}catch{}tTone=null}
+ if($("tstart")){$("tstart").textContent="Démarrer";$("ttone").textContent="Jouer le La"}
+}
+$("tstart").onclick=tStart;
+$("thold").onclick=()=>{tHold=!tHold;$("thold").textContent=tHold?"Reprendre":"Figer"};
+$("ttone").onclick=()=>{
+ if(tTone){try{tTone.o.stop();tTone.ctx.close?.()}catch{}tTone=null;$("ttone").textContent="Jouer le La";return}
+ const ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=tRef();g.gain.value=.25;o.connect(g).connect(ctx.destination);o.start();tTone={o,ctx};$("ttone").textContent="Arrêter le La"};
+try{$("tref").value=localStorage.getItem("roseaux-la")||"440"}catch{$("tref").value="440"}
+$("tref").oninput=()=>{try{localStorage.setItem("roseaux-la",$("tref").value)}catch{}};
+function openTuner(target){tTarget=target;show("tuner");$("tuse").hidden=$("tback").hidden=!target;$("tval").value=""}
+$("openTunerMore").onclick=()=>openTuner(null);
+$("openTuner").onclick=()=>{if(!saveAnche())return;openTuner(aediting)};
+$("tuse").onclick=()=>{
+ if(tStable==null){$("tmsg").textContent="Aucune mesure pour l’instant. Démarrez l’accordeur et faites chanter l’anche.";return}
+ const a=anches.find(x=>x.id===tTarget);if(!a)return;
+ if(astore(anches.map(x=>x.id===a.id?{...x,hz:Math.round(tStable)}:x))){const n=anches.find(x=>x.id===a.id);afill(n);show("aform");say("Hauteur du coq enregistrée : "+Math.round(tStable)+" Hz.")}};
+$("tback").onclick=()=>{const a=anches.find(x=>x.id===tTarget);if(a){afill(a);show("aform")}else show("anches")};
+/* ---------- PDF ---------- */
+async function giveBlob(name,blob,type){
+ const file=new File([blob],name,{type});
+ try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
+ const a=el("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function pdfDoc(kind,title,sub){
+ const J=window.jspdf&&window.jspdf.jsPDF;
+ if(!J){say("Le module PDF n’est pas chargé. Vérifiez que le fichier jspdf.umd.min.js est bien sur GitHub, puis rouvrez l’app avec une connexion.");return null}
+ const doc=new J({unit:"mm",format:"a4"}),M=16,R=194,T=s=>String(s==null?"":s).replace(/ /g," ").replace(/[^\u0000-ÿ‘’“”–—•€…]/g,"?");
+ let y=42;
+ doc.setFillColor(28,22,18);doc.rect(0,0,210,30,"F");doc.setFillColor(229,189,87);doc.rect(0,30,210,2.2,"F");
+ doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(229,189,87);doc.text(T("ROSEAUX  ·  "+kind.toUpperCase()),M,11);
+ doc.setFont("helvetica","bold");doc.setFontSize(20);doc.setTextColor(246,236,216);doc.text(T(title),M,22,{maxWidth:150});
+ if(sub){doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(T(sub),R,22,{align:"right"})}
+ const need=h=>{if(y+h>278){doc.addPage();y=20}};
+ const api={
+  h(t){need(16);y+=4;doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(34,28,20);doc.text(T(t),M,y);y+=2;doc.setDrawColor(229,189,87);doc.setLineWidth(.6);doc.line(M,y,R,y);y+=6},
+  kv(rows){doc.setFontSize(10);for(const[k,v]of rows){if(v===""||v==null||v===false)continue;const lines=doc.splitTextToSize(T(v),R-M-52);need(lines.length*5+2);doc.setFont("helvetica","bold");doc.setTextColor(109,100,83);doc.text(T(k),M,y);doc.setFont("helvetica","normal");doc.setTextColor(34,28,20);doc.text(lines,M+52,y);y+=lines.length*5+1.5}},
+  sec(t,rows){if(rows.some(r=>r[1]!==""&&r[1]!=null&&r[1]!==false)){api.h(t);api.kv(rows)}},
+  para(t){if(!t)return;doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(34,28,20);for(const l of doc.splitTextToSize(T(t),R-M)){need(5);doc.text(l,M,y);y+=5}y+=2},
+  bar(label,v){need(8);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(109,100,83);doc.text(T(label),M,y);
+   for(let i=1;i<=5;i++){doc.setFillColor(...(v>=i-.25?[229,189,87]:[232,224,204]));doc.rect(M+52+(i-1)*9,y-4,7.5,5,"F")}
+   doc.setFont("helvetica","normal");doc.setTextColor(34,28,20);doc.text(v?T(String(v).replace(".",",")+" / 5"):"–",M+52+50,y);y+=7},
+  table(cols,rows){
+   if(!rows.length){api.para("Aucun élément.");return}
+   const tw=cols.reduce((s,c)=>s+c.w,0),sc=(R-M)/tw;
+   const head=()=>{need(12);doc.setFillColor(34,28,24);doc.rect(M,y-4.5,R-M,7,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(229,189,87);let x=M+1.5;for(const c of cols){doc.text(T(c.h),x,y);x+=c.w*sc}y+=6};
+   head();doc.setFontSize(9);let alt=false;
+   for(const r of rows){const cells=cols.map((c,i)=>doc.splitTextToSize(T(r[i]==null?"":r[i]),c.w*sc-3)),h=Math.max(...cells.map(l=>l.length))*4.2+2;
+    if(y+h>278){doc.addPage();y=20;head();doc.setFontSize(9)}
+    if(alt){doc.setFillColor(246,240,225);doc.rect(M,y-3.8,R-M,h,"F")}alt=!alt;
+    doc.setFont("helvetica","normal");doc.setTextColor(34,28,20);let x=M+1.5;cells.forEach((l,i)=>{doc.text(l,x,y);x+=cols[i].w*sc});y+=h}
+   y+=3},
+  finish(name){const n=doc.getNumberOfPages();
+   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","italic");doc.setFontSize(8);doc.setTextColor(109,100,83);doc.text(T("Créé par Tristan · Liam Claude"),M,290);doc.text(T(frDate(todayISO())+"  ·  page "+i+"/"+n),R,290,{align:"right"})}
+   giveBlob(name,doc.output("blob"),"application/pdf")}
+ };
+ return api}
+const nz=v=>String(v).replace(".",","),opt=(v,suf="")=>v==null||v===""?"":nz(v)+suf;
+const fe=x=>x.folder&&fExists(x.folder)?x.folder:"",fname=x=>fe(x)?fpath(fe(x)).map(f=>f.name).join(" > "):"";
+const tagNames=x=>(x.tags||[]).map(i=>labOf(i)&&labOf(i).name).filter(Boolean).join(", ");
+const lifeTxt=a=>{const L=life(a);return L?L.d+" j"+(L.done?"":" (en cours)"):""};
+const reedRows=r=>[["Densité",fr(dens(r))+(r.mode==="p"?" (méthode flottante)":"")],["Masse sèche",nz(r.m)+" g"],["Lecture",nz(r.r)+" g"],["Diamètre",opt(r.diam," mm")],["Épaisseur",opt(r.ep," mm")],["Dureté",opt(r.dur)],["Flexibilité",opt(r.flex)],["Lot",r.lot],["État",r.etat],["Gougeage",r.dg?frDate(r.dg):""],["Façonnage",r.df?frDate(r.df):""],["Dossier",fname(r)],["Étiquettes",tagNames(r)]];
+function pdfAnche(a){
+ const r=reedOf(a),g=gearOf(a),d=pdfDoc("Fiche d’anche","Anche "+a.name,a.type||"Hautbois");if(!d)return;
+ d.sec("Suivi",[["Type",a.type||"Hautbois"],["État",a.etat],["Montage",a.dm?frDate(a.dm):""],["Début de jeu",a.dj?frDate(a.dj):""],["Fin de vie",a.dfin?frDate(a.dfin):""],["Durée de vie",lifeTxt(a)],["Heures de jeu",opt(a.heures," h")],["Instrument",g?[g.name,g.marque,g.modele].filter(Boolean).join(" · "):""],["Dossier",fname(a)],["Étiquettes",tagNames(a)]]);
+ d.sec("Mesures de l’anche",[["Longueur totale",opt(a.lg," mm")],["Longueur de la lame",opt(a.ll," mm")],["Largeur en haut",opt(a.lh," mm")],["Largeur à la ligature",opt(a.lb," mm")],["Ouverture du bec",opt(a.ouv," mm")],["Hauteur du coq",opt(a.hz," Hz")],["Forme",a.forme],["Tube",a.tube],["Fil",a.fil]]);
+ d.sec("Biseau",[["Style",a.biseau],["Nom",a.biseau===PERS?a.biseaunom:""]]);
+ if(note(a)){d.h("Notes de jeu");d.bar("Son",a.son);d.bar("Réponse",a.rep);d.bar("Justesse",a.jus);d.bar("Moyenne",+note(a).toFixed(1))}
+ if(r)d.sec("Roseau d’origine : "+r.name,reedRows(r));
+ if(a.com){d.h("Commentaires");d.para(a.com)}
+ d.finish("anche-"+slug(a.name)+"-"+day()+".pdf")}
+function pdfReed(r){
+ const d=pdfDoc("Fiche de roseau","Roseau "+r.name,"densité "+fr(dens(r)));if(!d)return;
+ d.sec("Roseau",reedRows(r));
+ if(r.com){d.h("Commentaires");d.para(r.com)}
+ const as=anches.filter(a=>a.roseau===r.id);d.h("Anches faites avec ce roseau ("+as.length+")");
+ d.table([{h:"Anche",w:16},{h:"Type",w:24},{h:"État",w:20},{h:"Biseau",w:24},{h:"Note",w:12},{h:"Durée de vie",w:20}],as.map(a=>[a.name,a.type||"Hautbois",a.etat,a.biseau===PERS?(a.biseaunom||"Personne connue"):(a.biseau||""),note(a)?fr(note(a),1):"",lifeTxt(a)]));
+ d.finish("roseau-"+slug(r.name)+"-"+day()+".pdf")}
+function pdfFolder(id){
+ const set=new Set([id]);if(id)for(let ch=true;ch;){ch=false;for(const f of misc.folders)if(set.has(f.parent)&&!set.has(f.id)){set.add(f.id);ch=true}}
+ const rs=reeds.filter(x=>!id||set.has(fe(x))).sort((a,b)=>fname(a).localeCompare(fname(b),"fr")||a.name.localeCompare(b.name,"fr",{numeric:true}));
+ const as=anches.filter(x=>!id||set.has(fe(x))).sort((a,b)=>fname(a).localeCompare(fname(b),"fr")||a.name.localeCompare(b.name,"fr",{numeric:true}));
+ const f=id&&misc.folders.find(x=>x.id===id),d=pdfDoc("Dossier",f?fpath(id).map(x=>x.name).join(" > "):"Tous mes roseaux et anches",rs.length+" roseau(x) · "+as.length+" anche(s)");if(!d)return;
+ const ds=rs.map(dens),ok=as.filter(a=>note(a)>=4).length;
+ d.sec("Résumé",[["Roseaux",String(rs.length)],["Densité moyenne",ds.length?fr(avg(ds)):""],["Densité min. et max.",ds.length?fr(Math.min(...ds))+" à "+fr(Math.max(...ds)):""],["Anches",String(as.length)],["Anches réussies (4/5 et plus)",as.some(a=>note(a))?String(ok):""]]);
+ d.h("Roseaux");d.table([{h:"Nom",w:14},{h:"Lot",w:22},{h:"Densité",w:15},{h:"État",w:18},{h:"Dossier",w:28},{h:"Meil. note",w:14}],rs.map(r=>[r.name,r.lot||"",fr(dens(r)),r.etat||"",fname(r),best(r)?fr(best(r),1):""]));
+ d.h("Anches");d.table([{h:"Nom",w:14},{h:"Type",w:22},{h:"État",w:17},{h:"Roseau",w:24},{h:"Biseau",w:20},{h:"Note",w:11},{h:"Durée",w:14}],as.map(a=>{const r=reedOf(a);return[a.name,a.type||"Hautbois",a.etat,r?r.name+" ("+fr(dens(r))+")":"",a.biseau===PERS?(a.biseaunom||"Personne connue"):(a.biseau||""),note(a)?fr(note(a),1):"",lifeTxt(a)]}));
+ d.finish((f?"dossier-"+slug(f.name):"roseaux-complet")+"-"+day()+".pdf")}
+$("rpdf").onclick=()=>{if(!autosave())return;const r=reeds.find(a=>a.id===editing);if(r)pdfReed(r)};
+$("apdf").onclick=()=>{if(!autosave())return;const a=anches.find(x=>x.id===aediting);if(a)pdfAnche(a)};
+$("pdfFolder").onclick=()=>pdfFolder(curFolder);
+/* ---------- installation ---------- */
+let installEvt=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;showInstall()});
+function showInstall(){
+ if(standalone)return;$("installsec").hidden=false;
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ $("installBtn").hidden=!installEvt;
+ $("installtxt").textContent=installEvt?"Installez Roseaux sur cet appareil pour l’ouvrir comme une application, même sans connexion.":ios?"Dans Safari, touchez Partager, puis « Sur l’écran d’accueil », puis « Ajouter ».":"Dans Chrome, ouvrez le menu ⋮ puis « Installer l’application » (ou « Ajouter à l’écran d’accueil »)."}
+$("installBtn").onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch{}installEvt=null;showInstall()};
+showInstall();
 /* ---------- plus : stats, étiquettes, sauvegarde ---------- */
 function more(){
  const L=$("labelList");L.replaceChildren();
@@ -489,6 +678,7 @@ function more(){
   c.onchange=upd;n.onchange=upd;
   const d=confirming===l.id?btn("Oui, supprimer",()=>{confirming=null;const id=l.id,rm=x=>x.tags?{...x,tags:x.tags.filter(t=>t!==id)}:x;astore(anches.map(rm));store(reeds.map(rm));mstore({...misc,labels:misc.labels.filter(x=>x.id!==id)});more()}):btn("Supprimer",()=>{confirming=l.id;more()});
   row.append(c,n,d);L.append(row)}
+ lifeStats();
  const pts=anches.filter(a=>note(a)&&reedOf(a)).map(a=>({n:note(a),d:dens(reedOf(a))})),ch=$("chart");ch.replaceChildren();
  if(!pts.length)ch.append(el("p","Notez au moins une anche associée à un roseau pour voir le graphique.","mut"));
  else{const ds=pts.map(p=>p.d),min=Math.min(...ds)-.02,max=Math.max(...ds)+.02,X=d=>40+(d-min)/(max-min)*270,Y=n=>170-(n-1)*38;
@@ -502,7 +692,17 @@ function more(){
  $("stats").replaceChildren();if(!g.size)$("stats").append(el("p","Aucun lot pour l’instant.","mut"));
  for(const[k,a]of g){const mine=anches.filter(y=>a.some(r=>r.id===y.roseau)),ns=mine.map(note).filter(Boolean),c=el("div",null,"card"),i=el("div");
   i.append(el("strong",k),el("div",`${a.length} roseau(x) · ${mine.length} anche(s) · ${ns.filter(n=>n>=4).length} réussie(s)`+(ns.length?` · note ${fr(avg(ns),1)}/5`:""),"mut"));
-  c.append(i,el("div",fr(avg(a.map(dens))),"d"));$("stats").append(c)}}
+  c.append(i,el("div",fr(avg(a.map(dens))),"d"));
+  if(k!=="Sans lot"){const lc=(misc.lots&&misc.lots[k])||{},box=el("div",null,"lotcost"),row=el("div",null,"row two");
+   const mk=(lab,key,ph)=>{const l=el("label",lab),inp=el("input");inp.inputMode="decimal";inp.placeholder=ph;inp.value=lc[key]!=null?nz(lc[key]):"";
+    inp.onchange=()=>{const raw=inp.value.trim(),v=raw===""?null:num(raw);if(raw!==""&&!(v>=0)){say("Entrez un nombre, par exemple 45,50.");return}say("");mstore({...misc,lots:{...(misc.lots||{}),[k]:{...lc,[key]:v}}});more()};l.append(inp);return l};
+   row.append(mk("Prix du lot (€)","prix","ex. 45"),mk("Tubes achetés","qte","ex. 30"));box.append(row);
+   if(lc.prix>0){const unit=lc.qte>0?lc.prix/lc.qte:null,used=a.filter(r=>anches.some(y=>y.roseau===r.id)).length,ok=mine.filter(y=>note(y)>=4).length,base=unit!=null?unit*used:lc.prix;
+    const parts=[unit!=null&&fr(unit,2)+" € par tube",ok>0&&base>0&&"coût par anche réussie : "+fr(base/ok,2)+" €",mine.length>0&&base>0&&"coût par anche faite : "+fr(base/mine.length,2)+" €"].filter(Boolean);
+    if(parts.length)box.append(el("p",parts.join(" · "),"mut"));
+    box.append(el("p",unit!=null?"Calcul : prix d’un tube × tubes utilisés ("+used+"), divisé par le nombre d’anches.":"Sans le nombre de tubes, le prix du lot entier est divisé par le nombre d’anches.","mut"))}
+   c.append(box)}
+  $("stats").append(c)}}
 $("addLabel").onclick=()=>{const n=$("lname").value.trim();if(!n){say("Donnez un nom à l’étiquette.");return}
  mstore({...misc,labels:[...misc.labels,{id:newId(),name:n,color:$("lcolor").value}]});$("lname").value="";say("");more()};
 async function give(name,text,type){
@@ -512,18 +712,18 @@ async function give(name,text,type){
 const day=()=>new Date().toISOString().slice(0,10),slug=s=>String(s).normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"fiche";
 function fiche(name,d){const used=new Set([...(d.reeds||[]),...(d.anches||[])].flatMap(x=>x.tags||[]));
  give(`roseaux-${slug(name)}-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds:[],anches:[],gear:[],...d,labels:misc.labels.filter(l=>used.has(l.id))}),"application/json")}
-$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds,anches,labels:misc.labels,gear:misc.gear,folders:misc.folders}),"application/json");
+$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds,anches,labels:misc.labels,gear:misc.gear,folders:misc.folders,lots:misc.lots}),"application/json");
 const q=v=>{let s=typeof v==="number"?String(v).replace(".",","):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
 const csv=(name,rows)=>give(`${name}-${day()}.csv`,"﻿"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");
 $("csv").onclick=()=>csv("roseaux",[["Nom","Lot","Méthode (v=peigne, p=flottant)","Masse (g)","Lecture (g)","Diamètre","Épaisseur","Dureté","Flexibilité","État","Gougeage","Façonnage","Commentaires","Densité","Étiquettes"],...reeds.map(x=>[...FIELDS.map(k=>x[k]),+dens(x).toFixed(3),(x.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")])]);
-$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Longueur totale","Longueur lame","Largeur haut","Largeur ligature","Ouverture","Hz","Heures","Forme","Tube","Fil","Roseau","Lot","Densité","Instrument","Type","Biseau","Nom (biseau)","Étiquettes"],...anches.map(a=>{const r=reedOf(a);return[a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,a.lg,a.ll,a.lh,a.lb,a.ouv,a.hz,a.heures,a.forme,a.tube,a.fil,r?.name,r?.lot,r?+dens(r).toFixed(3):"",gearOf(a)?.name,a.type||"Hautbois",a.biseau,a.biseaunom,(a.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")]})]);
+$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Longueur totale","Longueur lame","Largeur haut","Largeur ligature","Ouverture","Hz","Heures","Forme","Tube","Fil","Roseau","Lot","Densité","Instrument","Type","Biseau","Nom (biseau)","Étiquettes","Début de jeu","Fin de vie"],...anches.map(a=>{const r=reedOf(a);return[a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,a.lg,a.ll,a.lh,a.lb,a.ouv,a.hz,a.heures,a.forme,a.tube,a.fil,r?.name,r?.lot,r?+dens(r).toFixed(3):"",gearOf(a)?.name,a.type||"Hautbois",a.biseau,a.biseaunom,(a.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", "),a.dj,a.dfin]})]);
 $("restore").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const d=JSON.parse(await f.text());if(d.app!=="roseaux")throw 0;
   const[nr,na]=migrate((d.reeds||[]).filter(valid),(d.anches||[]).filter(avalid).map(a=>clean({...a})));
   const mg=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()];
   const ng=(d.gear||[]).filter(gvalid),nl=(d.labels||[]).filter(lvalid);
-  if(!store(mg(reeds,nr))||!astore(mg(anches,na))||!mstore({...misc,gear:mg(misc.gear,ng),labels:mg(misc.labels,nl),folders:mg(misc.folders,(d.folders||[]).filter(fvalid))}))throw 0;
+  if(!store(mg(reeds,nr))||!astore(mg(anches,na))||!mstore({...misc,gear:mg(misc.gear,ng),labels:mg(misc.labels,nl),folders:mg(misc.folders,(d.folders||[]).filter(fvalid)),lots:{...misc.lots,...((d.lots&&typeof d.lots==="object"&&!Array.isArray(d.lots))?d.lots:{})}}))throw 0;
   more();say(nr.length+" roseau(x), "+na.length+" anche(s) et "+ng.length+" matériel restaurés.")}
  catch{say("Ce fichier n’a pas pu être restauré. Choisissez un fichier .json de Roseaux.")}
  e.target.value=""};
