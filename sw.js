@@ -1,4 +1,4 @@
-const C="roseaux-10",F=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","jspdf.umd.min.js"];
+const C="roseaux-12",F=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","jspdf.umd.min.js","config.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
 // réseau d'abord (mises à jour), cache si hors ligne
