@@ -1,95 +1,94 @@
 # Roseaux
 
-Application pour hautboïstes, créée par Tristan : calcul de la densité des roseaux, suivi des anches, dossiers, accordeur et export PDF. Elle fonctionne sur iPhone, iPad et Android, sans passer par un magasin d'applications.
+Application pour hautboïstes, créée par Tristan. Elle calcule la densité des roseaux, suit vos anches et vous aide à les classer. Elle fonctionne sur iPhone, iPad et Android, sans passer par un magasin d'applications.
 
-Les données de chaque personne restent **sur son appareil**. Rien n'est envoyé sur GitHub.
+Vos données restent **sur votre appareil** : personne d'autre ne peut les voir.
 
----
-
-## 1. Mettre l'application en ligne (une seule fois, pour le créateur)
-
-1. Créez un compte gratuit sur https://github.com.
-2. Touchez **+** puis **New repository**. Nom : `densite-roseaux` (sans espace ni accent). Choisissez **Public** et cochez **Add a README file**. Touchez **Create repository**.
-3. Dans le dépôt : **Add file → Upload files**. Déposez **tous les fichiers du zip, directement** (pas le zip, pas un dossier) :
-   - `index.html`
-   - `sw.js`
-   - `manifest.webmanifest`
-   - `jspdf.umd.min.js`
-   - `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`
-4. Touchez **Commit changes**.
-5. **Settings → Pages**. Sous **Source**, choisissez **Deploy from a branch**. Branche **main**, dossier **/ (root)**, puis **Save**.
-6. Après quelques minutes, l'adresse apparaît en haut de la page : `https://votre-nom.github.io/densite-roseaux/`. Envoyez-la aux autres hautboïstes.
-
-> Les 8 fichiers sont tous nécessaires. Sans `jspdf.umd.min.js`, l'export PDF ne marche pas ; sans les icônes, l'app ne s'installe pas proprement.
+**Adresse de l'application : https://tristanclaude.github.io/L-application-du-parfait-hautboiste/**
 
 ---
 
-## 2. Installer l'application
+## Installer l'application
 
 ### iPhone et iPad
-1. Ouvrez l'adresse dans **Safari** (pas dans une autre app).
-2. Touchez **Partager**, puis **Sur l'écran d'accueil**, puis **Ajouter**.
-3. Ouvrez **Roseaux** depuis son icône, une première fois avec une connexion.
+1. Ouvrez l'adresse ci-dessus dans **Safari** (pas dans une autre app).
+2. Touchez **Partager** (le carré avec une flèche).
+3. Touchez **Sur l'écran d'accueil**, puis **Ajouter**.
+4. Ouvrez **Roseaux** depuis son icône, une première fois avec une connexion.
 
 ### Android
-1. Ouvrez l'adresse dans **Chrome**.
-2. Touchez **Installer l'application** si Chrome le propose, ou le menu **⋮** puis **Installer l'application** (parfois **Ajouter à l'écran d'accueil**).
-3. Ouvrez **Roseaux** depuis son icône. L'onglet **Plus** de l'app affiche aussi un bouton **Installer** quand c'est possible.
+1. Ouvrez l'adresse ci-dessus dans **Chrome**.
+2. Touchez **Installer l'application** si Chrome le propose. Sinon, ouvrez le menu **⋮**, puis **Installer l'application** (parfois **Ajouter à l'écran d'accueil**).
+3. Ouvrez **Roseaux** depuis son icône.
 
-Après la première ouverture avec connexion, l'app fonctionne **hors ligne**.
+Dans l'onglet **Plus** de l'app, un bouton **Installer** apparaît aussi quand c'est possible.
 
----
-
-## 3. Mettre à jour
-
-1. Dans l'app, onglet **Plus** : touchez **Tout sauvegarder** et enregistrez le fichier dans **Fichiers** (iCloud Drive) ou Google Drive.
-2. Sur GitHub : **Add file → Upload files**, déposez les nouveaux fichiers (ils remplacent les anciens), puis **Commit changes**.
-3. Attendez quelques minutes, puis fermez et rouvrez l'app avec une connexion, deux fois si besoin.
-
-**Ne supprimez pas l'icône de l'écran d'accueil pour mettre à jour** : vous pourriez perdre vos données. Si cela arrive, utilisez **Restaurer** avec votre sauvegarde.
+Après la première ouverture avec une connexion, l'application fonctionne **sans connexion**.
 
 ---
 
-## 4. Sauvegarder et changer d'appareil
+## Ce que fait l'application
 
-- **Tout sauvegarder** (onglet Plus) crée un fichier `.json` avec tout : roseaux, anches, matériel, dossiers, étiquettes, prix des lots.
-- **Sauvegarder cette fiche** (dans une fiche) envoie un seul roseau ou une seule anche.
-- **Restaurer** remet un fichier dans l'app, sur le même appareil ou sur un autre. Les éléments existants ne sont pas effacés.
-- Il n'y a pas de synchronisation automatique entre appareils. Enregistrez le fichier dans iCloud Drive ou Google Drive pour le retrouver ailleurs.
-
----
-
-## 5. Mesurer la densité
-
-Voir le **Protocole de mesure** dans la fiche d'un roseau. En résumé : pesez le roseau sec, tarez avec le peigne immergé à la butée sans roseau, remettez le roseau sous le peigne et notez la lecture. **Densité = masse sèche ÷ lecture.**
+- **Accueil** : un tableau de vos anches en jeu, en rodage, à gratter et à monter, et vos dossiers pour tout ranger.
+- **Roseaux** : densité, mesures, état, lot, étiquettes de couleur.
+- **Anches** : type (hautbois, hautbois d'amour, baroque, cor anglais), biseau, mesures, notes de jeu, durée de vie, roseau d'origine.
+- **Matos** : vos instruments et vos outils.
+- **Plus** : statistiques par lot, prix et coût par anche réussie, accordeur, étiquettes, sauvegarde, export CSV.
+- **Export PDF** d'une fiche de roseau, d'une fiche d'anche ou d'un dossier.
+- **Enregistrement automatique** quand vous quittez une fiche.
 
 ---
 
-## 6. Fonctions
+## Mesurer la densité
 
-- **Accueil** : tableau des anches en jeu, en rodage, à gratter, à monter ; dossiers et sous-dossiers.
-- **Roseaux** et **Anches** : fiches, mesures, notes de jeu, étiquettes de couleur, recherche par période.
-- **Matos** : instruments et outils.
-- **Plus** : statistiques par lot, durée de vie des anches, prix du lot et coût par anche réussie, accordeur, étiquettes, sauvegarde, CSV.
-- **Accordeur** : mesure la hauteur de l'anche ou de l'instrument avec le micro (la fréquence de référence est réglable).
-- **Export PDF** d'une fiche de roseau, d'une fiche d'anche ou d'un dossier entier.
-- Enregistrement automatique quand on quitte une fiche.
+Le **Protocole de mesure** est dans la fiche d'un roseau. En résumé :
 
----
-
-## 7. Problèmes fréquents
-
-- **L'app n'affiche pas la dernière version** : fermez-la complètement et rouvrez-la avec une connexion, deux fois si besoin.
-- **Le micro ne marche pas** : autorisez le micro pour le site dans les réglages du navigateur.
-- **« Le module PDF n'est pas chargé »** : vérifiez que `jspdf.umd.min.js` est bien sur GitHub, puis rouvrez l'app avec une connexion.
-- **Les données ont disparu** : vous avez peut-être supprimé l'icône ou vidé les données du navigateur. Utilisez **Restaurer** avec votre dernière sauvegarde.
-- **Android : pas de bouton Installer** : utilisez le menu ⋮ de Chrome.
+1. Pesez le roseau sec : c'est la **masse sèche**.
+2. Mettez le peigne dans l'eau jusqu'à la butée, sans roseau, puis faites la **tare**.
+3. Mettez le roseau sous le peigne, à la même hauteur, et notez la **lecture**.
+4. **Densité = masse sèche ÷ lecture.**
 
 ---
 
-## 8. Application Android dans le Play Store (facultatif)
+## Accordeur
 
-La PWA suffit pour Android. Pour la publier dans le Play Store, il faut un compte développeur Google Play (paiement unique) et un outil comme **PWABuilder** (https://www.pwabuilder.com) qui emballe l'adresse du site en application Android. Cette étape se fait depuis un ordinateur et n'est pas nécessaire pour utiliser l'app.
+Dans **Plus → Ouvrir l'accordeur**, ou dans une fiche d'anche avec **Mesurer le coq avec l'accordeur** :
+
+1. Touchez **Démarrer** et autorisez le micro.
+2. Jouez une note tenue, ou faites chanter l'anche seule.
+3. Touchez **Figer** pour garder la mesure, puis **Utiliser pour l'anche** pour l'enregistrer dans la fiche.
+
+Le La de référence se règle (440 Hz par défaut).
+
+---
+
+## Sauvegarder vos données
+
+Vos données sont gardées sur votre appareil. Sauvegardez-les régulièrement :
+
+- **Plus → Tout sauvegarder** crée un fichier avec tout votre contenu. Enregistrez-le dans l'app **Fichiers** (iCloud Drive) ou dans Google Drive.
+- **Sauvegarder cette fiche**, dans une fiche, envoie un seul roseau ou une seule anche, par exemple à un autre hautboïste.
+- **Restaurer** remet un fichier dans l'application, sur le même appareil ou sur un autre. Rien n'est effacé.
+
+Il n'y a pas de synchronisation automatique entre appareils : passez par le fichier de sauvegarde.
+
+**Attention :** si vous supprimez l'icône de l'écran d'accueil ou vidé les données du navigateur, votre liste peut disparaître. Gardez une sauvegarde à jour.
+
+---
+
+## Mise à jour
+
+L'application se met à jour toute seule. Pour récupérer la dernière version, fermez-la complètement et rouvrez-la avec une connexion, deux fois si besoin. Pensez à faire une sauvegarde avant.
+
+---
+
+## Problèmes fréquents
+
+- **Je ne vois pas les nouveautés** : fermez l'app complètement et rouvrez-la avec une connexion, deux fois si besoin.
+- **Le micro ne marche pas** : autorisez le micro pour le site dans les réglages de votre navigateur.
+- **Le PDF ne se crée pas** : ouvrez l'app avec une connexion, puis réessayez.
+- **Ma liste a disparu** : utilisez **Plus → Restaurer** avec votre dernière sauvegarde.
+- **Android, pas de bouton Installer** : utilisez le menu ⋮ de Chrome.
 
 ---
 
