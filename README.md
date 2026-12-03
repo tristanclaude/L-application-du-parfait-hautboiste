@@ -36,6 +36,11 @@ Après la première ouverture avec une connexion, l'application fonctionne **san
 - **Plus** : statistiques par lot, prix et coût par anche réussie, accordeur, étiquettes, sauvegarde, export CSV.
 - **Export PDF** d'une fiche de roseau, d'une fiche d'anche ou d'un dossier.
 - **Enregistrement automatique** quand vous quittez une fiche.
+- **Suppression multiple** et **comparaison de deux anches** côte à côte (bouton « Sélectionner »).
+- **Recettes de grattage** : gardez vos réglages préférés et appliquez-les à une nouvelle anche.
+- **Accordeur** avec diapason 415, 440, 442 ou 443, affichage du battement, et **métronome** intégré.
+- **Partage d'une fiche** par lien ou par fichier avec un autre hautboïste.
+- **Langues** : français, anglais, allemand. **Thèmes** et **taille du texte** réglables (onglet Plus).
 
 ---
 

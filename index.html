@@ -8,75 +8,79 @@
 <meta name="apple-mobile-web-app-title" content="Roseaux">
 <meta name="theme-color" content="#1c1513" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#271e1b" media="(prefers-color-scheme: dark)">
-<script>try{const t=localStorage.getItem("roseaux-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<script>try{const d=document.documentElement,t=localStorage.getItem("roseaux-theme");if(["light","dark","sepia","forest","ocean","contrast"].includes(t))d.dataset.theme=t;const z=+localStorage.getItem("roseaux-size");if(z>=.8&&z<=1.5)d.style.setProperty("--tz",z);const l=localStorage.getItem("roseaux-lang");if(l==="en"||l==="de")d.lang=l}catch{}</script>
 <style>
 :root{--bg:#f5f0e4;--panel:#fffdf7;--fg:#221c14;--mut:#6d6453;--line:#e3d5b5;--ac:#806010;--on:#fff;--cane:#e3bd5a;--caneink:#2f2204;--ebony:#1c1612;--ivory:#f6ecd8;--bad:#a8261a;--field:#faf6ea;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100d0b;--panel:#1c1713;--fg:#f4ecdc;--mut:#b2a691;--line:#3d3324;--ac:#e5bd57;--on:#241a03;--cane:#e5bd57;--caneink:#241a03;--ebony:#261e18;--bad:#ff9f8f;--field:#14100d;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#100d0b;--panel:#1c1713;--fg:#f4ecdc;--mut:#b2a691;--line:#3d3324;--ac:#e5bd57;--on:#241a03;--cane:#e5bd57;--caneink:#241a03;--ebony:#261e18;--bad:#ff9f8f;--field:#14100d;color-scheme:dark}
+:root[data-theme="sepia"]{--bg:#efe4cc;--panel:#f8efdb;--fg:#3a2a14;--mut:#75603f;--line:#d9c59c;--ac:#7a5410;--on:#fff;--cane:#d9a93a;--caneink:#2b1d02;--ebony:#3b2a18;--bad:#a8261a;--field:#f3e8cf;color-scheme:light}
+:root[data-theme="forest"]{--bg:#0d1511;--panel:#15201a;--fg:#e8efe3;--mut:#a3b5a5;--line:#2d4034;--ac:#d8c35c;--on:#1d1a05;--cane:#d8c35c;--caneink:#1d1a05;--ebony:#14231b;--bad:#ff9f8f;--field:#0f1914;color-scheme:dark}
+:root[data-theme="ocean"]{--bg:#0b111c;--panel:#121b2b;--fg:#e6edf7;--mut:#9fb0c7;--line:#263650;--ac:#7fb2f0;--on:#07121f;--cane:#7fb2f0;--caneink:#07121f;--ebony:#0f1a2c;--bad:#ff9f8f;--field:#0d1524;color-scheme:dark}
+:root[data-theme="contrast"]{--bg:#000;--panel:#0a0a0a;--fg:#fff;--mut:#dcdcdc;--line:#8a8a8a;--ac:#ffd400;--on:#000;--cane:#ffd400;--caneink:#000;--ebony:#000;--bad:#ff8a7a;--field:#000;color-scheme:dark}
 [hidden]{display:none!important}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--fg);font:calc(15px*var(--tz,1))/1.5 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .top{background:var(--ebony);color:var(--ivory);padding:calc(env(safe-area-inset-top) + 18px) max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left))}
 .top>div{max-width:608px;margin:auto;display:flex;align-items:center;gap:14px}
 .top svg.logo{width:52px;height:92px;flex:none;background:#fbf7ec;border:1.5px solid #e5bd57;border-radius:12px;padding:3px 2px;box-sizing:content-box}
-.brand{font-size:13px;color:var(--cane);display:block}
+.brand{font-size:calc(13px*var(--tz,1));color:var(--cane);display:block}
 .thread{height:14px;background:repeating-linear-gradient(100deg,#e5bd57 0 5px,#8c6a18 5px 7px)}
 main{max-width:640px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 100px) max(16px,env(safe-area-inset-left))}
 h1,h2,legend,summary{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-h1,h2{margin:0;line-height:1.15}h1{font-size:27px}h2{font-size:20px}
-p{margin:0}.mut{color:var(--mut);font-size:13px}
+h1,h2{margin:0;line-height:1.15}h1{font-size:calc(27px*var(--tz,1))}h2{font-size:calc(20px*var(--tz,1))}
+p{margin:0}.mut{color:var(--mut);font-size:calc(13px*var(--tz,1))}
 section,fieldset{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cane);border-radius:18px;padding:16px;margin:0;display:grid;gap:12px;min-width:0;box-shadow:0 2px 10px #0000000d}
-legend{font-weight:700;font-size:19px;float:left;padding:0 0 8px;width:100%;border-bottom:2px solid var(--cane)}
+legend{font-weight:700;font-size:calc(19px*var(--tz,1));float:left;padding:0 0 8px;width:100%;border-bottom:2px solid var(--cane)}
 form,.view{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-label{display:grid;gap:4px;font-weight:600;font-size:13px;align-content:start;min-width:0}
-input,select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0;min-height:46px;box-sizing:border-box}
+label{display:grid;gap:4px;font-weight:600;font-size:calc(13px*var(--tz,1));align-content:start;min-width:0}
+input,select,textarea{font:inherit;font-size:calc(16px*var(--tz,1));font-weight:400;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0;min-height:46px;box-sizing:border-box}
 button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:99px;padding:8px 16px;min-height:42px;cursor:pointer;transition:transform .12s}
 button:active{transform:scale(.96)}
-button.main{background:linear-gradient(135deg,#f3d981,#d4a62f);border-color:#c0962a;color:#2a1e02;min-height:50px;font-size:16px;padding-inline:24px;box-shadow:0 4px 14px #c9a03055}
+button.main{background:linear-gradient(135deg,#f3d981,#d4a62f);border-color:#c0962a;color:#2a1e02;min-height:50px;font-size:calc(16px*var(--tz,1));padding-inline:24px;box-shadow:0 4px 14px #c9a03055}
 :focus-visible{outline:3px solid var(--cane);outline-offset:2px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .res{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;background:var(--ebony);color:var(--ivory);border-radius:14px;padding:16px}
-.res b{font:700 52px/1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--cane)}.res .mut{color:var(--ivory)}
+.res b{font:700 calc(52px*var(--tz,1))/1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--cane)}.res .mut{color:var(--ivory)}
 .bad{color:var(--bad);font-weight:600}
 #list,#alist,#stats{display:grid;gap:10px}
 .card{border:1px solid var(--line);background:var(--field);border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;overflow-wrap:anywhere}
-.card strong{font-size:17px}
-.card .d{align-self:start;font:700 20px/1 "Iowan Old Style",Palatino,Georgia,serif;background:var(--cane);color:var(--caneink);border-radius:99px;padding:10px 14px}
-.card .btns{grid-column:1/-1}.card button{min-height:36px;font-size:13px;padding:4px 14px}
-.tag{display:inline-block;font-size:12px;font-weight:600;border:1.5px solid var(--ac);color:var(--ac);border-radius:99px;padding:0 8px;margin-left:6px}
-summary{font-weight:700;font-size:18px;cursor:pointer;min-height:32px}details ol,details ul{padding-left:20px;margin:10px 0}details li{margin:8px 0}li::marker{color:var(--ac);font-weight:700}
-svg text{fill:var(--mut);font-size:11px}main svg{width:100%;height:auto}main svg line{stroke:var(--line)}main svg circle{fill:var(--ac)}
-.credit{text-align:center;font:italic 14px "Iowan Old Style",Palatino,Georgia,serif;color:var(--mut)}
+.card strong{font-size:calc(17px*var(--tz,1))}
+.card .d{align-self:start;font:700 calc(20px*var(--tz,1))/1 "Iowan Old Style",Palatino,Georgia,serif;background:var(--cane);color:var(--caneink);border-radius:99px;padding:10px 14px}
+.card .btns{grid-column:1/-1}.card button{min-height:36px;font-size:calc(13px*var(--tz,1));padding:4px 14px}
+.tag{display:inline-block;font-size:calc(12px*var(--tz,1));font-weight:600;border:1.5px solid var(--ac);color:var(--ac);border-radius:99px;padding:0 8px;margin-left:6px}
+summary{font-weight:700;font-size:calc(18px*var(--tz,1));cursor:pointer;min-height:32px}details ol,details ul{padding-left:20px;margin:10px 0}details li{margin:8px 0}li::marker{color:var(--ac);font-weight:700}
+svg text{fill:var(--mut);font-size:calc(11px*var(--tz,1))}main svg{width:100%;height:auto}main svg line{stroke:var(--line)}main svg circle{fill:var(--ac)}
+.credit{text-align:center;font:italic calc(14px*var(--tz,1)) "Iowan Old Style",Palatino,Georgia,serif;color:var(--mut)}
 .top .credit{text-align:left;color:var(--ivory);opacity:.8}
 nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;background:var(--ebony);padding:8px max(10px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 8px) max(10px,env(safe-area-inset-left));gap:8px;border-top:3px solid var(--cane)}
 nav button{flex:1;max-width:200px;border:0;background:transparent;color:var(--ivory)}
 nav button[aria-current=page]{background:var(--cane);color:var(--caneink)}
 @media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:in .25s ease-out}@keyframes in{from{transform:translateY(8px)}to{transform:none}}}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
-#theme{margin-left:auto;background:transparent;color:var(--cane);border:1.5px solid var(--cane);font-size:13px;padding:6px 14px;flex:none}
+#theme{margin-left:auto;background:transparent;color:var(--cane);border:1.5px solid var(--cane);font-size:calc(13px*var(--tz,1));padding:6px 14px;flex:none}
 
 .top>div{max-width:608px;margin:auto;display:flex;align-items:flex-start;gap:14px}
 .logocol{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;width:96px}
 .top svg.logo{width:23px;height:92px;background:none;border:0;padding:0;border-radius:0;flex:none;margin-bottom:4px}
-.logocol .credit{font-size:11px;line-height:1.25;text-align:center;opacity:.85;margin:0}
+.logocol .credit{font-size:calc(11px*var(--tz,1));line-height:1.25;text-align:center;opacity:.85;margin:0}
 .top .brand{margin-top:6px}
 #theme{margin-top:6px}
 .span{grid-column:1/-1}
 .cards{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:calc(14px*var(--tz,1))}
 th,td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}
-tr:first-child th{border-top:0;color:var(--mut);font-size:12px}
+tr:first-child th{border-top:0;color:var(--mut);font-size:calc(12px*var(--tz,1))}
 th[scope],td:first-child{font-weight:700}
 button.folder{display:grid;gap:2px;text-align:left;border-radius:14px;padding:12px 14px;background:var(--field);border:1px solid var(--line);border-left:6px solid var(--cane);min-height:56px;font-weight:400}
-button.folder strong{font-size:16px}
+button.folder strong{font-size:calc(16px*var(--tz,1))}
 #crumbs{margin-bottom:4px}
-button.mini{min-height:30px;font-size:13px;padding:2px 10px;margin:2px 4px 2px 0}
-button.chip{min-height:36px;font-size:14px;padding:4px 14px;border:2px solid var(--c);background:transparent;color:var(--fg)}
+button.mini{min-height:30px;font-size:calc(13px*var(--tz,1));padding:2px 10px;margin:2px 4px 2px 0}
+button.chip{min-height:36px;font-size:calc(14px*var(--tz,1));padding:4px 14px;border:2px solid var(--c);background:transparent;color:var(--fg)}
 button.chip.on{background:var(--c);color:var(--ct)}
 .labs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.lab{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border:1.5px solid var(--c);border-radius:99px;padding:1px 9px 1px 6px;color:var(--fg)}
+.lab{display:inline-flex;align-items:center;gap:5px;font-size:calc(12px*var(--tz,1));font-weight:600;border:1.5px solid var(--c);border-radius:99px;padding:1px 9px 1px 6px;color:var(--fg)}
 .lab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .lrow{display:flex;gap:8px;align-items:center}
 .lrow input[type=color]{width:52px;padding:2px;flex:none}
@@ -85,8 +89,8 @@ input[type=date]{min-width:0}
 body.typing nav{display:none}
 .card .lotcost{grid-column:1/-1;display:grid;gap:6px}
 .tuner{text-align:center;display:grid;gap:6px;padding:6px 0}
-#tnote{font:700 76px/1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--ac)}
-#thz{font-size:16px}
+#tnote{font:700 calc(76px*var(--tz,1))/1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--ac)}
+#thz{font-size:calc(16px*var(--tz,1))}
 #tgauge{position:relative;height:16px;border-radius:8px;background:var(--line);margin:10px 8px}
 #tgauge .mid{position:absolute;left:50%;top:-4px;width:2px;height:24px;background:var(--mut)}
 #tneedle{position:absolute;top:-6px;left:50%;width:6px;height:28px;margin-left:-3px;border-radius:3px;background:var(--fg);transition:left .12s}
@@ -97,26 +101,43 @@ body.typing nav{display:none}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left;box-sizing:border-box;line-height:1.3}
 input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;margin:0}
 @media (min-width:768px){
- body{font-size:16px}
+ body{font-size:calc(16px*var(--tz,1))}
  .top>div,main{max-width:980px}
  main{padding-inline:max(28px,env(safe-area-inset-left))}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
  form.view{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  .logocol{width:120px}
- nav button{font-size:16px}
+ nav button{font-size:calc(16px*var(--tz,1))}
 }
-@media (max-width:420px){nav button{font-size:13px;padding-inline:4px}}
+@media (max-width:420px){nav button{font-size:calc(13px*var(--tz,1));padding-inline:4px}}
+.card .cb{width:26px;min-height:26px;height:26px;padding:0;margin:2px 0 0;accent-color:var(--ac);align-self:start}
+.card.selmode{grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer}
+.card.selmode.picked{outline:3px solid var(--cane);outline-offset:-2px}
+.selbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.selbar .mut{flex-basis:100%}
+button.danger{border-color:var(--bad);color:var(--bad)}
+#cmp th,#cmp td{min-width:90px;overflow-wrap:anywhere}
+#cmp td.diff{font-weight:700;color:var(--ac)}
+#cmp tr:first-child th{color:var(--fg);font-size:calc(14px*var(--tz,1))}
+#cmp th:first-child{color:var(--mut);font-size:calc(12px*var(--tz,1));font-weight:600}
+.dots{display:flex;gap:10px;justify-content:center;margin:8px 0;min-height:18px}
+.dots span{width:18px;height:18px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--cane)}.dots span.acc.on{background:var(--ac)}
+#mbpm{font:700 calc(64px*var(--tz,1))/1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--ac)}
+input[type=range]{padding:0;min-height:30px;accent-color:var(--ac)}
+#incoming{border-top-color:var(--ac)}
 </style></head><body>
 <header class="top"><div>
  <div class="logocol">
   <svg class="logo" viewBox="35.5 1.5 29.0 118.0" aria-hidden="true"><path d="M37 4Q50 2 63 4L61 20 55 42Q54 45 54 47H46Q46 45 45 42L39 20Z" fill="#e8c77e" stroke="#a8823a" stroke-width=".7"/><path d="M44 9L48 40" stroke="#f6e0a8" stroke-width="2.5" fill="none"/><g fill="#a8823a"><circle cx="55" cy="14" r=".6"/><circle cx="52" cy="25" r=".5"/><circle cx="46" cy="18" r=".4"/></g><rect x="47" y="64" width="6" height="14" fill="#d4a62f"/><path d="M48.5 64V78" stroke="#f6dc8c" stroke-width="1.2"/><path d="M45.5 46H54.5L55 70H45Z" fill="#172c45"/><path d="M45.5 50h9M45.4 54h9.2M45.3 58h9.4M45.2 62h9.6M45.1 66h9.8" stroke="#36587c" stroke-width=".8"/><rect x="42" y="75" width="16" height="43" rx="2.5" fill="#c4915a"/><g fill="#8a5c30"><circle cx="47" cy="84" r="1.2"/><circle cx="54" cy="93" r=".8"/><circle cx="45" cy="101" r=".9"/><circle cx="52" cy="108" r="1.4"/><circle cx="55" cy="80" r=".6"/></g></svg>
-  <p class="credit">Créé par Tristan</p><p class="credit">Liam Claude</p>
+  <p class="credit">Créé par Tristan, Liam, Claude IA</p>
  </div>
- <span><span class="brand">Roseaux</span><h1 id="title">Accueil</h1></span>
+ <span><span class="brand" translate="no">Roseaux</span><h1 id="title">Accueil</h1></span>
  <button type="button" id="theme"></button>
 </div></header><div class="thread" aria-hidden="true"></div>
 <main>
 <p class="bad" id="msg" role="alert" hidden></p>
+<section id="incoming" hidden><h2>Fiche reçue</h2><p class="mut">Quelqu’un vous a partagé une fiche. Elle sera ajoutée à votre application.</p><p id="incinfo"></p><div class="btns"><button type="button" class="main" id="incok">Ajouter à mon application</button><button type="button" id="incno">Ignorer</button></div></section>
 
 <div class="view" id="v-home">
  <section><h2>Où en sont mes anches</h2><p class="mut" id="count"></p><div class="scroll"><table id="board"></table></div></section>
@@ -138,19 +159,19 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
   <p class="mut">La période porte sur la date de gougeage, sinon la date d’ajout.</p>
   <div class="row"><label>Densité idéale : de<input id="lo" inputmode="decimal"></label><label>à<input id="hi" inputmode="decimal"></label></div>
   <input id="search" type="search" placeholder="Chercher un nom ou un lot" aria-label="Chercher un nom ou un lot">
-  <div id="list" class="cards"></div>
+  <div id="rselbar" class="selbar"></div><div id="list" class="cards"></div>
  </section>
 </div>
 
 <form id="v-form" class="view" novalidate hidden>
  <section class="span"><details><summary>Protocole de mesure</summary>
   <ol>
-   <li>Pesez le roseau sec, seul : c’est la <strong>masse sèche</strong>.</li>
-   <li>Posez le bac d’eau sur la balance. Descendez le peigne <strong>jusqu’à la butée</strong>, sans roseau, puis <strong>faites la tare</strong> (0).</li>
-   <li>Remontez le peigne, posez le roseau sur l’eau, puis redescendez <strong>jusqu’à la même butée</strong>, roseau sous le peigne.</li>
-   <li>Notez la <strong>lecture</strong>.</li>
+   <li data-h>Pesez le roseau sec, seul : c’est la <strong>masse sèche</strong>.</li>
+   <li data-h>Posez le bac d’eau sur la balance. Descendez le peigne <strong>jusqu’à la butée</strong>, sans roseau, puis <strong>faites la tare</strong> (0).</li>
+   <li data-h>Remontez le peigne, posez le roseau sur l’eau, puis redescendez <strong>jusqu’à la même butée</strong>, roseau sous le peigne.</li>
+   <li data-h>Notez la <strong>lecture</strong>.</li>
   </ol>
-  <p><strong>Densité = masse sèche ÷ lecture</strong> (façon de tarer : « Peigne immergé, sans roseau »).</p>
+  <p data-h><strong>Densité = masse sèche ÷ lecture</strong> (façon de tarer : « Peigne immergé, sans roseau »).</p>
   <ul>
    <li>Roseau entièrement sous l’eau, sans bulles, même à l’intérieur.</li>
    <li>Ni le peigne ni le roseau ne touchent le fond ou les parois.</li>
@@ -178,17 +199,17 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  <fieldset><legend>Étiquettes (3 maximum)</legend><div id="rtags" class="btns"></div></fieldset>
  <fieldset id="linked"><legend>Anches faites avec ce roseau</legend><div id="rAnches" class="btns"></div><button type="button" id="addFrom">Créer une anche avec ce roseau</button></fieldset>
  <p class="bad span" id="err" role="alert" hidden></p>
- <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button><button type="button" id="rfiche">Sauvegarder cette fiche</button><button type="button" id="rpdf">Exporter en PDF</button></div>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button><button type="button" id="rfiche">Sauvegarder cette fiche</button><button type="button" id="rlink">Partager un lien</button><button type="button" id="rpdf">Exporter en PDF</button></div>
 </form>
 
 <div class="view" id="v-anches" hidden>
  <button class="main" id="addA" type="button">Ajouter une anche</button>
  <section>
-  <div class="row"><label>État<select id="afilter"></select></label><label>Étiquette<select id="atfilter"></select></label><label>Type<select id="atypef"></select></label><label>Matrice<select id="abf"></select></label><label>Trier par<select id="asort"><option value="new">Plus récentes</option><option value="note">Meilleure note</option></select></label></div>
+  <div class="row"><label>État<select id="afilter"></select></label><label>Étiquette<select id="atfilter"></select></label><label>Type<select id="atypef"></select></label><label>Matrice de grattage<select id="abf"></select></label><label>Trier par<select id="asort"><option value="new">Plus récentes</option><option value="note">Meilleure note</option></select></label></div>
   <div class="row two"><label>Période : du<input type="date" id="afrom"></label><label>au<input type="date" id="ato"></label></div>
   <p class="mut">La période porte sur la date de montage, sinon la date d’ajout.</p>
   <input id="asearch" type="search" placeholder="Chercher une anche, un roseau, un lot" aria-label="Chercher une anche, un roseau, un lot">
-  <div id="alist" class="cards"></div>
+  <div id="aselbar" class="selbar"></div><div id="alist" class="cards"></div>
  </section>
 </div>
 
@@ -202,6 +223,15 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
   <label>Instrument<select id="agear"></select></label>
   <label>Dossier<select id="afolder"></select></label>
  </fieldset>
+ <fieldset id="recfs" data-notouch><legend>Recette de grattage</legend>
+  <p class="mut">Gardez vos réglages préférés (longueurs, ouverture, épaisseur au cœur, matrice…) et appliquez-les à une nouvelle anche.</p>
+  <label>Mes recettes<select id="arecipe"></select></label>
+  <p class="mut" id="arecinfo"></p>
+  <div class="btns"><button type="button" id="arecapply">Appliquer à cette anche</button><button type="button" id="arecshare">Partager la recette</button><button type="button" id="arecdel">Supprimer la recette</button></div>
+  <label>Nom de la recette<input id="arecname" maxlength="40" placeholder="ex. Mon hautbois standard"></label>
+  <div class="btns"><button type="button" id="arecsave">Enregistrer les réglages de cette anche comme recette</button><button type="button" id="arecupd">Mettre à jour la recette choisie</button></div>
+  <p class="mut" id="arecmsg" role="status"></p>
+ </fieldset>
  <fieldset><legend>Suivi</legend>
   <div class="row"><label>État<select id="aetat"></select></label><label>Montage<input type="date" id="adm"></label><label>Heures de jeu<input id="aheures" inputmode="decimal"></label></div>
   <div class="row two"><label>Début de jeu<input type="date" id="adj"></label><label>Fin de vie<input type="date" id="adfin"></label></div>
@@ -211,15 +241,15 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
   <div class="row">
    <label>Longueur totale (mm)<input id="alg" inputmode="decimal"></label><label>Longueur de la lame (mm)<input id="all" inputmode="decimal"></label>
    <label>Largeur en haut (mm)<input id="alh" inputmode="decimal"></label><label>Largeur à la ligature (mm)<input id="alb" inputmode="decimal"></label>
-   <label>Ouverture du bec (mm)<input id="aouv" inputmode="decimal"></label><label>Hauteur du « coq » (Hz)<input id="ahz" inputmode="decimal"></label>
+   <label>Ouverture du bec (mm)<input id="aouv" inputmode="decimal"></label><label>Épaisseur au cœur (mm)<input id="aecoeur" inputmode="decimal"></label><label>Hauteur du « coq » (Hz)<input id="ahz" inputmode="decimal"></label>
    <label>Forme<input id="aforme" maxlength="40"></label><label>Tube<input id="atube" maxlength="40"></label><label>Fil<input id="afil" maxlength="40"></label>
    <label class="bs" hidden>Position du fil 1 (mm)<input id="afil1" inputmode="decimal"></label><label class="bs" hidden>Position du fil 2 (mm)<input id="afil2" inputmode="decimal"></label>
   </div>
   <button type="button" id="openTuner">Mesurer le coq avec l’accordeur</button>
  </fieldset>
  <fieldset><legend>Matrice de grattage</legend>
-  <label>Matrice<select id="abiseau"></select></label>
-  <label>Précisez la matrice<input id="abiseaunom" maxlength="60" placeholder="ex. nom d’un hautboïste, d’une école…"></label>
+  <label>Matrice de grattage<select id="abiseau"></select></label>
+  <label>Précisez la matrice de grattage<input id="abiseaunom" maxlength="60" placeholder="ex. nom d’un hautboïste, d’une école…"></label>
  </fieldset>
  <fieldset><legend>Notes de jeu</legend>
   <div class="row"><label>Son<select id="ason" class="note"></select></label><label>Réponse<select id="arep" class="note"></select></label><label>Justesse<select id="ajus" class="note"></select></label></div>
@@ -227,8 +257,14 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  </fieldset>
  <fieldset><legend>Étiquettes (3 maximum)</legend><div id="atags" class="btns"></div></fieldset>
  <p class="bad span" id="aerr" role="alert" hidden></p>
- <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="acancel">Annuler</button><button type="button" id="afiche">Sauvegarder cette fiche</button><button type="button" id="apdf">Exporter en PDF</button></div>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="acancel">Annuler</button><button type="button" id="afiche">Sauvegarder cette fiche</button><button type="button" id="alink">Partager un lien</button><button type="button" id="apdf">Exporter en PDF</button></div>
 </form>
+
+<div class="view" id="v-compare" hidden>
+ <section><h2>Comparaison</h2><p class="mut" id="cmpmsg"></p><p class="mut">Les valeurs qui diffèrent sont en couleur et en gras.</p>
+  <div class="scroll"><table id="cmp"></table></div>
+  <div class="btns"><button type="button" id="cmpback">Retour aux anches</button></div></section>
+</div>
 
 <div class="view" id="v-gear" hidden>
  <button class="main" id="addG" type="button">Ajouter du matériel</button>
@@ -245,7 +281,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
   <label>Informations (mécanisme, réglages, entretien…)<textarea id="gcom" rows="4" maxlength="2000"></textarea></label>
  </fieldset>
  <p class="bad span" id="gerr" role="alert" hidden></p>
- <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="gcancel">Annuler</button><button type="button" id="gfiche">Sauvegarder cette fiche</button></div>
+ <div class="btns span"><button class="main">Enregistrer</button><button type="button" id="gcancel">Annuler</button><button type="button" id="gfiche">Sauvegarder cette fiche</button><button type="button" id="glink">Partager un lien</button></div>
 </form>
 
 <div class="view" id="v-tuner" hidden>
@@ -253,12 +289,28 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
   <p class="mut" id="tmsg">Touchez « Démarrer », autorisez le micro, puis jouez ou faites chanter votre anche. Plus bas, vous pouvez jouer n’importe quelle note pour vous accorder.</p>
   <div class="tuner"><div id="tnote">–</div><div id="thz" class="mut">– Hz</div>
    <div id="tgauge" aria-hidden="true"><i class="mid"></i><b id="tneedle"></b></div><div id="tcents" class="mut">&nbsp;</div></div>
-  <div class="row two"><label>La de référence (Hz)<input id="tref" inputmode="numeric" maxlength="3"></label><label>Mesure<input id="tval" readonly aria-live="polite"></label></div>
+  <label>Diapason : fréquence du La (Hz)<input id="tref" inputmode="numeric" maxlength="3"></label>
+  <div class="btns" id="tpresets"></div>
+  <label>Mesure<input id="tval" readonly aria-live="polite"></label>
+  <p class="mut" id="tbeat" aria-live="polite"></p>
   <div class="btns"><button class="main" id="tstart" type="button">Démarrer</button><button id="thold" type="button">Figer</button></div>
   <h2>Jouer une note</h2>
   <div class="row two"><label>Note<select id="tnotesel"></select></label><label>Fréquence<input id="ttonehz" readonly></label></div>
   <div class="btns"><button id="tdown" type="button">− ½ ton</button><button id="tup" type="button">+ ½ ton</button><button id="ttone" type="button">Jouer la note</button></div>
   <div class="btns"><button id="tuse" type="button" hidden>Utiliser pour l’anche</button><button id="tback" type="button" hidden>Retour à l’anche</button></div>
+ </section>
+ <section><h2>Métronome</h2>
+  <div class="tuner"><div id="mbpm">100</div><div class="mut">battements par minute</div><div id="mdots" class="dots" aria-hidden="true"></div></div>
+  <input type="range" id="mrange" min="30" max="240" step="1" aria-label="Tempo">
+  <div class="row two"><label>Tempo (battements par minute)<input id="mbpmin" inputmode="numeric" maxlength="3"></label><label>Nombre de temps<select id="mbeats"></select></label></div>
+  <div class="btns"><button id="mminus" type="button" aria-label="Ralentir">−</button><button id="mplus" type="button" aria-label="Accélérer">+</button><button id="mtap" type="button">Tapez le tempo</button><button class="main" id="mstart" type="button">Démarrer</button></div>
+  <p class="mut">Le métronome et l’accordeur peuvent tourner ensemble. Gardez un volume bas pour que le micro n’entende pas les clics.</p>
+ </section>
+ <section><h2>Battement entre deux hauteurs</h2>
+  <p class="mut">Deux sons proches « battent » : le nombre de battements par seconde est la différence de leurs fréquences. Plus le battement ralentit, plus les deux sons sont justes ensemble.</p>
+  <div class="row two"><label>Hauteur 1 (Hz)<input id="b1" inputmode="decimal"></label><label>Hauteur 2 (Hz)<input id="b2" inputmode="decimal"></label></div>
+  <div class="btns"><button type="button" id="b1use">Mesure → hauteur 1</button><button type="button" id="b2use">Mesure → hauteur 2</button></div>
+  <p id="bout" class="mut" aria-live="polite"></p>
  </section>
 </div>
 
@@ -266,6 +318,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
  <section id="gsec"><h2>Synchronisation Google Drive</h2><p class="mut" id="gtxt"></p>
   <div class="btns"><button class="main" id="gsync" type="button">Se connecter et synchroniser</button><button id="gout" type="button" hidden>Se déconnecter</button></div>
   <p class="mut"><a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a> · <a href="conditions.html" target="_blank" rel="noopener">Conditions d'utilisation</a></p></section>
+ <section><h2>Apparence et langue</h2>
+  <label>Langue<select id="plang" translate="no"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+  <label>Thème<select id="ptheme"><option value="">Automatique (comme l’appareil)</option><option value="light">Clair</option><option value="dark">Nuit</option><option value="sepia">Sépia</option><option value="forest">Forêt</option><option value="ocean">Océan</option><option value="contrast">Contraste élevé</option></select></label>
+  <label>Taille du texte<select id="psize"><option value="0.9">Petit</option><option value="1">Normal</option><option value="1.15">Grand</option><option value="1.3">Très grand</option><option value="1.5">Maximum</option></select></label>
+ </section>
  <section id="installsec" hidden><h2>Installer l’application</h2><p class="mut" id="installtxt"></p><button type="button" id="installBtn" hidden>Installer</button></section>
  <section><h2>Accordeur</h2><p class="mut">Mesurez le coq de l’anche ou accordez votre instrument.</p><button type="button" id="openTunerMore">Ouvrir l’accordeur</button></section>
  <section><h2>Étiquettes de couleur</h2><p class="mut">Créez vos repères (bonne anche, roseau utilisable…) puis posez jusqu’à 3 couleurs sur chaque roseau ou anche.</p>
@@ -288,21 +345,24 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;m
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 const $=id=>document.getElementById(id),KEY="roseaux-v1",AKEY=KEY+"-anches",MKEY=KEY+"-misc",PKEY=KEY+"-plage";
+let lang="fr";const DEC=()=>lang==="en"?".":",",dc=v=>String(v).replace(".",DEC()),LOC=()=>({fr:"fr-FR",en:"en-GB",de:"de-DE"}[lang]);
 const ETATS=["Tube","Fendu","Gougé","Façonné","Utilisé","Écarté"],AETATS=["À monter","Montée","En rodage","En jeu","À gratter","Terminée","Écartée"];
 const CATS=["Hautbois","Cor anglais","Hautbois d’amour","Basson","Outil (gouge, couteau, mandrin…)","Accessoire","Autre"];
 const FIELDS=["name","lot","mode","m","r","diam","ep","dur","flex","etat","dg","df","com"],NUMS=["m","r","diam","ep","dur","flex"];
-const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","hz","heures","forme","tube","fil","type","biseau","biseaunom","folder","dj","dfin","fil1","fil2"],ANUM=["lg","ll","lh","lb","ouv","hz","heures","fil1","fil2"];
+const AF=["name","roseau","gear","etat","dm","son","rep","jus","com","lg","ll","lh","lb","ouv","ecoeur","hz","heures","forme","tube","fil","type","biseau","biseaunom","folder","dj","dfin","fil1","fil2"],ANUM=["lg","ll","lh","lb","ouv","ecoeur","hz","heures","fil1","fil2"];
 const TYPES=["Hautbois","Hautbois d’amour","Hautbois baroque","Cor anglais","Basson"],BISEAUX=["Américain","Allemand","Français","Autre"],PERS="Autre";
 const matr=x=>x.biseau===PERS?(x.biseaunom?"Autre : "+x.biseaunom:"Autre"):(x.biseau||"");
 const GF=["name","cat","marque","modele","serie","annee","mat","com"];
-let reeds=[],anches=[],misc={labels:[],gear:[],folders:[],lots:{},tomb:{},seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
+const SEL={r:false,a:false},selIds={r:new Set(),a:new Set()};let selAsk=null,cmpIds=[];
+let reeds=[],anches=[],misc={labels:[],gear:[],folders:[],recipes:[],lots:{},tomb:{},seeded:false},editing=null,aediting=null,gediting=null,confirming=null,curTags=[],acurTags=[];
 const num=s=>{s=String(s??"").trim().replace(",",".");return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
-const fr=(x,n=3)=>x.toFixed(n).replace(".",",");
+const fr=(x,n=3)=>x.toFixed(n).replace(".",DEC());
 const dens=x=>x.mode==="p"?x.m/(x.m+x.r):x.m/x.r;
 const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
 const note=x=>avg([x.son,x.rep,x.jus].filter(v=>v>0));
 const valid=x=>x&&typeof x.id==="string"&&x.m>0&&x.r>0&&(x.mode==="p"||x.r>x.m);
 const avalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string";
+const rvalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string";
 const gvalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string";
 const fvalid=f=>f&&typeof f.id==="string"&&typeof f.name==="string"&&typeof f.parent==="string";
 const lvalid=x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&/^#[0-9a-f]{6}$/i.test(x.color);
@@ -310,7 +370,7 @@ const reedOf=a=>reeds.find(r=>r.id===a.roseau),gearOf=a=>misc.gear.find(g=>g.id=
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const iso=t=>new Date(t).toISOString().slice(0,10),rd=x=>x.dm||x.dg||x.df||iso(x.t);
 const inRange=(x,f,t)=>{const d=rd(x);return(!f||d>=f)&&(!t||d<=t)};
-const frDate=d=>d.split("-").reverse().join("/");
+const frDate=d=>lang==="en"?d:d.split("-").reverse().join(lang==="de"?".":"/");
 const clean=n=>{if(n.biseau==="Style d’une personne connue")n.biseau="Autre";for(const k of ["son","rep","jus"]){const v=+n[k];if(v>=1&&v<=5)n[k]=v;else delete n[k]}return n};
 const el=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(t,f,cls)=>{const b=el("button",t,cls);b.type="button";b.onclick=f;return b};
@@ -339,14 +399,14 @@ function store(n){const{out,removed}=stamp(reeds,n);if(!save(KEY,out))return fal
 function astore(n){const{out,removed}=stamp(anches,n);if(!save(AKEY,out))return false;anches=out;tombAdd(removed);schedule();return true}
 function mstore(n){
  const o={...n},tomb={...(n.tomb||misc.tomb||{})},now=Date.now();
- for(const k of["gear","folders","labels"]){const{out,removed}=stamp(misc[k]||[],n[k]||[]);o[k]=out;for(const i of removed)tomb[i]=now}
+ for(const k of["gear","folders","labels","recipes"]){const{out,removed}=stamp(misc[k]||[],n[k]||[]);o[k]=out;for(const i of removed)tomb[i]=now}
  const lots={};for(const[k,v]of Object.entries(n.lots||{})){const p=(misc.lots||{})[k];lots[k]=p&&sj(stripU(v))===sj(stripU(p))?{...v,u:p.u}:{...v,u:(v.u&&(!p||v.u>(p.u||0)))?v.u:now}}
  o.lots=lots;o.tomb=tomb;if(!save(MKEY,o))return false;misc=o;schedule();return true}
 try{
  reeds=JSON.parse(localStorage.getItem(KEY)||"[]").filter(valid);anches=JSON.parse(localStorage.getItem(AKEY)||"[]").filter(avalid).map(a=>clean(a));
- const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m)misc={labels:(m.labels||[]).filter(lvalid),gear:(m.gear||[]).filter(gvalid),folders:(m.folders||[]).filter(fvalid),lots:(m.lots&&typeof m.lots==="object"&&!Array.isArray(m.lots)?m.lots:{}),tomb:(m.tomb&&typeof m.tomb==="object"&&!Array.isArray(m.tomb)?m.tomb:{}),seeded:!!m.seeded};
+ const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m)misc={labels:(m.labels||[]).filter(lvalid),gear:(m.gear||[]).filter(gvalid),folders:(m.folders||[]).filter(fvalid),recipes:(m.recipes||[]).filter(rvalid),lots:(m.lots&&typeof m.lots==="object"&&!Array.isArray(m.lots)?m.lots:{}),tomb:(m.tomb&&typeof m.tomb==="object"&&!Array.isArray(m.tomb)?m.tomb:{}),seeded:!!m.seeded};
  const[r,a]=migrate(reeds,anches);if(JSON.stringify(r)!==JSON.stringify(reeds)){if(astore(a))store(r)}
- if(!misc.seeded){mstore({seeded:true,gear:misc.gear,folders:misc.folders,lots:misc.lots,labels:[{id:"l1",name:"Bonne anche",color:"#3f9d5a",u:1},{id:"l2",name:"Bon roseau",color:"#e5bd57",u:1},{id:"l3",name:"Utilisable",color:"#3b78c4",u:1},{id:"l4",name:"À revoir",color:"#d9722b",u:1}]})}
+ if(!misc.seeded){mstore({seeded:true,gear:misc.gear,folders:misc.folders,recipes:misc.recipes,lots:misc.lots,labels:[{id:"l1",name:"Bonne anche",color:"#3f9d5a",u:1},{id:"l2",name:"Bon roseau",color:"#e5bd57",u:1},{id:"l3",name:"Utilisable",color:"#3b78c4",u:1},{id:"l4",name:"À revoir",color:"#d9722b",u:1}]})}
 }catch{say("Les données enregistrées sont illisibles. Restaurez une sauvegarde.")}
 
 const fill_sel=(id,arr,all)=>{if(all)$(id).add(new Option("Tous",""));for(const e of arr)$(id).add(new Option(e,e))};
@@ -364,12 +424,13 @@ function picker(box,arr){
   b.style.setProperty("--c",l.color);b.style.setProperty("--ct",lum(l.color)>.5?"#111":"#fff");b.setAttribute("aria-pressed",on);box.append(b)}
 }
 function show(v){
- for(const k of["home","list","form","anches","aform","gear","gform","tuner","more"])$("v-"+k).hidden=k!==v;
- const tab={form:"list",aform:"anches",gform:"gear",tuner:"more"}[v]||v;if(v!=="tuner")tStop();
+ for(const k of["home","list","form","anches","aform","compare","gear","gform","tuner","more"])$("v-"+k).hidden=k!==v;
+ if(!["list","anches","compare"].includes(v)){SEL.r=SEL.a=false;selIds.r.clear();selIds.a.clear();selAsk=null}
+ const tab={form:"list",aform:"anches",compare:"anches",gform:"gear",tuner:"more"}[v]||v;if(v!=="tuner"){tStop();mStop()}
  for(const b of document.querySelectorAll("nav button")){b.removeAttribute("aria-current");if(b.dataset.v===tab)b.setAttribute("aria-current","page")}
- $("title").textContent={home:"Accueil",list:"Mes roseaux",anches:"Mes anches",gear:"Mon matériel",more:"Plus",form:editing?"Modifier le roseau":"Nouveau roseau",aform:aediting?"Modifier l’anche":"Nouvelle anche",gform:gediting?"Modifier le matériel":"Nouveau matériel",tuner:"Accordeur"}[v];
+ $("title").textContent={home:"Accueil",list:"Mes roseaux",anches:"Mes anches",gear:"Mon matériel",more:"Plus",form:editing?"Modifier le roseau":"Nouveau roseau",aform:aediting?"Modifier l’anche":"Nouvelle anche",gform:gediting?"Modifier le matériel":"Nouveau matériel",compare:"Comparaison",tuner:"Accordeur et métronome"}[v];
  confirming=null;tagFilters();
- if(v==="home"){home();folders()}if(v==="list")list();if(v==="anches")alist();if(v==="gear")glist();if(v==="more")more();
+ if(v==="home"){home();folders()}if(v==="list")list();if(v==="anches")alist();if(v==="gear")glist();if(v==="more")more();if(v==="compare")compare();
  if(v==="form")$("lots").replaceChildren(...[...new Set(reeds.map(x=>x.lot).filter(Boolean))].map(l=>new Option(l,l)));
  if(v==="form")linked();
  scrollTo(0,0);
@@ -380,9 +441,9 @@ function linked(){
 }
 /* ---------- roseaux ---------- */
 function fill(x){editing=x?.id||null;
- for(const k of FIELDS){let v=x?.[k]??"";if(typeof v==="number")v=String(v).replace(".",",");$(k).value=v}
+ for(const k of FIELDS){let v=x?.[k]??"";if(typeof v==="number")v=dc(v);$(k).value=v}
  if(!x){$("mode").value="v";$("etat").value="Tube"}
- $("rfolder").replaceChildren(...folderOpts());$("rfolder").value=x?.folder||"";touched.form=false;curTags=[...(x?.tags||[])];picker($("rtags"),curTags);$("rfiche").hidden=$("rpdf").hidden=!x;$("err").hidden=true;check()}
+ $("rfolder").replaceChildren(...folderOpts());$("rfolder").value=x?.folder||"";touched.form=false;curTags=[...(x?.tags||[])];picker($("rtags"),curTags);$("rfiche").hidden=$("rpdf").hidden=$("rlink").hidden=!x;$("err").hidden=true;check()}
 function check(){
  const m=num($("m").value),r=num($("r").value),p=$("mode").value==="p";
  $("rl").textContent=p?"Lecture en poussant (g)":"Lecture, immergé (g)";
@@ -414,30 +475,50 @@ function card(x,o){
  for(const l of o.lines)if(l)i.append(el("div",l,"mut"));
  const cols=(x.tags||[]).map(labOf).filter(Boolean).map(l=>l.color);
  if(cols.length){i.append(labs(x.tags));c.style.backgroundImage="linear-gradient(90deg,"+cols.map((k,n)=>`${k} ${n*6}px ${n*6+5}px,transparent ${n*6+5}px ${n*6+6}px`).join(",")+")";c.style.paddingLeft=(cols.length*6+10)+"px"}
+ if(o.sel){const cb=el("input");cb.type="checkbox";cb.className="cb";cb.checked=o.sel.on;cb.setAttribute("aria-label",o.title);
+  c.classList.add("selmode");c.classList.toggle("picked",o.sel.on);
+  const flip=v=>{cb.checked=v;c.classList.toggle("picked",v);o.sel.toggle(v)};
+  cb.onchange=()=>flip(cb.checked);c.onclick=e=>{if(e.target!==cb)flip(!cb.checked)};
+  c.append(cb,i,el("div",o.right,"d"));return c}
  c.append(i,el("div",o.right,"d"),actions(x,o.open,o.del,o.redraw,o.warn));return c}
+function selbar(kind,box,all,redraw){
+ const ids=selIds[kind];box.replaceChildren();
+ if(!SEL[kind]){box.append(btn("Sélectionner",()=>{SEL[kind]=true;selAsk=null;ids.clear();redraw()}));return}
+ const n=ids.size,again=()=>selbar(kind,box,all,redraw);
+ if(selAsk===kind){
+  box.append(el("span",kind==="r"?"Supprimer "+n+" roseau(x) ? Leurs anches resteront, sans roseau.":"Supprimer "+n+" anche(s) ?","mut"),
+   btn("Oui, supprimer",()=>{const del=new Set(ids);let ok;
+    if(kind==="r")ok=astore(anches.map(a=>del.has(a.roseau)?{...a,roseau:""}:a))&&store(reeds.filter(x=>!del.has(x.id)));
+    else ok=astore(anches.filter(x=>!del.has(x.id)));
+    SEL[kind]=false;ids.clear();selAsk=null;redraw();say(ok?del.size+" supprimé(s).":"Impossible de supprimer sur cet appareil.",1)},"danger"),
+   btn("Annuler",()=>{selAsk=null;again()}));return}
+ box.append(btn("Tout sélectionner",()=>{for(const x of all)ids.add(x.id);redraw()}),btn("Terminer",()=>{SEL[kind]=false;ids.clear();selAsk=null;redraw()}));
+ if(n)box.append(btn("Supprimer ("+n+")",()=>{selAsk=kind;again()},"danger"));
+ if(kind==="a"&&n===2)box.append(btn("Comparer les 2 anches",()=>{cmpIds=[...ids];show("compare")},"main"));
+ box.append(el("span",n?n+" sélectionné(s)":kind==="a"?"Touchez les anches : 2 pour les comparer, ou plusieurs pour les supprimer.":"Touchez les roseaux à supprimer.","mut"))}
 const notes=r=>anches.filter(a=>a.roseau===r.id).map(note).filter(Boolean),best=r=>notes(r).length?Math.max(...notes(r)):null;
 const lo_=()=>num($("lo").value),hi_=()=>num($("hi").value);
 function list(){
  const lo=lo_(),hi=hi_(),q=$("search").value.toLowerCase(),f=$("filter").value,t=$("tfilter").value,s=$("sort").value;
  const a=reeds.filter(x=>(!f||x.etat===f)&&(!t||(x.tags||[]).includes(t))&&inRange(x,$("dfrom").value,$("dto").value)&&((x.name||"")+" "+(x.lot||"")).toLowerCase().includes(q));
  a.sort((a,b)=>s==="up"?dens(a)-dens(b):s==="down"?dens(b)-dens(a):s==="note"?(best(b)||0)-(best(a)||0):b.t-a.t);
- $("list").replaceChildren();
+ $("list").replaceChildren();selbar("r",$("rselbar"),a,list);
  if(!a.length)$("list").append(el("p",reeds.length?"Aucun roseau ne correspond.":"Aucun roseau pour l’instant. Touchez « Ajouter un roseau ».","mut"));
  for(const x of a){const d=dens(x),n=best(x),k=anches.filter(y=>y.roseau===x.id).length;
   const c=card(x,{title:"Roseau "+x.name+(d>=lo&&d<=hi?" · dans ma plage":""),lines:[[x.lot,x.etat,k&&k+" anche(s)",n&&"meilleure note "+fr(n,1)+"/5"].filter(Boolean).join(" · "),x.com],right:fr(d),
-   open:()=>{fill(x);show("form")},del:()=>{if(astore(anches.map(a=>a.roseau===x.id?{...a,roseau:""}:a)))store(reeds.filter(a=>a.id!==x.id))},redraw:list,warn:k?"Supprimer ? Ses "+k+" anche(s) resteront, sans roseau.":"Supprimer ce roseau ?"});
+   open:()=>{fill(x);show("form")},del:()=>{if(astore(anches.map(a=>a.roseau===x.id?{...a,roseau:""}:a)))store(reeds.filter(a=>a.id!==x.id))},redraw:list,sel:SEL.r?{on:selIds.r.has(x.id),toggle:on=>{on?selIds.r.add(x.id):selIds.r.delete(x.id);selbar("r",$("rselbar"),a,list)}}:null,warn:k?"Supprimer ? Ses "+k+" anche(s) resteront, sans roseau.":"Supprimer ce roseau ?"});
   $("list").append(c)}}
 /* ---------- anches ---------- */
 const label=r=>"Roseau "+r.name+(r.lot?" · "+r.lot:"")+" · "+fr(dens(r));
 function ainfo(){const r=reeds.find(r=>r.id===$("aroseau").value);$("seeR").hidden=!r;
- $("ainfo").textContent=r?["densité "+fr(dens(r)),r.diam&&"diamètre "+String(r.diam).replace(".",",")+" mm",r.ep&&"épaisseur "+String(r.ep).replace(".",",")+" mm",r.dur&&"dureté "+String(r.dur).replace(".",",")].filter(Boolean).join(" · "):"Aucun roseau associé."}
+ $("ainfo").textContent=r?["densité "+fr(dens(r)),r.diam&&"diamètre "+dc(r.diam)+" mm",r.ep&&"épaisseur "+dc(r.ep)+" mm",r.dur&&"dureté "+dc(r.dur)].filter(Boolean).join(" · "):"Aucun roseau associé."}
 function afill(x,roseau){aediting=x?.id||null;
  $("aroseau").replaceChildren(new Option("Aucun",""),...[...reeds].sort((a,b)=>b.t-a.t).map(r=>new Option(label(r),r.id)));
  $("afolder").replaceChildren(...folderOpts());
  $("agear").replaceChildren(new Option("Aucun",""),...misc.gear.map(g=>new Option(g.name+(g.marque?" · "+g.marque:""),g.id)));
- for(const k of AF){let v=x?.[k]??"";if(ANUM.includes(k)&&v!=="")v=String(v).replace(".",",");$("a"+k).value=v}
+ for(const k of AF){let v=x?.[k]??"";if(ANUM.includes(k)&&v!=="")v=dc(v);$("a"+k).value=v}
  if(!$("atype").value)$("atype").value="Hautbois";typeUI();biseauUI();if(!x){$("aetat").value="Montée";$("aroseau").value=roseau||""}
- touched.aform=false;acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=$("apdf").hidden=!x;updLife();$("aerr").hidden=true;ainfo()}
+ touched.aform=false;acurTags=[...(x?.tags||[])];picker($("atags"),acurTags);$("afiche").hidden=$("apdf").hidden=$("alink").hidden=!x;updLife();$("aerr").hidden=true;ainfo();recFill();$("arecname").value="";recmsg("")}
 $("acancel").onclick=()=>show("anches");$("addA").onclick=()=>{afill(null);$("afolder").value=curFolder;show("aform")};
 $("aroseau").onchange=ainfo;
 $("seeR").onclick=()=>{if(!autosave())return;const r=reeds.find(r=>r.id===$("aroseau").value);if(r){fill(r);show("form")}};
@@ -457,14 +538,54 @@ function alist(){
  const q=$("asearch").value.toLowerCase(),f=$("afilter").value,t=$("atfilter").value,s=$("asort").value;
  const a=anches.filter(x=>{const r=reedOf(x);return(!f||x.etat===f)&&(!$("atypef").value||(x.type||"Hautbois")===$("atypef").value)&&(!$("abf").value||x.biseau===$("abf").value)&&(!t||(x.tags||[]).includes(t))&&inRange(x,$("afrom").value,$("ato").value)&&[x.name,r?.name,r?.lot].join(" ").toLowerCase().includes(q)});
  a.sort((a,b)=>s==="note"?(note(b)||0)-(note(a)||0):b.t-a.t);
- $("alist").replaceChildren();
+ $("alist").replaceChildren();selbar("a",$("aselbar"),a,alist);
  if(!a.length)$("alist").append(el("p",anches.length?"Aucune anche ne correspond.":"Aucune anche pour l’instant. Touchez « Ajouter une anche ».","mut"));
  for(const x of a){const r=reedOf(x),g=gearOf(x),n=note(x);
-  const meas=[x.ouv&&"ouverture "+String(x.ouv).replace(".",",")+" mm",x.hz&&String(x.hz).replace(".",",")+" Hz",x.heures&&String(x.heures).replace(".",",")+" h de jeu"].filter(Boolean).join(" · ");
-  $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.type||"Hautbois",x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,matr(x)&&"Matrice : "+matr(x),meas,(()=>{const L=life(x);return L&&(L.done?"Durée de vie : "+L.d+" jour(s)":"En cours depuis "+L.d+" jour(s)")})(),x.com],right:n?fr(n,1)+"/5":"–",
-   open:()=>{afill(x);show("aform")},del:()=>astore(anches.filter(a=>a.id!==x.id)),redraw:alist,warn:"Supprimer cette anche ?"}))}}
+  const meas=[x.ouv&&"ouverture "+dc(x.ouv)+" mm",x.ecoeur&&"cœur "+dc(x.ecoeur)+" mm",x.hz&&dc(x.hz)+" Hz",x.heures&&dc(x.heures)+" h de jeu"].filter(Boolean).join(" · ");
+  $("alist").append(card(x,{title:"Anche "+x.name,lines:[[x.type||"Hautbois",x.etat,x.dm&&"montée le "+frDate(x.dm)].filter(Boolean).join(" · "),r?label(r):"Sans roseau associé",g&&"Instrument : "+g.name,matr(x)&&"Matrice de grattage : "+matr(x),meas,(()=>{const L=life(x);return L&&(L.done?"Durée de vie : "+L.d+" jour(s)":"En cours depuis "+L.d+" jour(s)")})(),x.com],right:n?fr(n,1)+"/5":"–",
+   open:()=>{afill(x);show("aform")},del:()=>astore(anches.filter(a=>a.id!==x.id)),redraw:alist,sel:SEL.a?{on:selIds.a.has(x.id),toggle:on=>{on?selIds.a.add(x.id):selIds.a.delete(x.id);selbar("a",$("aselbar"),a,alist)}}:null,warn:"Supprimer cette anche ?"}))}}
+/* ---------- recettes ---------- */
+const RF=["type","lg","ll","lh","lb","ouv","ecoeur","forme","tube","fil","fil1","fil2","biseau","biseaunom"],RNUM=["lg","ll","lh","lb","ouv","ecoeur","fil1","fil2"];
+const recmsg=t=>{$("arecmsg").textContent=t||""};let recAsk=false;
+function recSummary(r){return[r.type,r.lg&&"longueur totale "+dc(r.lg)+" mm",r.ll&&"lame "+dc(r.ll)+" mm",r.lh&&"largeur en haut "+dc(r.lh)+" mm",r.lb&&"largeur à la ligature "+dc(r.lb)+" mm",r.ouv&&"ouverture "+dc(r.ouv)+" mm",r.ecoeur&&"épaisseur au cœur "+dc(r.ecoeur)+" mm",r.forme&&"forme "+r.forme,r.tube&&"tube "+r.tube,r.fil&&"fil "+r.fil,r.biseau&&"matrice de grattage "+(r.biseau===PERS&&r.biseaunom?r.biseaunom:r.biseau)].filter(Boolean).join(" · ")}
+function recInfo(){const r=misc.recipes.find(x=>x.id===$("arecipe").value);$("arecinfo").textContent=r?recSummary(r):(misc.recipes.length?"":"Aucune recette pour l’instant. Réglez une anche, donnez un nom ci-dessous, puis enregistrez.");$("arecapply").hidden=$("arecdel").hidden=$("arecshare").hidden=$("arecupd").hidden=!r;recAsk=false;$("arecdel").textContent="Supprimer la recette"}
+function recFill(sel){$("arecipe").replaceChildren(new Option("– Aucune –",""),...[...misc.recipes].sort(byName).map(r=>new Option(r.name,r.id)));if(sel)$("arecipe").value=sel;recInfo()}
+$("arecipe").onchange=()=>{recInfo();recmsg("")};
+function recFromForm(){const r={};for(const k of RF){const raw=$("a"+k).value.trim();if(raw==="")continue;if(RNUM.includes(k)){const n=num(raw);if(isNaN(n))return null;r[k]=n}else r[k]=raw}if(r.biseau!==PERS)delete r.biseaunom;return r}
+$("arecapply").onclick=()=>{const r=misc.recipes.find(x=>x.id===$("arecipe").value);if(!r)return;
+ for(const k of RF){const v=r[k];if(v==null||v==="")continue;$("a"+k).value=RNUM.includes(k)?dc(v):v}
+ typeUI();biseauUI();touched.aform=true;recmsg("Recette « "+r.name+" » appliquée. Vérifiez les mesures, puis enregistrez l’anche.")};
+$("arecsave").onclick=()=>{const n=$("arecname").value.trim();if(!n){recmsg("Donnez un nom à la recette.");return}
+ const r=recFromForm();if(!r){recmsg("Une mesure n’est pas un nombre.");return}
+ const rec={id:newId(),t:Date.now(),name:n,...r};
+ if(!mstore({...misc,recipes:[...misc.recipes,rec]})){recmsg("Impossible d’enregistrer sur cet appareil.");return}
+ $("arecname").value="";recFill(rec.id);recmsg("Recette enregistrée.")};
+$("arecupd").onclick=()=>{const old=misc.recipes.find(x=>x.id===$("arecipe").value);if(!old)return;
+ const r=recFromForm();if(!r){recmsg("Une mesure n’est pas un nombre.");return}
+ const rec={id:old.id,t:old.t,name:$("arecname").value.trim()||old.name,...r};
+ if(!mstore({...misc,recipes:misc.recipes.map(x=>x.id===old.id?rec:x)})){recmsg("Impossible d’enregistrer sur cet appareil.");return}
+ $("arecname").value="";recFill(rec.id);recmsg("Recette mise à jour.")};
+$("arecdel").onclick=()=>{const id=$("arecipe").value;if(!id)return;
+ if(!recAsk){recAsk=true;$("arecdel").textContent="Confirmer la suppression";return}
+ mstore({...misc,recipes:misc.recipes.filter(x=>x.id!==id)});recFill();recmsg("Recette supprimée.")};
+$("arecshare").onclick=()=>{const r=misc.recipes.find(x=>x.id===$("arecipe").value);if(r)shareLink("recette "+r.name,{recipes:[r]})};
+/* ---------- comparaison ---------- */
+function compare(){
+ const t=$("cmp");t.replaceChildren();const A=cmpIds.map(id=>anches.find(a=>a.id===id)).filter(Boolean);
+ if(A.length<2){$("cmpmsg").textContent="Choisissez deux anches dans la liste pour les comparer.";return}
+ $("cmpmsg").textContent="";
+ const R=a=>reedOf(a),G=a=>gearOf(a),n1=(v,suf)=>v==null||v===""?"":dc(v)+(suf||""),sc=v=>v?v+" / 5":"";
+ const rows=[["Type",a=>a.type||"Hautbois"],["État",a=>a.etat],["Roseau",a=>R(a)?R(a).name:""],["Densité du roseau",a=>R(a)?fr(dens(R(a))):""],["Lot",a=>R(a)?R(a).lot:""],
+  ["Montage",a=>a.dm?frDate(a.dm):""],["Début de jeu",a=>a.dj?frDate(a.dj):""],["Fin de vie",a=>a.dfin?frDate(a.dfin):""],["Durée de vie",a=>lifeTxt(a)],["Heures de jeu",a=>n1(a.heures," h")],["Instrument",a=>G(a)?G(a).name:""],
+  ["Longueur totale (mm)",a=>n1(a.lg)],["Longueur de la lame (mm)",a=>n1(a.ll)],["Largeur en haut (mm)",a=>n1(a.lh)],["Largeur à la ligature (mm)",a=>n1(a.lb)],["Ouverture du bec (mm)",a=>n1(a.ouv)],["Épaisseur au cœur (mm)",a=>n1(a.ecoeur)],["Hauteur du « coq » (Hz)",a=>n1(a.hz)],
+  ["Forme",a=>a.forme],["Tube",a=>a.tube],["Fil",a=>a.fil],["Matrice de grattage",a=>matr(a)],
+  ["Son",a=>sc(a.son)],["Réponse",a=>sc(a.rep)],["Justesse",a=>sc(a.jus)],["Moyenne",a=>note(a)?fr(note(a),1)+" / 5":""],["Étiquettes",a=>tagNames(a)],["Commentaires",a=>a.com]];
+ const h=el("tr");h.append(el("th",""));for(const a of A.slice(0,2))h.append(el("th","Anche "+a.name));t.append(h);
+ for(const[lab,f]of rows){const v=A.slice(0,2).map(a=>String(f(a)??""));if(!v.some(Boolean))continue;
+  const tr=el("tr");tr.append(el("th",lab));const diff=v[0]!==v[1];for(const x of v){const td=el("td",x||"–");if(diff)td.className="diff";tr.append(td)}t.append(tr)}}
+$("cmpback").onclick=()=>show("anches");
 /* ---------- matériel ---------- */
-function gfill(x){touched.gform=false;gediting=x?.id||null;for(const k of GF)$("g"+k).value=x?.[k]??"";if(!x)$("gcat").value=CATS[0];$("gfiche").hidden=!x;$("gerr").hidden=true}
+function gfill(x){touched.gform=false;gediting=x?.id||null;for(const k of GF)$("g"+k).value=x?.[k]??"";if(!x)$("gcat").value=CATS[0];$("gfiche").hidden=$("glink").hidden=!x;$("gerr").hidden=true}
 $("addG").onclick=()=>{gfill(null);show("gform")};$("gcancel").onclick=()=>show("gear");
 $("gfiche").onclick=()=>{const g=misc.gear.find(x=>x.id===gediting);if(g)fiche("materiel-"+g.name,{gear:[g]})};
 function saveGear(){
@@ -479,7 +600,7 @@ function autosave(){
  if(!$("v-aform").hidden&&touched.aform&&!saveAnche())return false;
  if(!$("v-gform").hidden&&touched.gform&&!saveGear())return false;
  return true}
-for(const f of["form","aform","gform"]){const v=$("v-"+f);v.addEventListener("input",()=>touched[f]=true);v.addEventListener("change",()=>touched[f]=true);v.addEventListener("click",e=>{if(e.target.closest?.(".chip"))touched[f]=true})}
+for(const f of["form","aform","gform"]){const v=$("v-"+f);const nt=e=>e.target.closest?.("[data-notouch]");v.addEventListener("input",e=>{if(!nt(e))touched[f]=true});v.addEventListener("change",e=>{if(!nt(e))touched[f]=true});v.addEventListener("click",e=>{if(e.target.closest?.(".chip"))touched[f]=true})}
 addEventListener("pagehide",()=>{try{autosave()}catch{}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){try{autosave()}catch{}}});
 function glist(){
@@ -504,7 +625,7 @@ function home(){
 /* ---------- dossiers ---------- */
 let curFolder="",fconfirm=false;
 const fExists=id=>misc.folders.some(f=>f.id===id),inF=(x,id)=>(x.folder&&fExists(x.folder)?x.folder:"")===id;
-const byName=(a,b)=>a.name.localeCompare(b.name,"fr");
+const byName=(a,b)=>a.name.localeCompare(b.name,lang);
 function fpath(id){const p=[];let f=misc.folders.find(f=>f.id===id),n=0;while(f&&n++<50){p.unshift(f);const par=f.parent;f=misc.folders.find(g=>g.id===par)}return p}
 function folderOpts(){const o=[new Option("Aucun (non classé)","")];const walk=(p,d)=>{for(const f of misc.folders.filter(f=>f.parent===p).sort(byName)){o.push(new Option("\u00a0\u00a0".repeat(d)+(d?"↳ ":"")+f.name,f.id));walk(f.id,d+1)}};walk("",0);return o}
 function folders(){
@@ -552,9 +673,9 @@ function lifeStats(){
  const fin=anches.map(a=>({a,L:life(a),r:reedOf(a)})).filter(o=>o.L&&o.L.done);
  $("lifenote").textContent=fin.length?fin.length+" anche(s) avec une durée de vie complète."+(fin.length<10?" Avec si peu d’anches, ces moyennes peuvent être dues au hasard.":""):"Renseignez le début de jeu et la fin de vie de vos anches. Les dates se remplissent seules quand vous passez l’état à « En jeu » puis « Terminée ».";
  if(!fin.length)return;
- const groups=new Map(),order=["Toutes","Type","Matrice","Lot","Densité"];
+ const groups=new Map(),order=["Toutes","Type","Matrice de grattage","Lot","Densité"];
  const add=(g,k,o)=>{const key=g+"\u0001"+k;groups.set(key,[...(groups.get(key)||[]),o])};
- for(const o of fin){add("Toutes","Toutes les anches",o);add("Type",o.a.type||"Hautbois",o);if(o.a.biseau)add("Matrice",o.a.biseau,o);
+ for(const o of fin){add("Toutes","Toutes les anches",o);add("Type",o.a.type||"Hautbois",o);if(o.a.biseau)add("Matrice de grattage",o.a.biseau,o);
   if(o.r){add("Lot",o.r.lot||"Sans lot",o);const d=Math.floor(dens(o.r)/.05+1e-9)*.05;add("Densité",fr(d,2)+" à "+fr(d+.05,2),o)}}
  const h=el("tr");for(const c of["Groupe","Anches","Durée moy.","Note moy."])h.append(el("th",c));tb.append(h);
  const rows=[...groups].map(([k,a])=>{const[g,l]=k.split("\u0001");return{g,l,a}}).sort((x,y)=>order.indexOf(x.g)-order.indexOf(y.g)||x.l.localeCompare(y.l,"fr"));
@@ -562,9 +683,12 @@ function lifeStats(){
   tr.append(el("td",r.g==="Toutes"?r.l:r.g+" : "+r.l),el("td",String(r.a.length)),el("td",fr(avg(r.a.map(o=>o.L.d)),1)+" j"),el("td",ns.length?fr(avg(ns),1)+"/5":"–"));tb.append(tr)}
 }
 /* ---------- accordeur ---------- */
-const NOTES=["Do","Do♯","Ré","Mi♭","Mi","Fa","Fa♯","Sol","La♭","La","Si♭","Si"];
+const NOTE_SETS={fr:["Do","Do♯","Ré","Mi♭","Mi","Fa","Fa♯","Sol","La♭","La","Si♭","Si"],en:["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"],de:["C","Cis","D","Es","E","F","Fis","G","As","A","B","H"]};
+let NOTES=NOTE_SETS.fr;
 let tAudio=null,tTone=null,tHold=false,tStable=null,tHist=[],tTarget=null;
 const tRef=()=>{const v=num($("tref").value);return v>=400&&v<=480?v:440};
+const PRESETS=[[415,"415 (baroque)"],[440,"440"],[442,"442"],[443,"443"]];
+function presets(){const b=$("tpresets");b.replaceChildren(...PRESETS.map(([hz,l])=>{const on=tRef()===hz,c=btn(l,()=>{$("tref").value=String(hz);$("tref").oninput()},"chip"+(on?" on":""));c.style.setProperty("--c","var(--ac)");c.style.setProperty("--ct","var(--on)");c.setAttribute("aria-pressed",on);return c}))}
 function pitchInfo(f,ref){const n=12*Math.log2(f/ref)+69,r=Math.round(n);return{name:NOTES[((r%12)+12)%12]+Math.floor(r/12-1),cents:Math.round((n-r)*100)}}
 function yin(buf,sr){
  let sum=0;for(let i=0;i<2048;i++)sum+=buf[i]*buf[i];if(Math.sqrt(sum/2048)<.008)return null;
@@ -575,9 +699,9 @@ function yin(buf,sr){
  if(tau<0)return null;
  const a=c[tau-1],b=c[tau],e=c[tau+1],den=a-2*b+e,shift=den?.5*(a-e)/den:0;return sr/(tau+shift)}
 function tShow(f){
- if(f==null){$("tnote").textContent="–";$("thz").textContent="– Hz";$("tcents").innerHTML="&nbsp;";$("tneedle").style.left="50%";$("tgauge").classList.remove("ok");return}
+ if(f==null){$("tnote").textContent="–";$("thz").textContent="– Hz";$("tcents").innerHTML="&nbsp;";$("tneedle").style.left="50%";$("tgauge").classList.remove("ok");$("tbeat").textContent="";return}
  const p=pitchInfo(f,tRef());$("tnote").textContent=p.name;$("thz").textContent=fr(f,1)+" Hz";
- $("tcents").textContent=(p.cents>0?"+":"")+p.cents+" cents";$("tneedle").style.left=(50+Math.max(-50,Math.min(50,p.cents)))+"%";$("tgauge").classList.toggle("ok",Math.abs(p.cents)<=5);$("tval").value=fr(f,1)+" Hz ("+p.name+")"}
+ $("tcents").textContent=(p.cents>0?"+":"")+p.cents+" cents";$("tneedle").style.left=(50+Math.max(-50,Math.min(50,p.cents)))+"%";$("tgauge").classList.toggle("ok",Math.abs(p.cents)<=5);$("tval").value=fr(f,1)+" Hz ("+p.name+")";beatShow(f)}
 function tLoop(ts){
  if(!tAudio)return;tAudio.raf=requestAnimationFrame(tLoop);
  if(ts-tAudio.last<70)return;tAudio.last=ts;
@@ -605,8 +729,8 @@ function tStop(){
 $("tstart").onclick=tStart;
 $("thold").onclick=()=>{tHold=!tHold;$("thold").textContent=tHold?"Reprendre":"Figer"};
 const noteHz=m=>tRef()*Math.pow(2,(m-69)/12),tMidi=()=>+$("tnotesel").value;
-(()=>{const sel=$("tnotesel");for(let o=1;o<=6;o++){const g=document.createElement("optgroup");g.label="Octave "+o;for(let i=0;i<12;i++){const m=12*(o+1)+i;if(m<34||m>96)continue;g.append(new Option(NOTES[i]+o,m))}if(g.children.length)sel.append(g)}sel.value="69"})();
-function toneUI(){const f=noteHz(tMidi());$("ttonehz").value=fr(f,1)+" Hz";if(tTone)tTone.o.frequency.value=f}
+function buildNoteSel(){const sel=$("tnotesel"),cur=sel.value||"69";sel.replaceChildren();for(let o=1;o<=6;o++){const g=document.createElement("optgroup");g.label="Octave "+o;for(let i=0;i<12;i++){const m=12*(o+1)+i;if(m<34||m>96)continue;g.append(new Option(NOTES[i]+o,m))}if(g.children.length)sel.append(g)}sel.value=cur}buildNoteSel();
+function toneUI(){const f=noteHz(tMidi());$("ttonehz").value=fr(f,1)+" Hz";if(tTone)tTone.o.frequency.value=f;try{localStorage.setItem("roseaux-tnote",$("tnotesel").value)}catch{}}
 $("tnotesel").onchange=toneUI;
 $("tdown").onclick=()=>{const m=tMidi()-1;if(m>=34){$("tnotesel").value=String(m);toneUI()}};
 $("tup").onclick=()=>{const m=tMidi()+1;if(m<=96){$("tnotesel").value=String(m);toneUI()}};
@@ -614,7 +738,7 @@ $("ttone").onclick=()=>{
  if(tTone){try{tTone.o.stop();tTone.ctx.close?.()}catch{}tTone=null;$("ttone").textContent="Jouer la note";return}
  const ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=noteHz(tMidi());g.gain.value=.25;o.connect(g).connect(ctx.destination);o.start();tTone={o,ctx};$("ttone").textContent="Arrêter la note"};
 try{$("tref").value=localStorage.getItem("roseaux-la")||"440"}catch{$("tref").value="440"}
-$("tref").oninput=()=>{try{localStorage.setItem("roseaux-la",$("tref").value)}catch{}toneUI()};toneUI();
+$("tref").oninput=()=>{try{localStorage.setItem("roseaux-la",$("tref").value)}catch{}toneUI();presets()};try{const sn=localStorage.getItem("roseaux-tnote");if(sn&&[...$("tnotesel").options].some(o=>o.value===sn))$("tnotesel").value=sn}catch{}toneUI();presets();
 function openTuner(target){tTarget=target;show("tuner");$("tuse").hidden=$("tback").hidden=!target;$("tval").value=""}
 $("openTunerMore").onclick=()=>openTuner(null);
 $("openTuner").onclick=()=>{if(!saveAnche())return;openTuner(aediting)};
@@ -623,6 +747,37 @@ $("tuse").onclick=()=>{
  const a=anches.find(x=>x.id===tTarget);if(!a)return;
  if(astore(anches.map(x=>x.id===a.id?{...x,hz:Math.round(tStable)}:x))){const n=anches.find(x=>x.id===a.id);afill(n);show("aform");say("Hauteur du coq enregistrée : "+Math.round(tStable)+" Hz.")}};
 $("tback").onclick=()=>{const a=anches.find(x=>x.id===tTarget);if(a){afill(a);show("aform")}else show("anches")};
+/* ---------- battement ---------- */
+function beatShow(f){const tf=tTone?tTone.o.frequency.value:0,tg=tf||noteHz(Math.round(12*Math.log2(f/tRef())+69)),d=f-tg,c=1200*Math.log2(f/tg),b=$("tbeat");
+ if(tf&&Math.abs(c)>100){b.textContent="Trop éloigné de la note jouée pour entendre un battement.";return}
+ b.textContent=Math.abs(d)<.05?"Battement : aucun, à l’unisson":"Battement avec "+(tf?"la note jouée":"la note la plus proche")+" : "+fr(Math.abs(d),1)+" par seconde · "+(d>0?"trop haut":"trop bas")}
+function beatCalc(){const a=num($("b1").value),b=num($("b2").value),o=$("bout");
+ if(!(a>0&&b>0)){o.textContent="Entrez deux fréquences en Hz.";return}
+ const d=Math.abs(a-b),c=1200*Math.log2(Math.max(a,b)/Math.min(a,b));
+ o.textContent=d<.05?"Aucun battement : les deux hauteurs sont identiques.":"Battement : "+fr(d,1)+" par seconde · écart "+fr(c,1)+" cents · "+(b>a?"la hauteur 2 est plus haute":"la hauteur 2 est plus basse")}
+$("b1").oninput=$("b2").oninput=beatCalc;beatCalc();
+for(const[id,t]of[["b1use","b1"],["b2use","b2"]])$(id).onclick=()=>{if(tStable==null){$("bout").textContent="Aucune mesure pour l’instant. Démarrez l’accordeur plus haut.";return}$(t).value=dc(Math.round(tStable*10)/10);beatCalc()};
+/* ---------- métronome ---------- */
+let mBpm=100,mBeats=4,mRun=null,mTaps=[];
+try{const ms=JSON.parse(localStorage.getItem("roseaux-metro"))||{};if(ms.bpm>=30&&ms.bpm<=240)mBpm=ms.bpm;if(ms.beats>=1&&ms.beats<=12)mBeats=ms.beats}catch{}
+const mSave=()=>{try{localStorage.setItem("roseaux-metro",JSON.stringify({bpm:mBpm,beats:mBeats}))}catch{}};
+function mUI(){$("mbpm").textContent=mBpm;$("mbpmin").value=mBpm;$("mrange").value=mBpm;$("mbeats").value=mBeats;
+ const d=$("mdots");if(d.children.length!==mBeats)d.replaceChildren(...Array.from({length:mBeats},(_,i)=>{const s=el("span");if(!i)s.className="acc";return s}))}
+function mSet(b){const v=Math.round(b);if(v>=30&&v<=240)mBpm=v;else if(v>240)mBpm=240;else if(v>0)mBpm=30;mSave();mUI()}
+for(let i=1;i<=12;i++)$("mbeats").add(new Option(i+" temps",i));
+function mFlash(i){const d=$("mdots").children;for(const x of d)x.classList.remove("on");if(d[i])d[i].classList.add("on")}
+function mTick(){const r=mRun;if(!r)return;
+ while(r.next<r.ctx.currentTime+.12){const t=r.next,i=r.i%mBeats,o=r.ctx.createOscillator(),g=r.ctx.createGain();
+  o.frequency.value=i===0?1400:900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.06);
+  o.connect(g).connect(r.ctx.destination);o.start(t);o.stop(t+.07);
+  setTimeout(()=>mFlash(i),Math.max(0,(t-r.ctx.currentTime)*1000));r.next+=60/mBpm;r.i++}}
+function mStop(){if(mRun){clearInterval(mRun.iv);try{mRun.ctx.close?.()}catch{}mRun=null}const b=$("mstart");if(b)b.textContent="Démarrer";if($("mdots"))for(const x of $("mdots").children)x.classList.remove("on")}
+function mStart(){if(mRun){mStop();return}const ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();mRun={ctx,next:ctx.currentTime+.08,i:0,iv:setInterval(mTick,25)};$("mstart").textContent="Arrêter"}
+$("mstart").onclick=mStart;$("mminus").onclick=()=>mSet(mBpm-1);$("mplus").onclick=()=>mSet(mBpm+1);
+$("mrange").oninput=()=>mSet(+$("mrange").value);$("mbpmin").onchange=()=>{const v=num($("mbpmin").value);if(v>0)mSet(v);else mUI()};
+$("mbeats").onchange=()=>{mBeats=+$("mbeats").value||4;mSave();mUI()};
+$("mtap").onclick=()=>{const n=performance.now();if(mTaps.length&&n-mTaps[mTaps.length-1]>2000)mTaps=[];mTaps.push(n);if(mTaps.length>6)mTaps.shift();if(mTaps.length>=2)mSet(60000/((mTaps[mTaps.length-1]-mTaps[0])/(mTaps.length-1)))};
+mUI();
 /* ---------- PDF ---------- */
 async function giveBlob(name,blob,type){
  const file=new File([blob],name,{type});
@@ -631,10 +786,10 @@ async function giveBlob(name,blob,type){
 function pdfDoc(kind,title,sub){
  const J=window.jspdf&&window.jspdf.jsPDF;
  if(!J){say("Le module PDF n’est pas chargé. Vérifiez que le fichier jspdf.umd.min.js est bien sur GitHub, puis rouvrez l’app avec une connexion.");return null}
- const doc=new J({unit:"mm",format:"a4"}),M=16,R=194,T=s=>String(s==null?"":s).replace(/ /g," ").replace(/[^\u0000-ÿ‘’“”–—•€…]/g,"?");
+ const doc=new J({unit:"mm",format:"a4"}),M=16,R=194,T=s=>String(s==null?"":tr(String(s))).replace(/ /g," ").replace(/[^\u0000-ÿ‘’“”–—•€…]/g,"?");
  let y=42;
  doc.setFillColor(28,22,18);doc.rect(0,0,210,30,"F");doc.setFillColor(229,189,87);doc.rect(0,30,210,2.2,"F");
- doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(229,189,87);doc.text(T("ROSEAUX  ·  "+kind.toUpperCase()),M,11);
+ doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(229,189,87);doc.text("ROSEAUX  ·  "+T(kind).toUpperCase(),M,11);
  doc.setFont("helvetica","bold");doc.setFontSize(20);doc.setTextColor(246,236,216);doc.text(T(title),M,22,{maxWidth:150});
  if(sub){doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(T(sub),R,22,{align:"right"})}
  const need=h=>{if(y+h>278){doc.addPage();y=20}};
@@ -645,11 +800,11 @@ function pdfDoc(kind,title,sub){
   para(t){if(!t)return;doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(34,28,20);for(const l of doc.splitTextToSize(T(t),R-M)){need(5);doc.text(l,M,y);y+=5}y+=2},
   bar(label,v){need(8);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(109,100,83);doc.text(T(label),M,y);
    for(let i=1;i<=5;i++){doc.setFillColor(...(v>=i-.25?[229,189,87]:[232,224,204]));doc.rect(M+52+(i-1)*9,y-4,7.5,5,"F")}
-   doc.setFont("helvetica","normal");doc.setTextColor(34,28,20);doc.text(v?T(String(v).replace(".",",")+" / 5"):"–",M+52+50,y);y+=7},
+   doc.setFont("helvetica","normal");doc.setTextColor(34,28,20);doc.text(v?T(dc(v)+" / 5"):"–",M+52+50,y);y+=7},
   table(cols,rows){
    if(!rows.length){api.para("Aucun élément.");return}
    const tw=cols.reduce((s,c)=>s+c.w,0),sc=(R-M)/tw;
-   const head=()=>{need(12);doc.setFillColor(34,28,24);doc.rect(M,y-4.5,R-M,7,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(229,189,87);let x=M+1.5;for(const c of cols){doc.text(T(c.h),x,y);x+=c.w*sc}y+=6};
+   const head=()=>{doc.setFont("helvetica","bold");doc.setFontSize(9);const hl=cols.map(c=>doc.splitTextToSize(T(c.h),c.w*sc-3)),hh=Math.max(...hl.map(l=>l.length))*4.2;need(hh+8);doc.setFillColor(34,28,24);doc.rect(M,y-4.5,R-M,hh+2.8,"F");doc.setTextColor(229,189,87);let x=M+1.5;hl.forEach((l,i)=>{doc.text(l,x,y);x+=cols[i].w*sc});y+=hh+2};
    head();doc.setFontSize(9);let alt=false;
    for(const r of rows){const cells=cols.map((c,i)=>doc.splitTextToSize(T(r[i]==null?"":r[i]),c.w*sc-3)),h=Math.max(...cells.map(l=>l.length))*4.2+2;
     if(y+h>278){doc.addPage();y=20;head();doc.setFontSize(9)}
@@ -657,11 +812,11 @@ function pdfDoc(kind,title,sub){
     doc.setFont("helvetica","normal");doc.setTextColor(34,28,20);let x=M+1.5;cells.forEach((l,i)=>{doc.text(l,x,y);x+=cols[i].w*sc});y+=h}
    y+=3},
   finish(name){const n=doc.getNumberOfPages();
-   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","italic");doc.setFontSize(8);doc.setTextColor(109,100,83);doc.text(T("Créé par Tristan · Liam Claude"),M,290);doc.text(T(frDate(todayISO())+"  ·  page "+i+"/"+n),R,290,{align:"right"})}
+   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","italic");doc.setFontSize(8);doc.setTextColor(109,100,83);doc.text(T("Créé par Tristan, Liam, Claude IA"),M,290);doc.text(T(frDate(todayISO()))+"  ·  "+T("page "+i+"/"+n),R,290,{align:"right"})}
    giveBlob(name,doc.output("blob"),"application/pdf")}
  };
  return api}
-const nz=v=>String(v).replace(".",","),opt=(v,suf="")=>v==null||v===""?"":nz(v)+suf;
+const nz=v=>dc(v),opt=(v,suf="")=>v==null||v===""?"":nz(v)+suf;
 const fe=x=>x.folder&&fExists(x.folder)?x.folder:"",fname=x=>fe(x)?fpath(fe(x)).map(f=>f.name).join(" > "):"";
 const tagNames=x=>(x.tags||[]).map(i=>labOf(i)&&labOf(i).name).filter(Boolean).join(", ");
 const lifeTxt=a=>{const L=life(a);return L?L.d+" j"+(L.done?"":" (en cours)"):""};
@@ -669,8 +824,8 @@ const reedRows=r=>[["Densité",fr(dens(r))+(r.mode==="p"?" (méthode flottante)"
 function pdfAnche(a){
  const r=reedOf(a),g=gearOf(a),d=pdfDoc("Fiche d’anche","Anche "+a.name,a.type||"Hautbois");if(!d)return;
  d.sec("Suivi",[["Type",a.type||"Hautbois"],["État",a.etat],["Montage",a.dm?frDate(a.dm):""],["Début de jeu",a.dj?frDate(a.dj):""],["Fin de vie",a.dfin?frDate(a.dfin):""],["Durée de vie",lifeTxt(a)],["Heures de jeu",opt(a.heures," h")],["Instrument",g?[g.name,g.marque,g.modele].filter(Boolean).join(" · "):""],["Dossier",fname(a)],["Étiquettes",tagNames(a)]]);
- d.sec("Mesures de l’anche",[["Longueur totale",opt(a.lg," mm")],["Longueur de la lame",opt(a.ll," mm")],["Largeur en haut",opt(a.lh," mm")],["Largeur à la ligature",opt(a.lb," mm")],["Ouverture du bec",opt(a.ouv," mm")],["Hauteur du coq",opt(a.hz," Hz")],["Forme",a.forme],["Tube",a.tube],["Fil",a.fil],["Position du fil 1",opt(a.fil1," mm")],["Position du fil 2",opt(a.fil2," mm")]]);
- d.sec("Matrice de grattage",[["Matrice",a.biseau],["Précision",a.biseau===PERS?a.biseaunom:""]]);
+ d.sec("Mesures de l’anche",[["Longueur totale",opt(a.lg," mm")],["Longueur de la lame",opt(a.ll," mm")],["Largeur en haut",opt(a.lh," mm")],["Largeur à la ligature",opt(a.lb," mm")],["Ouverture du bec",opt(a.ouv," mm")],["Épaisseur au cœur",opt(a.ecoeur," mm")],["Hauteur du coq",opt(a.hz," Hz")],["Forme",a.forme],["Tube",a.tube],["Fil",a.fil],["Position du fil 1",opt(a.fil1," mm")],["Position du fil 2",opt(a.fil2," mm")]]);
+ d.sec("Matrice de grattage",[["Matrice de grattage",a.biseau],["Précision",a.biseau===PERS?a.biseaunom:""]]);
  if(note(a)){d.h("Notes de jeu");d.bar("Son",a.son);d.bar("Réponse",a.rep);d.bar("Justesse",a.jus);d.bar("Moyenne",+note(a).toFixed(1))}
  if(r)d.sec("Roseau d’origine : "+r.name,reedRows(r));
  if(a.com){d.h("Commentaires");d.para(a.com)}
@@ -680,7 +835,7 @@ function pdfReed(r){
  d.sec("Roseau",reedRows(r));
  if(r.com){d.h("Commentaires");d.para(r.com)}
  const as=anches.filter(a=>a.roseau===r.id);d.h("Anches faites avec ce roseau ("+as.length+")");
- d.table([{h:"Anche",w:16},{h:"Type",w:24},{h:"État",w:20},{h:"Matrice",w:24},{h:"Note",w:12},{h:"Durée de vie",w:20}],as.map(a=>[a.name,a.type||"Hautbois",a.etat,matr(a),note(a)?fr(note(a),1):"",lifeTxt(a)]));
+ d.table([{h:"Anche",w:16},{h:"Type",w:24},{h:"État",w:20},{h:"Matrice de grattage",w:28},{h:"Note",w:12},{h:"Durée de vie",w:20}],as.map(a=>[a.name,a.type||"Hautbois",a.etat,matr(a),note(a)?fr(note(a),1):"",lifeTxt(a)]));
  d.finish("roseau-"+slug(r.name)+"-"+day()+".pdf")}
 function pdfFolder(id){
  const set=new Set([id]);if(id)for(let ch=true;ch;){ch=false;for(const f of misc.folders)if(set.has(f.parent)&&!set.has(f.id)){set.add(f.id);ch=true}}
@@ -690,7 +845,7 @@ function pdfFolder(id){
  const ds=rs.map(dens),ok=as.filter(a=>note(a)>=4).length;
  d.sec("Résumé",[["Roseaux",String(rs.length)],["Densité moyenne",ds.length?fr(avg(ds)):""],["Densité min. et max.",ds.length?fr(Math.min(...ds))+" à "+fr(Math.max(...ds)):""],["Anches",String(as.length)],["Anches réussies (4/5 et plus)",as.some(a=>note(a))?String(ok):""]]);
  d.h("Roseaux");d.table([{h:"Nom",w:14},{h:"Lot",w:22},{h:"Densité",w:15},{h:"État",w:18},{h:"Dossier",w:28},{h:"Meil. note",w:14}],rs.map(r=>[r.name,r.lot||"",fr(dens(r)),r.etat||"",fname(r),best(r)?fr(best(r),1):""]));
- d.h("Anches");d.table([{h:"Nom",w:14},{h:"Type",w:22},{h:"État",w:17},{h:"Roseau",w:24},{h:"Matrice",w:20},{h:"Note",w:11},{h:"Durée",w:14}],as.map(a=>{const r=reedOf(a);return[a.name,a.type||"Hautbois",a.etat,r?r.name+" ("+fr(dens(r))+")":"",matr(a),note(a)?fr(note(a),1):"",lifeTxt(a)]}));
+ d.h("Anches");d.table([{h:"Nom",w:14},{h:"Type",w:22},{h:"État",w:17},{h:"Roseau",w:24},{h:"Matrice de grattage",w:26},{h:"Note",w:11},{h:"Durée",w:14}],as.map(a=>{const r=reedOf(a);return[a.name,a.type||"Hautbois",a.etat,r?r.name+" ("+fr(dens(r))+")":"",matr(a),note(a)?fr(note(a),1):"",lifeTxt(a)]}));
  d.finish((f?"dossier-"+slug(f.name):"roseaux-complet")+"-"+day()+".pdf")}
 $("rpdf").onclick=()=>{if(!autosave())return;const r=reeds.find(a=>a.id===editing);if(r)pdfReed(r)};
 $("apdf").onclick=()=>{if(!autosave())return;const a=anches.find(x=>x.id===aediting);if(a)pdfAnche(a)};
@@ -703,10 +858,10 @@ function gstatus(msg,err){
  const st=gstate();o.hidden=!st.on;b.hidden=false;b.textContent=st.on?"Synchroniser maintenant":"Se connecter et synchroniser";
  const p=[];
  if(msg)p.push(msg);else if(syncing)p.push("Synchronisation en cours…");
- else if(st.on)p.push(st.last?"Dernière synchronisation : "+new Date(st.last).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+".":"Connecté à Google Drive.");
+ else if(st.on)p.push(st.last?"Dernière synchronisation : "+new Date(st.last).toLocaleString(LOC(),{dateStyle:"short",timeStyle:"short"})+".":"Connecté à Google Drive.");
  else p.push("Gardez vos roseaux et anches identiques sur tous vos appareils. Vos données sont enregistrées dans un espace caché et privé de votre Google Drive.");
  if(st.on&&gdirty&&!msg&&!syncing)p.push("Des modifications attendent d’être synchronisées.");
- t.textContent=p.join(" ");t.style.color=err?"var(--bad)":""}
+ t.replaceChildren(...p.map((x,i)=>el("span",(i?" ":"")+x)));t.style.color=err?"var(--bad)":""}
 function gToken(interactive){return new Promise((res,rej)=>{
  if(tokOk())return res(gtok);
  const G=window.google&&window.google.accounts&&window.google.accounts.oauth2;
@@ -724,16 +879,16 @@ async function gwrite(id,data){
  if(id){await gapi("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body});return}
  const b="rsx"+Date.now(),mp="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name:DFILE,parents:["appDataFolder"]})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+body+"\r\n--"+b+"--";
  await gapi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:mp})}
-const snap=()=>({reeds,anches,gear:misc.gear,folders:misc.folders,labels:misc.labels,lots:misc.lots||{},tomb:misc.tomb||{}});
+const snap=()=>({reeds,anches,recipes:misc.recipes,gear:misc.gear,folders:misc.folders,labels:misc.labels,lots:misc.lots||{},tomb:misc.tomb||{}});
 const arr=(o,k,ok)=>Array.isArray(o&&o[k])?o[k].filter(ok):[];
 function mergeList(a,b,tomb){const m=new Map();for(const r of[...a,...b]){const p=m.get(r.id);if(!p||(r.u||0)>(p.u||0))m.set(r.id,r)}return[...m.values()].filter(r=>!(tomb[r.id]!=null&&tomb[r.id]>=(r.u||0)))}
 function mergeAll(l,r){
  const tomb={...((r&&r.tomb)||{})};for(const[k,v]of Object.entries(l.tomb||{}))tomb[k]=Math.max(tomb[k]||0,v);
  const lots={};for(const src of[l.lots||{},(r&&r.lots)||{}])for(const[k,v]of Object.entries(src))if(v&&typeof v==="object"&&(!lots[k]||(v.u||0)>(lots[k].u||0)))lots[k]=v;
- return{reeds:mergeList(l.reeds,arr(r,"reeds",valid),tomb),anches:mergeList(l.anches,arr(r,"anches",avalid).map(a=>clean({...a})),tomb),gear:mergeList(l.gear,arr(r,"gear",gvalid),tomb),folders:mergeList(l.folders,arr(r,"folders",fvalid),tomb),labels:mergeList(l.labels,arr(r,"labels",lvalid),tomb),lots,tomb}}
+ return{reeds:mergeList(l.reeds,arr(r,"reeds",valid),tomb),anches:mergeList(l.anches,arr(r,"anches",avalid).map(a=>clean({...a})),tomb),gear:mergeList(l.gear,arr(r,"gear",gvalid),tomb),folders:mergeList(l.folders,arr(r,"folders",fvalid),tomb),labels:mergeList(l.labels,arr(r,"labels",lvalid),tomb),recipes:mergeList(l.recipes||[],arr(r,"recipes",rvalid),tomb),lots,tomb}}
 const srt=a=>[...(a||[])].sort((x,y)=>x.id<y.id?-1:1).map(r=>sj(r));
-const canon=o=>JSON.stringify([srt(o.reeds),srt(o.anches),srt(o.gear),srt(o.folders),srt(o.labels),Object.keys(o.lots||{}).sort().map(k=>k+sj(o.lots[k])),Object.keys(o.tomb||{}).sort().map(k=>k+":"+o.tomb[k])]);
-function applyLocal(m){reeds=m.reeds;save(KEY,reeds);anches=m.anches;save(AKEY,anches);misc={...misc,gear:m.gear,folders:m.folders,labels:m.labels,lots:m.lots,tomb:m.tomb};save(MKEY,misc)}
+const canon=o=>JSON.stringify([srt(o.reeds),srt(o.anches),srt(o.gear),srt(o.folders),srt(o.labels),srt(o.recipes),Object.keys(o.lots||{}).sort().map(k=>k+sj(o.lots[k])),Object.keys(o.tomb||{}).sort().map(k=>k+":"+o.tomb[k])]);
+function applyLocal(m){reeds=m.reeds;save(KEY,reeds);anches=m.anches;save(AKEY,anches);misc={...misc,gear:m.gear,folders:m.folders,labels:m.labels,recipes:m.recipes||[],lots:m.lots,tomb:m.tomb};save(MKEY,misc)}
 function refreshView(){if(document.body.classList.contains("typing"))return;for(const v of["home","list","anches","gear","more"])if(!$("v-"+v).hidden){const y=scrollY;show(v);scrollTo(0,y);return}}
 async function gsync(interactive){
  if(!GID)return;if(syncing){syncAgain=true;return}
@@ -808,21 +963,68 @@ async function give(name,text,type){
  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
  const a=el("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 const day=()=>new Date().toISOString().slice(0,10),slug=s=>String(s).normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"fiche";
-function fiche(name,d){const used=new Set([...(d.reeds||[]),...(d.anches||[])].flatMap(x=>x.tags||[]));
- give(`roseaux-${slug(name)}-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds:[],anches:[],gear:[],...d,labels:misc.labels.filter(l=>used.has(l.id))}),"application/json")}
-$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:3,reeds,anches,labels:misc.labels,gear:misc.gear,folders:misc.folders,lots:misc.lots}),"application/json");
-const q=v=>{let s=typeof v==="number"?String(v).replace(".",","):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
-const csv=(name,rows)=>give(`${name}-${day()}.csv`,"﻿"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");
+const ficheObj=d=>{const used=new Set([...(d.reeds||[]),...(d.anches||[])].flatMap(x=>x.tags||[]));return{app:"roseaux",version:5,reeds:[],anches:[],gear:[],recipes:[],...d,labels:misc.labels.filter(l=>used.has(l.id))}};
+function fiche(name,d){give(`roseaux-${slug(name)}-${day()}.json`,JSON.stringify(ficheObj(d)),"application/json")}
+async function packLink(obj){
+ let b=new TextEncoder().encode(JSON.stringify(obj)),pre="r";
+ if(window.CompressionStream){try{const cs=new CompressionStream("deflate-raw"),w=cs.writable.getWriter();w.write(b);w.close();b=new Uint8Array(await new Response(cs.readable).arrayBuffer());pre="z"}catch{b=new TextEncoder().encode(JSON.stringify(obj));pre="r"}}
+ let t="";for(const x of b)t+=String.fromCharCode(x);
+ return location.origin+location.pathname+"#fiche="+pre+"."+btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+async function unpackLink(h){
+ const m=/^#fiche=([rz])\.([\w-]{1,20000})$/.exec(h);if(!m)throw 0;
+ const t=atob(m[2].replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-m[2].length%4)%4));let b=Uint8Array.from(t,c=>c.charCodeAt(0));
+ if(m[1]==="z"){const ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(b).catch(()=>{});w.close().catch(()=>{});b=new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+ if(b.length>2e6)throw 0;return JSON.parse(new TextDecoder().decode(b))}
+async function shareLink(title,d){
+ let url;try{url=await packLink(ficheObj(d))}catch{say("Impossible de créer le lien.");return}
+ if(url.length>7000){say("Cette fiche est trop volumineuse pour un lien. Utilisez « Sauvegarder cette fiche » (fichier).");return}
+ try{if(navigator.share){await navigator.share({title:"Roseaux : "+title,url});return}}catch(e){if(e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);say("Lien copié. Collez-le dans un message.")}catch{prompt(tr("Copiez ce lien :"),url)}}
+$("rlink").onclick=()=>{if(!autosave())return;const r=reeds.find(a=>a.id===editing);if(r)shareLink("roseau "+r.name,{reeds:[r],anches:anches.filter(a=>a.roseau===r.id)})};
+$("alink").onclick=()=>{if(!autosave())return;const a=anches.find(x=>x.id===aediting);if(a){const r=reedOf(a),g=gearOf(a);shareLink("anche "+a.name,{anches:[a],reeds:r?[r]:[],gear:g?[g]:[]})}};
+$("glink").onclick=()=>{const g=misc.gear.find(x=>x.id===gediting);if(g)shareLink("matériel "+g.name,{gear:[g]})};
+const okId=s=>typeof s==="string"&&/^[\w.-]{1,40}$/.test(s);
+function sanRec(o,strK,numK,keepF){const r={id:o.id,t:+o.t>0?+o.t:Date.now()};
+ for(const k of strK)if(o[k]!=null&&typeof o[k]!=="object")r[k]=String(o[k]).slice(0,2000);
+ for(const k of numK)if(o[k]!=null&&o[k]!==""){const n=typeof o[k]==="number"?o[k]:num(o[k]);if(Number.isFinite(n))r[k]=n}
+ if(Array.isArray(o.tags))r.tags=o.tags.filter(x=>typeof x==="string"&&x.length<=40).slice(0,3);
+ if(keepF&&typeof o.folder==="string")r.folder=o.folder.slice(0,40);
+ return r}
+function importData(d){
+ if(!d||typeof d!=="object"||d.app!=="roseaux")throw 0;
+ const keepF=Array.isArray(d.folders)&&d.folders.length>0,lim=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="object"&&okId(x.id)).slice(0,500);
+ const[mr,ma]=migrate(lim(d.reeds).filter(valid),lim(d.anches).filter(avalid).map(a=>clean({...a})));
+ const nr=mr.map(o=>sanRec(o,["name","lot","mode","etat","dg","df","com"],NUMS,keepF)).filter(valid);
+ const na=ma.map(o=>clean(sanRec(o,AF.filter(k=>!ANUM.includes(k)&&k!=="folder"),ANUM,keepF))).filter(avalid);
+ const ng=lim(d.gear).map(o=>sanRec(o,GF,[],false)).filter(gvalid);
+ const nc=lim(d.recipes).map(o=>sanRec(o,["name",...RF.filter(k=>!RNUM.includes(k))],RNUM,false)).filter(rvalid);
+ const nl=lim(d.labels).filter(lvalid).map(l=>({id:l.id,name:String(l.name).slice(0,30),color:l.color}));
+ const nf=keepF?lim(d.folders).filter(fvalid).map(f=>({id:f.id,name:String(f.name).slice(0,40),parent:f.parent.slice(0,40)})):[];
+ const nlots={};if(keepF&&d.lots&&typeof d.lots==="object"&&!Array.isArray(d.lots))for(const[k,v]of Object.entries(d.lots).slice(0,300))if(v&&typeof v==="object"){const o={};for(const f of["prix","qte"])if(v[f]===null||(v[f]!==""&&Number.isFinite(+v[f])))o[f]=v[f]===null?null:+v[f];nlots[k.slice(0,60)]=o}
+ const mg=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()],keep=(a,b)=>[...a,...b.filter(x=>!a.some(y=>y.id===x.id))];
+ if(!store(mg(reeds,nr))||!astore(mg(anches,na))||!mstore({...misc,gear:mg(misc.gear,ng),recipes:mg(misc.recipes,nc),labels:keep(misc.labels,nl),folders:mg(misc.folders,nf),lots:{...misc.lots,...nlots}}))throw 0;
+ return nc.length?nr.length+" roseau(x), "+na.length+" anche(s), "+ng.length+" matériel et "+nc.length+" recette(s) ajoutés ou restaurés.":nr.length+" roseau(x), "+na.length+" anche(s) et "+ng.length+" matériel restaurés."}
+let incData=null;
+async function checkIncoming(){
+ const h=location.hash;if(!h.startsWith("#fiche="))return;
+ try{history.replaceState(null,"",location.pathname+location.search)}catch{}
+ try{const d=await unpackLink(h);if(!d||typeof d!=="object"||d.app!=="roseaux")throw 0;incData=d;
+  const ob=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="object"),names=[];
+  for(const a of ob(d.anches))names.push("Anche "+String(a.name).slice(0,30));for(const r of ob(d.reeds))names.push("Roseau "+String(r.name).slice(0,30));
+  for(const g of ob(d.gear))names.push(String(g.name).slice(0,30));for(const c of ob(d.recipes))names.push("Recette « "+String(c.name).slice(0,30)+" »");
+  $("incinfo").textContent=names.slice(0,8).join(" · ")+(names.length>8?" · …":"");$("incoming").hidden=false;scrollTo(0,0)}
+ catch{say("Ce lien de fiche est illisible ou incomplet.")}}
+$("incok").onclick=()=>{try{const m=importData(incData);incData=null;$("incoming").hidden=true;show("home");say(m)}catch{say("Cette fiche n’a pas pu être ajoutée.")}};
+$("incno").onclick=()=>{incData=null;$("incoming").hidden=true};
+addEventListener("hashchange",checkIncoming);
+$("backup").onclick=()=>give(`roseaux-${day()}.json`,JSON.stringify({app:"roseaux",version:5,reeds,anches,labels:misc.labels,gear:misc.gear,recipes:misc.recipes,folders:misc.folders,lots:misc.lots}),"application/json");
+const q=v=>{let s=typeof v==="number"?dc(v):String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+const csv=(name,rows)=>give(`${name}-${day()}.csv`,"﻿"+rows.map((r,i)=>(i?r:r.map(h=>tr(String(h)))).map(q).join(";")).join("\n"),"text/csv");
 $("csv").onclick=()=>csv("roseaux",[["Nom","Lot","Méthode (v=peigne, p=flottant)","Masse (g)","Lecture (g)","Diamètre","Épaisseur","Dureté","Flexibilité","État","Gougeage","Façonnage","Commentaires","Densité","Étiquettes"],...reeds.map(x=>[...FIELDS.map(k=>x[k]),+dens(x).toFixed(3),(x.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", ")])]);
-$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Longueur totale","Longueur lame","Largeur haut","Largeur ligature","Ouverture","Hz","Heures","Forme","Tube","Fil","Roseau","Lot","Densité","Instrument","Type","Matrice","Précision (matrice)","Étiquettes","Début de jeu","Fin de vie"],...anches.map(a=>{const r=reedOf(a);return[a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,a.lg,a.ll,a.lh,a.lb,a.ouv,a.hz,a.heures,a.forme,a.tube,a.fil,r?.name,r?.lot,r?+dens(r).toFixed(3):"",gearOf(a)?.name,a.type||"Hautbois",a.biseau,a.biseaunom,(a.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", "),a.dj,a.dfin]})]);
+$("acsv").onclick=()=>csv("anches",[["Anche","État","Montage","Son","Réponse","Justesse","Commentaires","Longueur totale","Longueur lame","Largeur haut","Largeur ligature","Ouverture","Hz","Heures","Forme","Tube","Fil","Roseau","Lot","Densité","Instrument","Type","Matrice de grattage","Précision (matrice de grattage)","Étiquettes","Début de jeu","Fin de vie","Épaisseur au cœur"],...anches.map(a=>{const r=reedOf(a);return[a.name,a.etat,a.dm,a.son,a.rep,a.jus,a.com,a.lg,a.ll,a.lh,a.lb,a.ouv,a.hz,a.heures,a.forme,a.tube,a.fil,r?.name,r?.lot,r?+dens(r).toFixed(3):"",gearOf(a)?.name,a.type||"Hautbois",a.biseau,a.biseaunom,(a.tags||[]).map(i=>labOf(i)?.name).filter(Boolean).join(", "),a.dj,a.dfin,a.ecoeur]})]);
 $("restore").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
- try{const d=JSON.parse(await f.text());if(d.app!=="roseaux")throw 0;
-  const[nr,na]=migrate((d.reeds||[]).filter(valid),(d.anches||[]).filter(avalid).map(a=>clean({...a})));
-  const mg=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()];
-  const ng=(d.gear||[]).filter(gvalid),nl=(d.labels||[]).filter(lvalid);
-  if(!store(mg(reeds,nr))||!astore(mg(anches,na))||!mstore({...misc,gear:mg(misc.gear,ng),labels:mg(misc.labels,nl),folders:mg(misc.folders,(d.folders||[]).filter(fvalid)),lots:{...misc.lots,...((d.lots&&typeof d.lots==="object"&&!Array.isArray(d.lots))?d.lots:{})}}))throw 0;
-  more();say(nr.length+" roseau(x), "+na.length+" anche(s) et "+ng.length+" matériel restaurés.")}
+ try{const m=importData(JSON.parse(await f.text()));more();say(m)}
  catch{say("Ce fichier n’a pas pu être restauré. Choisissez un fichier .json de Roseaux.")}
  e.target.value=""};
 try{const p=JSON.parse(localStorage.getItem(PKEY))||[];$("lo").value=p[0]||"";$("hi").value=p[1]||""}catch{}
@@ -836,10 +1038,57 @@ addEventListener("focusin",e=>{if(typing(e.target))document.body.classList.add("
 addEventListener("focusout",()=>setTimeout(()=>{if(!typing(document.activeElement||document.body))document.body.classList.remove("typing")},80));
 fill(null);gfill(null);show("home");
 const root=document.documentElement,sombre=matchMedia("(prefers-color-scheme: dark)");
-const isNight=()=>root.dataset.theme?root.dataset.theme==="dark":sombre.matches;
+const THEMES=["light","dark","sepia","forest","ocean","contrast"],DARKS=["dark","forest","ocean","contrast"];
+const isNight=()=>root.dataset.theme?DARKS.includes(root.dataset.theme):sombre.matches;
 const themeLabel=()=>$("theme").textContent=isNight()?"☀︎ Jour":"☾ Nuit";
-$("theme").onclick=()=>{root.dataset.theme=isNight()?"light":"dark";try{localStorage.setItem("roseaux-theme",root.dataset.theme)}catch{}themeLabel()};
-sombre.addEventListener("change",themeLabel);themeLabel();
+function setTheme(v){if(THEMES.includes(v)){root.dataset.theme=v;try{localStorage.setItem("roseaux-theme",v)}catch{}}else{delete root.dataset.theme;try{localStorage.removeItem("roseaux-theme")}catch{}}$("ptheme").value=root.dataset.theme||"";themeLabel()}
+$("theme").onclick=()=>setTheme(isNight()?"light":"dark");
+$("ptheme").onchange=()=>setTheme($("ptheme").value);
+sombre.addEventListener("change",themeLabel);
+{let z0="1";try{const z=localStorage.getItem("roseaux-size");if(["0.9","1","1.15","1.3","1.5"].includes(z))z0=z}catch{}$("psize").value=z0;
+ $("psize").onchange=()=>{const z=$("psize").value;root.style.setProperty("--tz",z);try{localStorage.setItem("roseaux-size",z)}catch{}}}
+$("ptheme").value=root.dataset.theme||"";themeLabel();
+/* ---------- langues ---------- */
+const D=[["Créé par Tristan, Liam, Claude IA","Created by Tristan, Liam, Claude AI","Erstellt von Tristan, Liam, Claude KI"],["Accueil","Home","Start"],["☾ Nuit","☾ Night","☾ Nacht"],["☀︎ Jour","☀︎ Day","☀︎ Tag"],["Fiche reçue","Sheet received","Datenblatt erhalten"],["Quelqu’un vous a partagé une fiche. Elle sera ajoutée à votre application.","Someone shared a sheet with you. It will be added to your app.","Jemand hat ein Datenblatt mit Ihnen geteilt. Es wird Ihrer App hinzugefügt."],["Ajouter à mon application","Add to my app","Zu meiner App hinzufügen"],["Ignorer","Ignore","Ignorieren"],["Où en sont mes anches","Where my reeds stand","Stand meiner Rohrblätter"],["{n} roseau(x)","{n} cane(s)","{n} Rohr(e)"],["{n} anche(s)","{n} reed(s)","{n} Rohrblätter"],["Anches","Reeds","Rohrblätter"],["Roseaux","Canes","Rohre"],["En jeu ({n})","Playing ({n})","In Gebrauch ({n})"],["En rodage ({n})","Breaking in ({n})","Einspielphase ({n})"],["À gratter ({n})","To scrape ({n})","Zu schaben ({n})"],["À monter ({n})","To tie on ({n})","Zu binden ({n})"],["Roseaux en préparation ({n})","Canes in preparation ({n})","Rohre in Vorbereitung ({n})"],["Dossiers","Folders","Ordner"],["Tous les dossiers","All folders","Alle Ordner"],["Créez un dossier ci-dessous, puis rangez-y vos roseaux et anches depuis leur fiche.","Create a folder below, then file your canes and reeds into it from their sheets.","Legen Sie unten einen Ordner an und sortieren Sie Ihre Rohre und Rohrblätter dann über deren Datenblatt ein."],["Nom du dossier","Folder name","Ordnername"],["ex. Saison 2026","e.g. Season 2026","z. B. Saison 2026"],["Créer un dossier","Create a folder","Ordner erstellen"],["Créer un sous-dossier ici","Create a subfolder here","Unterordner hier erstellen"],["Renommer ce dossier","Rename this folder","Diesen Ordner umbenennen"],["Supprimer ce dossier","Delete this folder","Diesen Ordner löschen"],["Confirmer : le contenu remonte d’un niveau","Confirm: the contents move up one level","Bestätigen: Der Inhalt rückt eine Ebene nach oben"],["Exporter en PDF","Export as PDF","Als PDF exportieren"],["Ajouter un roseau","Add a cane","Rohr hinzufügen"],["État","Status","Zustand"],["Tous","All","Alle"],["Toutes","All","Alle"],["Tube","Tube","Röhrchen"],["Fendu","Split","Gespalten"],["Gougé","Gouged","Gehobelt"],["Façonné","Shaped","Geformt"],["Utilisé","Used","Verwendet"],["Écarté","Discarded","Aussortiert"],["Étiquette","Label","Etikett"],["Bonne anche","Good reed","Gutes Rohrblatt"],["Bon roseau","Good cane","Gutes Rohr"],["Utilisable","Usable","Brauchbar"],["À revoir","To review","Zu prüfen"],["Trier par","Sort by","Sortieren nach"],["Plus récents","Newest","Neueste"],["Plus récentes","Newest","Neueste"],["Densité croissante","Density, ascending","Dichte aufsteigend"],["Densité décroissante","Density, descending","Dichte absteigend"],["Meilleure note","Best rating","Beste Bewertung"],["Période : du","Period: from","Zeitraum: von"],["au","to","bis"],["La période porte sur la date de gougeage, sinon la date d’ajout.","The period applies to the gouging date, otherwise the date added.","Der Zeitraum bezieht sich auf das Hobeldatum, sonst auf das Datum des Hinzufügens."],["La période porte sur la date de montage, sinon la date d’ajout.","The period applies to the tie-on date, otherwise the date added.","Der Zeitraum bezieht sich auf das Bindedatum, sonst auf das Datum des Hinzufügens."],["Densité idéale : de","Ideal density: from","Ideale Dichte: von"],["à","to","bis"],["{n} à {n}","{n} to {n}","{n} bis {n}"],["Chercher un nom ou un lot","Search a name or a batch","Name oder Charge suchen"],["Chercher une anche, un roseau, un lot","Search a reed, a cane or a batch","Rohrblatt, Rohr oder Charge suchen"],["Protocole de mesure","Measuring protocol","Messprotokoll"],["Roseau entièrement sous l’eau, sans bulles, même à l’intérieur.","Cane fully underwater, no bubbles, even inside.","Rohr vollständig unter Wasser, ohne Luftblasen, auch innen."],["Ni le peigne ni le roseau ne touchent le fond ou les parois.","Neither the comb nor the cane touches the bottom or the sides.","Weder der Kamm noch das Rohr berühren Boden oder Wände."],["Lisez en quelques secondes, avant que le roseau n’absorbe l’eau.","Read within a few seconds, before the cane absorbs water.","Innerhalb weniger Sekunden ablesen, bevor das Rohr Wasser aufnimmt."],["Refaites la tare avant chaque roseau.","Re-tare before each cane.","Vor jedem Rohr neu tarieren."],["Variante : si vous tarez avec le roseau qui flotte déjà, notez la poussée ajoutée et choisissez « Roseau flottant, puis on le pousse ».","Variant: if you tare with the cane already floating, note the added push and choose \"Floating cane, then pushed down\".","Variante: Wenn Sie mit bereits schwimmendem Rohr tarieren, notieren Sie die zusätzliche Druckkraft und wählen Sie „Schwimmendes Rohr, dann untergetaucht“."],["Pesez le roseau sec, seul : c’est la <strong>masse sèche<\/strong>.","Weigh the dry cane on its own: this is the <strong>dry mass<\/strong>.","Wiegen Sie das trockene Rohr allein: Das ist die <strong>Trockenmasse<\/strong>."],["Posez le bac d’eau sur la balance. Descendez le peigne <strong>jusqu’à la butée<\/strong>, sans roseau, puis <strong>faites la tare<\/strong> (0).","Put the water tray on the scale. Lower the comb <strong>down to the stop<\/strong>, without a cane, then <strong>tare<\/strong> (0).","Stellen Sie die Wasserwanne auf die Waage. Senken Sie den Kamm <strong>bis zum Anschlag<\/strong> ab, ohne Rohr, und <strong>tarieren Sie<\/strong> (0)."],["Remontez le peigne, posez le roseau sur l’eau, puis redescendez <strong>jusqu’à la même butée<\/strong>, roseau sous le peigne.","Raise the comb, lay the cane on the water, then lower it <strong>to the same stop<\/strong>, cane under the comb.","Heben Sie den Kamm an, legen Sie das Rohr aufs Wasser und senken Sie ihn <strong>bis zum selben Anschlag<\/strong> ab, Rohr unter dem Kamm."],["Notez la <strong>lecture<\/strong>.","Note the <strong>reading<\/strong>.","Notieren Sie den <strong>Messwert<\/strong>."],["<strong>Densité = masse sèche ÷ lecture<\/strong> (façon de tarer : « Peigne immergé, sans roseau »).","<strong>Density = dry mass ÷ reading<\/strong> (taring method: \"Comb submerged, no cane\").","<strong>Dichte = Trockenmasse ÷ Messwert<\/strong> (Tariermethode: „Kamm eingetaucht, ohne Rohr“)."],["Roseau et densité","Cane and density","Rohr und Dichte"],["Nom ou numéro","Name or number","Name oder Nummer"],["Lot ou fournisseur","Batch or supplier","Charge oder Lieferant"],["Façon de tarer","Taring method","Tariermethode"],["Peigne immergé, sans roseau","Comb submerged, no cane","Kamm eingetaucht, ohne Rohr"],["Roseau flottant, puis on le pousse","Floating cane, then pushed down","Schwimmendes Rohr, dann untergetaucht"],["Masse sèche (g)","Dry mass (g)","Trockenmasse (g)"],["Lecture, immergé (g)","Reading, submerged (g)","Messwert, eingetaucht (g)"],["Lecture en poussant (g)","Reading while pushing (g)","Messwert beim Untertauchen (g)"],["masse sèche ÷ lecture","dry mass ÷ reading","Trockenmasse ÷ Messwert"],["sec ÷ (sec + poussée)","dry ÷ (dry + push)","trocken ÷ (trocken + Druck)"],["La lecture doit dépasser la masse sèche. Vérifiez la tare.","The reading must exceed the dry mass. Check the tare.","Der Messwert muss die Trockenmasse übersteigen. Prüfen Sie die Tara."],["{} (méthode flottante)","{} (floating method)","{} (Schwimmmethode)"],["Autres mesures","Other measurements","Weitere Messungen"],["Diamètre (mm)","Diameter (mm)","Durchmesser (mm)"],["Épaisseur (mm)","Thickness (mm)","Dicke (mm)"],["Dureté (votre appareil)","Hardness (your device)","Härte (Ihr Gerät)"],["Flexibilité (votre appareil)","Flexibility (your device)","Flexibilität (Ihr Gerät)"],["Préparation","Preparation","Vorbereitung"],["Gougeage","Gouging","Hobeln"],["Façonnage","Shaping","Formen"],["Dossier","Folder","Ordner"],["Aucun (non classé)","None (unfiled)","Keiner (nicht einsortiert)"],["Commentaires","Comments","Kommentare"],["Étiquettes (3 maximum)","Labels (3 maximum)","Etiketten (maximal 3)"],["Anches faites avec ce roseau","Reeds made with this cane","Mit diesem Rohr gefertigte Rohrblätter"],["Aucune anche pour l’instant.","No reeds yet.","Noch keine Rohrblätter."],["Créer une anche avec ce roseau","Make a reed with this cane","Rohrblatt mit diesem Rohr anlegen"],["Enregistrer","Save","Speichern"],["Annuler","Cancel","Abbrechen"],["Sauvegarder cette fiche","Save this sheet","Dieses Datenblatt sichern"],["Partager un lien","Share a link","Link teilen"],["Ajouter une anche","Add a reed","Rohrblatt hinzufügen"],["À monter","To tie on","Zu binden"],["Montée","Tied on","Gebunden"],["En rodage","Breaking in","Einspielphase"],["En jeu","Playing","In Gebrauch"],["À gratter","To scrape","Zu schaben"],["Terminée","Finished","Ausgedient"],["Écartée","Discarded","Aussortiert"],["Type","Type","Typ"],["Hautbois","Oboe","Oboe"],["Hautbois d’amour","Oboe d’amore","Oboe d’amore"],["Hautbois baroque","Baroque oboe","Barockoboe"],["Cor anglais","Cor anglais","Englischhorn"],["Basson","Bassoon","Fagott"],["Matrice de grattage","Scraping style","Schabart"],["Américain","American","Amerikanisch"],["Allemand","German","Deutsch"],["Français","French","Französisch"],["Autre","Other","Andere"],["Autre : {}","Other: {}","Andere: {}"],["Anche","Reed","Rohrblatt"],["Type d’anche","Reed type","Rohrblatttyp"],["Roseau utilisé","Cane used","Verwendetes Rohr"],["Voir ce roseau","View this cane","Dieses Rohr ansehen"],["Instrument","Instrument","Instrument"],["Recette de grattage","Scraping recipe","Schabrezept"],["Gardez vos réglages préférés (longueurs, ouverture, épaisseur au cœur, matrice…) et appliquez-les à une nouvelle anche.","Keep your favourite settings (lengths, tip opening, core thickness, scraping style…) and apply them to a new reed.","Speichern Sie Ihre bevorzugten Einstellungen (Längen, Öffnung, Kerndicke, Schabart …) und wenden Sie sie auf ein neues Rohrblatt an."],["Mes recettes","My recipes","Meine Rezepte"],["Appliquer à cette anche","Apply to this reed","Auf dieses Rohrblatt anwenden"],["Partager la recette","Share the recipe","Rezept teilen"],["Supprimer la recette","Delete the recipe","Rezept löschen"],["Nom de la recette","Recipe name","Rezeptname"],["ex. Mon hautbois standard","e.g. My standard oboe reed","z. B. Mein Standard-Oboenrohrblatt"],["Enregistrer les réglages de cette anche comme recette","Save this reed’s settings as a recipe","Einstellungen dieses Rohrblatts als Rezept speichern"],["Mettre à jour la recette choisie","Update the selected recipe","Gewähltes Rezept aktualisieren"],["Suivi","Tracking","Verlauf"],["Montage","Tying on","Binden"],["Heures de jeu","Playing hours","Spielstunden"],["Début de jeu","Start of playing","Spielbeginn"],["Fin de vie","End of life","Lebensende"],["Mesures de l’anche","Reed measurements","Rohrblattmaße"],["Longueur totale (mm)","Total length (mm)","Gesamtlänge (mm)"],["Longueur de la lame (mm)","Blade length (mm)","Länge des Blatts (mm)"],["Largeur en haut (mm)","Width at the tip (mm)","Breite oben (mm)"],["Largeur à la ligature (mm)","Width at the tie (mm)","Breite an der Bindung (mm)"],["Ouverture du bec (mm)","Tip opening (mm)","Öffnung (mm)"],["Épaisseur au cœur (mm)","Core thickness (mm)","Kerndicke (mm)"],["Hauteur du « coq » (Hz)","Crow pitch (Hz)","Krähton (Hz)"],["Forme","Shape","Form"],["Fil","Wire","Draht"],["Position du fil 1 (mm)","Wire 1 position (mm)","Position Draht 1 (mm)"],["Position du fil 2 (mm)","Wire 2 position (mm)","Position Draht 2 (mm)"],["Mesurer le coq avec l’accordeur","Measure the crow with the tuner","Krähton mit dem Stimmgerät messen"],["Précisez la matrice de grattage","Specify the scraping style","Schabart angeben"],["ex. nom d’un hautboïste, d’une école…","e.g. an oboist’s name, a school…","z. B. Name eines Oboisten, einer Schule …"],["Notes de jeu","Playing ratings","Spielbewertungen"],["Son","Tone","Klang"],["Réponse","Response","Ansprache"],["Justesse","Intonation","Intonation"],["Comparaison","Comparison","Vergleich"],["Les valeurs qui diffèrent sont en couleur et en gras.","Differing values are shown in colour and bold.","Unterschiedliche Werte sind farbig und fett."],["Retour aux anches","Back to reeds","Zurück zu den Rohrblättern"],["Ajouter du matériel","Add gear","Ausrüstung hinzufügen"],["Mon matériel","My gear","Meine Ausrüstung"],["Matériel","Gear","Ausrüstung"],["Nom","Name","Name"],["ex. Mon hautbois principal","e.g. My main oboe","z. B. Meine Haupt-Oboe"],["Catégorie","Category","Kategorie"],["Outil (gouge, couteau, mandrin…)","Tool (gouge, knife, mandrel…)","Werkzeug (Hobel, Messer, Dorn …)"],["Outil","Tool","Werkzeug"],["Accessoire","Accessory","Zubehör"],["Marque","Brand","Marke"],["Modèle","Model","Modell"],["Numéro de série","Serial number","Seriennummer"],["Année","Year","Jahr"],["Matière","Material","Material"],["ex. grenadille","e.g. grenadilla","z. B. Grenadill"],["Informations (mécanisme, réglages, entretien…)","Information (mechanism, settings, maintenance…)","Informationen (Mechanik, Einstellungen, Pflege …)"],["Accordeur","Tuner","Stimmgerät"],["Touchez « Démarrer », autorisez le micro, puis jouez ou faites chanter votre anche. Plus bas, vous pouvez jouer n’importe quelle note pour vous accorder.","Tap \"Start\", allow the microphone, then play or crow your reed. Further down, you can play any note to tune to.","Tippen Sie auf „Start“, erlauben Sie das Mikrofon und spielen Sie dann oder lassen Sie Ihr Rohrblatt krähen. Weiter unten können Sie beliebige Töne zum Stimmen abspielen."],["Diapason : fréquence du La (Hz)","Pitch standard: frequency of A (Hz)","Stimmton: Frequenz des A (Hz)"],["{n} (baroque)","{n} (baroque)","{n} (Barock)"],["Mesure","Reading","Messung"],["Démarrer","Start","Start"],["Arrêter","Stop","Stopp"],["Figer","Hold","Halten"],["Reprendre","Resume","Fortsetzen"],["Jouer une note","Play a note","Ton abspielen"],["Note","Note","Note"],["Octave {n}","Octave {n}","Oktave {n}"],["Fréquence","Frequency","Frequenz"],["− ½ ton","− ½ tone","− ½ Ton"],["+ ½ ton","+ ½ tone","+ ½ Ton"],["Jouer la note","Play the note","Ton abspielen"],["Arrêter la note","Stop the note","Ton stoppen"],["Utiliser pour l’anche","Use for the reed","Für das Rohrblatt übernehmen"],["Retour à l’anche","Back to the reed","Zurück zum Rohrblatt"],["Métronome","Metronome","Metronom"],["battements par minute","beats per minute","Schläge pro Minute"],["Tempo","Tempo","Tempo"],["Tempo (battements par minute)","Tempo (beats per minute)","Tempo (Schläge pro Minute)"],["Nombre de temps","Number of beats","Anzahl der Schläge"],["1 temps","1 beat","1 Schlag"],["{n} temps","{n} beats","{n} Schläge"],["Ralentir","Slower","Langsamer"],["Accélérer","Faster","Schneller"],["Tapez le tempo","Tap the tempo","Tempo tippen"],["Le métronome et l’accordeur peuvent tourner ensemble. Gardez un volume bas pour que le micro n’entende pas les clics.","The metronome and the tuner can run together. Keep the volume low so the microphone does not pick up the clicks.","Metronom und Stimmgerät können gleichzeitig laufen. Halten Sie die Lautstärke niedrig, damit das Mikrofon die Klicks nicht aufnimmt."],["Battement entre deux hauteurs","Beats between two pitches","Schwebung zwischen zwei Tonhöhen"],["Deux sons proches « battent » : le nombre de battements par seconde est la différence de leurs fréquences. Plus le battement ralentit, plus les deux sons sont justes ensemble.","Two close pitches \"beat\": the number of beats per second is the difference between their frequencies. The slower the beat, the better in tune the two sounds are.","Zwei nahe Töne „schweben“: Die Schwebungen pro Sekunde entsprechen dem Frequenzunterschied. Je langsamer die Schwebung, desto reiner klingen beide Töne zusammen."],["Hauteur 1 (Hz)","Pitch 1 (Hz)","Tonhöhe 1 (Hz)"],["Hauteur 2 (Hz)","Pitch 2 (Hz)","Tonhöhe 2 (Hz)"],["Mesure → hauteur 1","Reading → pitch 1","Messung → Tonhöhe 1"],["Mesure → hauteur 2","Reading → pitch 2","Messung → Tonhöhe 2"],["Entrez deux fréquences en Hz.","Enter two frequencies in Hz.","Geben Sie zwei Frequenzen in Hz ein."],["Synchronisation Google Drive","Google Drive sync","Google-Drive-Synchronisierung"],["La synchronisation Google n’est pas encore activée dans cette application.","Google sync is not yet enabled in this application.","Die Google-Synchronisierung ist in dieser Anwendung noch nicht aktiviert."],["Se connecter et synchroniser","Sign in and sync","Anmelden und synchronisieren"],["Se déconnecter","Sign out","Abmelden"],["Politique de confidentialité","Privacy policy","Datenschutzerklärung"],["Conditions d'utilisation","Terms of use","Nutzungsbedingungen"],["Apparence et langue","Appearance and language","Darstellung und Sprache"],["Langue","Language","Sprache"],["Thème","Theme","Design"],["Automatique (comme l’appareil)","Automatic (like the device)","Automatisch (wie das Gerät)"],["Clair","Light","Hell"],["Nuit","Night","Nacht"],["Sépia","Sepia","Sepia"],["Forêt","Forest","Wald"],["Océan","Ocean","Ozean"],["Contraste élevé","High contrast","Hoher Kontrast"],["Taille du texte","Text size","Textgröße"],["Petit","Small","Klein"],["Normal","Normal","Normal"],["Grand","Large","Groß"],["Très grand","Extra large","Sehr groß"],["Maximum","Maximum","Maximal"],["Installer l’application","Install the app","App installieren"],["Dans Chrome, ouvrez le menu ⋮ puis « Installer l’application » (ou « Ajouter à l’écran d’accueil »).","In Chrome, open the ⋮ menu, then \"Install app\" (or \"Add to home screen\").","Öffnen Sie in Chrome das Menü ⋮ und wählen Sie „App installieren“ (oder „Zum Startbildschirm hinzufügen“)."],["Dans Safari, touchez Partager, puis « Sur l’écran d’accueil », puis « Ajouter ».","In Safari, tap Share, then \"Add to Home Screen\", then \"Add\".","Tippen Sie in Safari auf Teilen, dann auf „Zum Home-Bildschirm“ und „Hinzufügen“."],["Installez Roseaux sur cet appareil pour l’ouvrir comme une application, même sans connexion.","Install Roseaux on this device to open it like an app, even without a connection.","Installieren Sie Roseaux auf diesem Gerät, um es wie eine App zu öffnen, auch ohne Verbindung."],["Installer","Install","Installieren"],["Mesurez le coq de l’anche ou accordez votre instrument.","Measure the crow of the reed or tune your instrument.","Messen Sie den Krähton des Rohrblatts oder stimmen Sie Ihr Instrument."],["Ouvrir l’accordeur","Open the tuner","Stimmgerät öffnen"],["Étiquettes de couleur","Colour labels","Farbetiketten"],["Créez vos repères (bonne anche, roseau utilisable…) puis posez jusqu’à 3 couleurs sur chaque roseau ou anche.","Create your own markers (good reed, usable cane…) then put up to 3 colours on each cane or reed.","Erstellen Sie eigene Markierungen (gutes Rohrblatt, brauchbares Rohr …) und vergeben Sie bis zu 3 Farben pro Rohr oder Rohrblatt."],["ex. À retravailler","e.g. Needs rework","z. B. Nachzuarbeiten"],["Couleur","Colour","Farbe"],["Ajouter l’étiquette","Add the label","Etikett hinzufügen"],["Durée de vie des anches","Reed lifespan","Lebensdauer der Rohrblätter"],["Densité et note de jeu","Density and playing rating","Dichte und Spielbewertung"],["Par lot","By batch","Nach Charge"],["Une anche est comptée « réussie » à partir de 4 sur 5 de moyenne.","A reed counts as \"successful\" from an average of 4 out of 5.","Ein Rohrblatt gilt ab einem Durchschnitt von 4 von 5 als „gelungen“."],["Sauvegarde","Backup","Sicherung"],["Vos données restent sur cet appareil. Pour les garder en sécurité ou les passer d’un appareil à l’autre, enregistrez le fichier dans l’app Fichiers (iCloud Drive).","Your data stays on this device. To keep it safe or move it between devices, save the file in the Files app (iCloud Drive).","Ihre Daten bleiben auf diesem Gerät. Um sie zu sichern oder zwischen Geräten zu übertragen, speichern Sie die Datei in der Dateien-App (iCloud Drive)."],["Tout sauvegarder","Back up everything","Alles sichern"],["CSV roseaux","Canes CSV","Rohre als CSV"],["CSV anches","Reeds CSV","Rohrblätter als CSV"],["Restaurer une sauvegarde ou une fiche","Restore a backup or a sheet","Sicherung oder Datenblatt wiederherstellen"],["Matos","Gear","Ausrüstung"],["Plus","More","Mehr"],["Mes roseaux","My canes","Meine Rohre"],["Mes anches","My reeds","Meine Rohrblätter"],["Modifier le roseau","Edit the cane","Rohr bearbeiten"],["Nouveau roseau","New cane","Neues Rohr"],["Modifier l’anche","Edit the reed","Rohrblatt bearbeiten"],["Nouvelle anche","New reed","Neues Rohrblatt"],["Modifier le matériel","Edit gear","Ausrüstung bearbeiten"],["Nouveau matériel","New gear","Neue Ausrüstung"],["Accordeur et métronome","Tuner and metronome","Stimmgerät und Metronom"],["Aucun roseau pour l’instant. Touchez « Ajouter un roseau ».","No canes yet. Tap \"Add a cane\".","Noch keine Rohre. Tippen Sie auf „Rohr hinzufügen“."],["Aucun roseau ne correspond.","No cane matches.","Kein Rohr passt."],["Aucune anche pour l’instant. Touchez « Ajouter une anche ».","No reeds yet. Tap \"Add a reed\".","Noch keine Rohrblätter. Tippen Sie auf „Rohrblatt hinzufügen“."],["Aucune anche ne correspond.","No reed matches.","Kein Rohrblatt passt."],["Roseau {}","Cane {}","Rohr {}"],["Anche {}","Reed {}","Rohrblatt {}"],["dans ma plage","in my range","in meinem Bereich"],["meilleure note {n}/5","best rating {n}/5","beste Bewertung {n}/5"],["montée le {}","tied on {}","gebunden am {}"],["Sans roseau associé","No cane linked","Kein Rohr verknüpft"],["Instrument : {}","Instrument: {}","Instrument: {}"],["Matrice de grattage : {}","Scraping style: {}","Schabart: {}"],["ouverture {n} mm","tip opening {n} mm","Öffnung {n} mm"],["cœur {n} mm","core {n} mm","Kern {n} mm"],["{n} h de jeu","{n} h played","{n} Std. gespielt"],["Durée de vie : {n} jour(s)","Lifespan: {n} day(s)","Lebensdauer: {n} Tag(e)"],["Durée de vie : {n} jour(s).","Lifespan: {n} day(s).","Lebensdauer: {n} Tag(e)."],["En cours depuis {n} jour(s)","In use for {n} day(s)","Seit {n} Tag(en) im Einsatz"],["Voir et modifier","View and edit","Ansehen und bearbeiten"],["Supprimer","Delete","Löschen"],["Oui, supprimer","Yes, delete","Ja, löschen"],["Garder","Keep","Behalten"],["Supprimer ce roseau ?","Delete this cane?","Dieses Rohr löschen?"],["Supprimer ? Ses {n} anche(s) resteront, sans roseau.","Delete? Its {n} reed(s) will stay, without a cane.","Löschen? Die {n} Rohrblätter bleiben ohne Rohr erhalten."],["Supprimer cette anche ?","Delete this reed?","Dieses Rohrblatt löschen?"],["Supprimer ce matériel ?","Delete this gear?","Diese Ausrüstung löschen?"],["Sélectionner","Select","Auswählen"],["Tout sélectionner","Select all","Alle auswählen"],["Terminer","Done","Fertig"],["Supprimer ({n})","Delete ({n})","Löschen ({n})"],["Comparer les 2 anches","Compare the 2 reeds","Die 2 Rohrblätter vergleichen"],["{n} sélectionné(s)","{n} selected","{n} ausgewählt"],["Touchez les anches : 2 pour les comparer, ou plusieurs pour les supprimer.","Tap reeds: 2 to compare them, or several to delete them.","Tippen Sie auf Rohrblätter: 2 zum Vergleichen oder mehrere zum Löschen."],["Touchez les roseaux à supprimer.","Tap the canes to delete.","Tippen Sie auf die Rohre, die gelöscht werden sollen."],["Supprimer {n} roseau(x) ? Leurs anches resteront, sans roseau.","Delete {n} cane(s)? Their reeds will stay, without a cane.","{n} Rohr(e) löschen? Ihre Rohrblätter bleiben ohne Rohr erhalten."],["Supprimer {n} anche(s) ?","Delete {n} reed(s)?","{n} Rohrblätter löschen?"],["{n} supprimé(s).","{n} deleted.","{n} gelöscht."],["Impossible de supprimer sur cet appareil.","Cannot delete on this device.","Auf diesem Gerät kann nicht gelöscht werden."],["Choisissez deux anches dans la liste pour les comparer.","Choose two reeds in the list to compare them.","Wählen Sie in der Liste zwei Rohrblätter zum Vergleichen aus."],["Roseau","Cane","Rohr"],["Densité du roseau","Cane density","Rohrdichte"],["Lot","Batch","Charge"],["Durée de vie","Lifespan","Lebensdauer"],["Moyenne","Average","Durchschnitt"],["Étiquettes","Labels","Etiketten"],["{n} j","{n} d","{n} T"],["{n} j (en cours)","{n} d (in use)","{n} T (im Einsatz)"],["– Aucune –","– None –","– Keine –"],["Aucun","None","Keiner"],["Aucune recette pour l’instant. Réglez une anche, donnez un nom ci-dessous, puis enregistrez.","No recipes yet. Set up a reed, give it a name below, then save.","Noch keine Rezepte. Stellen Sie ein Rohrblatt ein, geben Sie unten einen Namen ein und speichern Sie."],["longueur totale {n} mm","total length {n} mm","Gesamtlänge {n} mm"],["lame {n} mm","blade {n} mm","Blatt {n} mm"],["largeur en haut {n} mm","tip width {n} mm","Breite oben {n} mm"],["largeur à la ligature {n} mm","tie width {n} mm","Breite an der Bindung {n} mm"],["épaisseur au cœur {n} mm","core thickness {n} mm","Kerndicke {n} mm"],["forme {}","shape {}","Form {}"],["tube {}","tube {}","Röhrchen {}"],["fil {}","wire {}","Draht {}"],["matrice de grattage {}","scraping style {}","Schabart {}"],["Recette « {} » appliquée. Vérifiez les mesures, puis enregistrez l’anche.","Recipe \"{}\" applied. Check the measurements, then save the reed.","Rezept „{}“ angewendet. Prüfen Sie die Maße und speichern Sie dann das Rohrblatt."],["Recette « {} »","Recipe \"{}\"","Rezept „{}“"],["Donnez un nom à la recette.","Give the recipe a name.","Geben Sie dem Rezept einen Namen."],["Une mesure n’est pas un nombre.","A measurement is not a number.","Ein Maß ist keine Zahl."],["Une mesure n’est pas un nombre : « {} ».","A measurement is not a number: \"{}\".","Ein Maß ist keine Zahl: „{}“."],["Impossible d’enregistrer sur cet appareil.","Cannot save on this device.","Auf diesem Gerät kann nicht gespeichert werden."],["Recette enregistrée.","Recipe saved.","Rezept gespeichert."],["Recette mise à jour.","Recipe updated.","Rezept aktualisiert."],["Confirmer la suppression","Confirm deletion","Löschen bestätigen"],["Recette supprimée.","Recipe deleted.","Rezept gelöscht."],["Complétez la masse sèche et la lecture pour enregistrer ce roseau, ou touchez Annuler.","Fill in the dry mass and the reading to save this cane, or tap Cancel.","Tragen Sie Trockenmasse und Messwert ein, um dieses Rohr zu speichern, oder tippen Sie auf Abbrechen."],["Aucun roseau associé.","No cane linked.","Kein Rohr verknüpft."],["densité {n}","density {n}","Dichte {n}"],["diamètre {n} mm","diameter {n} mm","Durchmesser {n} mm"],["épaisseur {n} mm","thickness {n} mm","Dicke {n} mm"],["dureté {n}","hardness {n}","Härte {n}"],["Fin de vie à renseigner quand l’anche est terminée ou écartée.","End of life to fill in when the reed is finished or discarded.","Lebensende eintragen, wenn das Rohrblatt ausgedient hat oder aussortiert ist."],["Ce dossier est vide. Choisissez-le dans la fiche d’un roseau ou d’une anche pour y ranger des éléments.","This folder is empty. Choose it in the sheet of a cane or a reed to file items in it.","Dieser Ordner ist leer. Wählen Sie ihn im Datenblatt eines Rohrs oder Rohrblatts, um Einträge einzusortieren."],["{n} sous-dossier(s)","{n} subfolder(s)","{n} Unterordner"],["vide","empty","leer"],["Non classés ({n})","Unfiled ({n})","Nicht einsortiert ({n})"],["Donnez un nom au dossier.","Give the folder a name.","Geben Sie dem Ordner einen Namen."],["Écrivez le nouveau nom dans la case « Nom du dossier ».","Write the new name in the \"Folder name\" box.","Schreiben Sie den neuen Namen in das Feld „Ordnername“."],["Ajoutez votre hautbois, vos outils et accessoires avec leur marque et numéro de série.","Add your oboe, your tools and accessories with their brand and serial number.","Fügen Sie Ihre Oboe, Werkzeuge und Zubehör mit Marke und Seriennummer hinzu."],["série {}","serial {}","Serie {}"],["année {n}","year {n}","Jahr {n}"],["{n} anche(s) jouée(s)","{n} reed(s) played","{n} Rohrblätter gespielt"],["Cor","Cor","Cor"],["{n} anche(s) avec une durée de vie complète.","{n} reed(s) with a complete lifespan.","{n} Rohrblätter mit vollständiger Lebensdauer."],["{n} anche(s) avec une durée de vie complète. Avec si peu d’anches, ces moyennes peuvent être dues au hasard.","{n} reed(s) with a complete lifespan. With so few reeds, these averages may be due to chance.","{n} Rohrblätter mit vollständiger Lebensdauer. Bei so wenigen Rohrblättern können diese Durchschnitte zufällig sein."],["Renseignez le début de jeu et la fin de vie de vos anches. Les dates se remplissent seules quand vous passez l’état à « En jeu » puis « Terminée ».","Fill in the start of playing and the end of life of your reeds. The dates fill in on their own when you set the status to \"Playing\" and then \"Finished\".","Tragen Sie Spielbeginn und Lebensende Ihrer Rohrblätter ein. Die Daten werden automatisch ausgefüllt, wenn Sie den Zustand auf „In Gebrauch“ und dann „Ausgedient“ setzen."],["Groupe","Group","Gruppe"],["Durée moy.","Avg. lifespan","Ø Dauer"],["Note moy.","Avg. rating","Ø Note"],["Toutes les anches","All reeds","Alle Rohrblätter"],["Type : {}","Type: {}","Typ: {}"],["Lot : {}","Batch: {}","Charge: {}"],["Densité : {}","Density: {}","Dichte: {}"],["Sans lot","No batch","Ohne Charge"],["densité","density","Dichte"],["Note de jeu selon la densité","Playing rating by density","Spielbewertung nach Dichte"],["Notez au moins une anche associée à un roseau pour voir le graphique.","Rate at least one reed linked to a cane to see the chart.","Bewerten Sie mindestens ein mit einem Rohr verknüpftes Rohrblatt, um die Grafik zu sehen."],["Anches réussies : {n}, densité de {n} à {n}, moyenne {n}.","Successful reeds: {n}, density from {n} to {n}, average {n}.","Gelungene Rohrblätter: {n}, Dichte von {n} bis {n}, Durchschnitt {n}."],["Aucun lot pour l’instant.","No batch yet.","Noch keine Charge."],["{n} réussie(s)","{n} successful","{n} gelungen"],["note {n}/5","rating {n}/5","Note {n}/5"],["Prix du lot (€)","Batch price (€)","Preis der Charge (€)"],["Tubes achetés","Tubes bought","Gekaufte Rohre"],["ex. 45","e.g. 45","z. B. 45"],["ex. 30","e.g. 30","z. B. 30"],["Entrez un nombre, par exemple 45,50.","Enter a number, for example 45.50.","Geben Sie eine Zahl ein, zum Beispiel 45,50."],["{n} € par tube","{n} € per tube","{n} € pro Rohr"],["coût par anche réussie : {n} €","cost per successful reed: {n} €","Kosten pro gelungenem Rohrblatt: {n} €"],["coût par anche faite : {n} €","cost per reed made: {n} €","Kosten pro gefertigtem Rohrblatt: {n} €"],["Calcul : prix d’un tube × tubes utilisés ({n}), divisé par le nombre d’anches.","Calculation: price of one tube × tubes used ({n}), divided by the number of reeds.","Berechnung: Preis eines Rohrs × verwendete Rohre ({n}), geteilt durch die Anzahl der Rohrblätter."],["Sans le nombre de tubes, le prix du lot entier est divisé par le nombre d’anches.","Without the number of tubes, the price of the whole batch is divided by the number of reeds.","Ohne die Anzahl der Rohre wird der Preis der gesamten Charge durch die Anzahl der Rohrblätter geteilt."],["Créez d’abord des étiquettes dans l’onglet Plus.","First create labels in the More tab.","Erstellen Sie zuerst Etiketten im Reiter Mehr."],["Trois étiquettes au maximum.","Three labels at most.","Höchstens drei Etiketten."],["Couleur de {}","Colour of {}","Farbe von {}"],["Nom de l’étiquette","Label name","Etikettenname"],["Donnez un nom à l’étiquette.","Give the label a name.","Geben Sie dem Etikett einen Namen."],["{n} roseau(x), {n} anche(s) et {n} matériel restaurés.","{n} cane(s), {n} reed(s) and {n} gear item(s) restored.","{n} Rohr(e), {n} Rohrblätter und {n} Ausrüstung wiederhergestellt."],["{n} roseau(x), {n} anche(s), {n} matériel et {n} recette(s) ajoutés ou restaurés.","{n} cane(s), {n} reed(s), {n} gear item(s) and {n} recipe(s) added or restored.","{n} Rohr(e), {n} Rohrblätter, {n} Ausrüstung und {n} Rezept(e) hinzugefügt oder wiederhergestellt."],["Ce fichier n’a pas pu être restauré. Choisissez un fichier .json de Roseaux.","This file could not be restored. Choose a Roseaux .json file.","Diese Datei konnte nicht wiederhergestellt werden. Wählen Sie eine Roseaux-.json-Datei."],["Ce lien de fiche est illisible ou incomplet.","This sheet link is unreadable or incomplete.","Dieser Datenblatt-Link ist unlesbar oder unvollständig."],["Cette fiche n’a pas pu être ajoutée.","This sheet could not be added.","Dieses Datenblatt konnte nicht hinzugefügt werden."],["Impossible de créer le lien.","Cannot create the link.","Der Link kann nicht erstellt werden."],["Cette fiche est trop volumineuse pour un lien. Utilisez « Sauvegarder cette fiche » (fichier).","This sheet is too large for a link. Use \"Save this sheet\" (file).","Dieses Datenblatt ist für einen Link zu groß. Verwenden Sie „Dieses Datenblatt sichern“ (Datei)."],["Lien copié. Collez-le dans un message.","Link copied. Paste it into a message.","Link kopiert. Fügen Sie ihn in eine Nachricht ein."],["Copiez ce lien :","Copy this link:","Kopieren Sie diesen Link:"],["À l’écoute… jouez une note tenue, ou faites chanter l’anche seule.","Listening… play a held note, or crow the reed on its own.","Ich höre zu … spielen Sie einen gehaltenen Ton oder lassen Sie das Rohrblatt allein krähen."],["Le micro n’est pas accessible. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez.","The microphone is not accessible. Allow it for this site in the browser settings, then try again.","Das Mikrofon ist nicht zugänglich. Erlauben Sie es für diese Seite in den Browsereinstellungen und versuchen Sie es erneut."],["Aucune mesure pour l’instant. Démarrez l’accordeur et faites chanter l’anche.","No reading yet. Start the tuner and crow the reed.","Noch keine Messung. Starten Sie das Stimmgerät und lassen Sie das Rohrblatt krähen."],["Aucune mesure pour l’instant. Démarrez l’accordeur plus haut.","No reading yet. Start the tuner above.","Noch keine Messung. Starten Sie oben das Stimmgerät."],["Hauteur du coq enregistrée : {n} Hz.","Crow pitch saved: {n} Hz.","Krähton gespeichert: {n} Hz."],["Battement : aucun, à l’unisson","Beats: none, in unison","Schwebung: keine, im Einklang"],["Battement avec la note jouée : {n} par seconde","Beats with the note played: {n} per second","Schwebung mit dem gespielten Ton: {n} pro Sekunde"],["Battement avec la note la plus proche : {n} par seconde","Beats with the nearest note: {n} per second","Schwebung mit dem nächsten Ton: {n} pro Sekunde"],["trop haut","too high","zu hoch"],["trop bas","too low","zu tief"],["Trop éloigné de la note jouée pour entendre un battement.","Too far from the note played to hear a beat.","Zu weit vom gespielten Ton entfernt, um eine Schwebung zu hören."],["Aucun battement : les deux hauteurs sont identiques.","No beats: the two pitches are identical.","Keine Schwebung: Beide Tonhöhen sind identisch."],["Battement : {n} par seconde","Beats: {n} per second","Schwebung: {n} pro Sekunde"],["écart {n} cents","difference {n} cents","Abweichung {n} Cent"],["la hauteur 2 est plus haute","pitch 2 is higher","Tonhöhe 2 ist höher"],["la hauteur 2 est plus basse","pitch 2 is lower","Tonhöhe 2 ist tiefer"],["Synchronisation en cours…","Syncing…","Synchronisierung läuft …"],["Connecté à Google Drive.","Connected to Google Drive.","Mit Google Drive verbunden."],["Dernière synchronisation : {}.","Last sync: {}.","Letzte Synchronisierung: {}."],["Gardez vos roseaux et anches identiques sur tous vos appareils. Vos données sont enregistrées dans un espace caché et privé de votre Google Drive.","Keep your canes and reeds identical on all your devices. Your data is stored in a hidden, private space in your Google Drive.","Halten Sie Ihre Rohre und Rohrblätter auf allen Geräten identisch. Ihre Daten werden in einem versteckten, privaten Bereich Ihres Google Drive gespeichert."],["Des modifications attendent d’être synchronisées.","Changes are waiting to be synced.","Änderungen warten auf die Synchronisierung."],["Synchroniser maintenant","Sync now","Jetzt synchronisieren"],["Hors connexion : la synchronisation reprendra plus tard.","Offline: syncing will resume later.","Offline: Die Synchronisierung wird später fortgesetzt."],["Touchez « Synchroniser maintenant » pour vous reconnecter.","Tap \"Sync now\" to sign in again.","Tippen Sie auf „Jetzt synchronisieren“, um sich erneut anzumelden."],["Connexion annulée. Touchez « Synchroniser » pour réessayer.","Sign-in cancelled. Tap \"Sync\" to try again.","Anmeldung abgebrochen. Tippen Sie auf „Synchronisieren“, um es erneut zu versuchen."],["Le service Google n’est pas chargé. Vérifiez votre connexion.","The Google service is not loaded. Check your connection.","Der Google-Dienst ist nicht geladen. Prüfen Sie Ihre Verbindung."],["Reconnexion nécessaire : touchez « Synchroniser maintenant ».","Sign-in needed again: tap \"Sync now\".","Erneute Anmeldung nötig: Tippen Sie auf „Jetzt synchronisieren“."],["Le fichier de synchronisation est illisible. Vos données locales n’ont pas été modifiées.","The sync file is unreadable. Your local data has not been changed.","Die Synchronisierungsdatei ist unlesbar. Ihre lokalen Daten wurden nicht verändert."],["Pas de connexion. La synchronisation reprendra plus tard.","No connection. Syncing will resume later.","Keine Verbindung. Die Synchronisierung wird später fortgesetzt."],["La synchronisation a échoué ({}). Vos données locales sont intactes.","Syncing failed ({}). Your local data is intact.","Die Synchronisierung ist fehlgeschlagen ({}). Ihre lokalen Daten sind unversehrt."],["Déconnecté. Vos données restent sur cet appareil.","Signed out. Your data stays on this device.","Abgemeldet. Ihre Daten bleiben auf diesem Gerät."],["Les données enregistrées sont illisibles. Restaurez une sauvegarde.","The saved data is unreadable. Restore a backup.","Die gespeicherten Daten sind unlesbar. Stellen Sie eine Sicherung wieder her."],["Le module PDF n’est pas chargé. Vérifiez que le fichier jspdf.umd.min.js est bien sur GitHub, puis rouvrez l’app avec une connexion.","The PDF module is not loaded. Check that the jspdf.umd.min.js file is on GitHub, then reopen the app with a connection.","Das PDF-Modul ist nicht geladen. Prüfen Sie, ob die Datei jspdf.umd.min.js auf GitHub liegt, und öffnen Sie die App erneut mit Verbindung."],["Fiche d’anche","Reed sheet","Rohrblatt-Datenblatt"],["Fiche de roseau","Cane sheet","Rohr-Datenblatt"],["Tous mes roseaux et anches","All my canes and reeds","Alle meine Rohre und Rohrblätter"],["Longueur totale","Total length","Gesamtlänge"],["Longueur de la lame","Blade length","Länge des Blatts"],["Largeur en haut","Width at the tip","Breite oben"],["Largeur à la ligature","Width at the tie","Breite an der Bindung"],["Ouverture du bec","Tip opening","Öffnung"],["Épaisseur au cœur","Core thickness","Kerndicke"],["Hauteur du coq","Crow pitch","Krähton"],["Position du fil 1","Wire 1 position","Position Draht 1"],["Position du fil 2","Wire 2 position","Position Draht 2"],["Précision","Details","Genauere Angabe"],["Roseau d’origine : {}","Source cane: {}","Ursprungsrohr: {}"],["Densité","Density","Dichte"],["Masse sèche","Dry mass","Trockenmasse"],["Lecture","Reading","Messwert"],["Diamètre","Diameter","Durchmesser"],["Épaisseur","Thickness","Dicke"],["Dureté","Hardness","Härte"],["Flexibilité","Flexibility","Flexibilität"],["Anches faites avec ce roseau ({n})","Reeds made with this cane ({n})","Mit diesem Rohr gefertigte Rohrblätter ({n})"],["Meil. note","Best rating","Beste Note"],["Durée","Life","Dauer"],["Aucun élément.","No items.","Keine Einträge."],["Résumé","Summary","Zusammenfassung"],["Densité moyenne","Average density","Durchschnittliche Dichte"],["Densité min. et max.","Min. and max. density","Min. und max. Dichte"],["Anches réussies (4/5 et plus)","Successful reeds (4/5 and up)","Gelungene Rohrblätter (4/5 und mehr)"],["page {n}/{n}","page {n}/{n}","Seite {n}/{n}"],["Méthode (v=peigne, p=flottant)","Method (v=comb, p=floating)","Methode (v=Kamm, p=schwimmend)"],["Masse (g)","Mass (g)","Masse (g)"],["Lecture (g)","Reading (g)","Messwert (g)"],["Longueur lame","Blade length","Länge Blatt"],["Largeur haut","Width at tip","Breite oben"],["Largeur ligature","Width at tie","Breite Bindung"],["Ouverture","Opening","Öffnung"],["Heures","Hours","Stunden"],["Précision (matrice de grattage)","Details (scraping style)","Genauere Angabe (Schabart)"]];
+const MAPS={en:{ex:new Map(),tp:[]},de:{ex:new Map(),tp:[]}};
+{const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,"\\$&");
+ for(const row of D)for(const[l,k]of[["en",1],["de",2]]){const f=row[0],t=row[k],m=MAPS[l];
+  if(/\{n?\}/.test(f)){const re=new RegExp("^"+esc(f).replace(/\{n\}/g,"([\\d.,]+)").replace(/\{\}/g,"(.+?)")+"$");m.tp.push({re,to:t,len:f.replace(/\{n?\}/g,"").length})}
+  else m.ex.set(f,t)}
+ for(const l of["en","de"])MAPS[l].tp.sort((a,b)=>b.len-a.len)}
+const memo={en:new Map(),de:new Map()};
+function trPart(s,dp=0){const m=MAPS[lang];let r=m.ex.get(s);if(r!=null)return r;
+ for(const t of m.tp){const x=t.re.exec(s);if(x){let i=0;return t.to.replace(/\{n?\}/g,()=>{const c=x[++i];return dp<2?(trPart(c,dp+1)??c):c})}}
+ return null}
+function tr(s){if(lang==="fr"||s==null)return s;s=String(s);const core=s.trim();if(!core)return s;
+ const mm=memo[lang];let r=mm.get(core);
+ if(r===undefined){r=trPart(core);if(r==null)r=core.includes(" · ")?core.split(" · ").map(p=>trPart(p)??p).join(" · "):core;if(mm.size>4000)mm.clear();mm.set(core,r)}
+ const i=s.indexOf(core);return s.slice(0,i)+r+s.slice(i+core.length)}
+const ATTRS=["placeholder","aria-label","title","label"],SKIP=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/,orig=new WeakMap(),oattr=new WeakMap(),hsrc=new WeakMap();
+function trText(n){const p=n.parentElement;if(p&&(SKIP.test(p.tagName)||p.closest("[data-h],[translate=no]")))return;
+ const rec=orig.get(n),src=rec&&n.data===rec.out?rec.src:n.data,out=lang==="fr"?src:tr(src);
+ if(out!==n.data)n.data=out;if(out!==src)orig.set(n,{src,out});else orig.delete(n)}
+function trAttrs(e){const r=oattr.get(e)||{};
+ for(const a of ATTRS){if(!e.hasAttribute(a))continue;const v=e.getAttribute(a),p=r[a],src=p&&v===p.out?p.src:v,out=lang==="fr"?src:tr(src);
+  if(out!==v)e.setAttribute(a,out);if(out!==src)r[a]={src,out};else delete r[a]}
+ oattr.set(e,r)}
+function trH(e){const p=hsrc.get(e),src=p&&e.innerHTML===p.out?p.src:e.innerHTML,out=lang==="fr"?src:(trPart(src.trim())??src);
+ if(out!==e.innerHTML)e.innerHTML=out;if(out!==src)hsrc.set(e,{src,out});else hsrc.delete(e)}
+const walkFilter={acceptNode:n=>{if(n.nodeType===1){if(n.hasAttribute("data-h")){trH(n);return NodeFilter.FILTER_REJECT}if(SKIP.test(n.tagName))return NodeFilter.FILTER_REJECT}return NodeFilter.FILTER_ACCEPT}};
+function trTree(n){if(n.nodeType===3){trText(n);return}if(n.nodeType!==1||SKIP.test(n.tagName))return;
+ if(n.hasAttribute("data-h")){trH(n);return}trAttrs(n);
+ const w=document.createTreeWalker(n,5,walkFilter);for(let x=w.nextNode();x;x=w.nextNode()){if(x.nodeType===3)trText(x);else trAttrs(x)}}
+const moCfg={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS};
+const mo=new MutationObserver(ms=>{if(lang==="fr")return;for(const m of ms){if(m.type==="characterData")trText(m.target);else if(m.type==="attributes")trAttrs(m.target);else for(const n of m.addedNodes)trTree(n)}});
+function translateAll(){mo.disconnect();memo.en.clear();memo.de.clear();trTree(document.body);document.title="Roseaux";mo.observe(document.body,moCfg)}
+function setLang(l,init){lang=l==="en"||l==="de"?l:"fr";root.lang=lang;try{if(!init)localStorage.setItem("roseaux-lang",lang)}catch{}
+ NOTES=NOTE_SETS[lang];buildNoteSel();toneUI();themeLabel();translateAll();$("plang").value=lang;
+ if(!init){const v=["home","list","anches","gear","more","compare","tuner"].find(k=>!$("v-"+k).hidden);if(v)show(v)}}
+$("plang").onchange=()=>setLang($("plang").value);
+{let l0=null;try{l0=localStorage.getItem("roseaux-lang")}catch{}
+ if(!l0){const nl=(navigator.language||"fr").slice(0,2);l0=nl==="en"||nl==="de"?nl:"fr"}
+ setLang(l0,true)}
+checkIncoming();
 navigator.storage?.persist?.();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js");
 </script></body></html>
